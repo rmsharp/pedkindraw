@@ -8,7 +8,8 @@
 ## that does not end after its tests finish"; .startChrome(): pedkindraw S93,
 ## backlog item "A CI job fails now and then while Chrome starts"; the
 ## widget's own width when width is left out: pedkindraw S97, backlog item
-## "What 17m's check of NEWS found outside NEWS").
+## "What 17m's check of NEWS found outside NEWS"; .closeChrome() starts no
+## timer on its close: pedkindraw S105, CRAN plan Phase H2).
 
 #' Save a pedigree diagram as a picture file
 #'
@@ -395,6 +396,14 @@ savePedigreeDiagram <- function(diagram, file, width = NULL, height = NULL,
 #' listed while it runs, by their parent (processx's own marker reaches none
 #' of Chrome's), and each one still running after the close is ended.
 #'
+#' chromote's close sends Chrome "Browser.close" and does not wait for the
+#' answer. With the browser's command timeout finite, an answer lost in the
+#' close leaves a timer that prints "Unhandled promise error: Chromote: timed
+#' out waiting for response to command Browser.close" once R's event loop runs
+#' past it, as RStudio's console does while idle (pedkindraw S105, CRAN plan
+#' Phase H2). The timeout is made infinite just before the close, so chromote
+#' starts no timer.
+#'
 #' @param chrome the \code{chromote::Chromote} that started the browser.
 #' @return \code{NULL}, invisibly.
 #' @noRd
@@ -404,6 +413,8 @@ savePedigreeDiagram <- function(diagram, file, width = NULL, height = NULL,
                     recursive = TRUE),
     error = function(e) list()
   )
+  # No timer on the close's "Browser.close" (S105): see above.
+  chrome$default_timeout <- Inf
   chrome$close()
   for (child in children) {
     if (ps::ps_is_running(child)) {
