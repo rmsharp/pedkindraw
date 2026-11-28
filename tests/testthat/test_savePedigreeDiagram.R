@@ -660,14 +660,33 @@ test_that(".closeChrome() leaves none of the browser's processes running, even
 ## Chrome is paused before the close, so its answer never comes: the line came
 ## in 3 of 3 closes before the fix and 0 of 3 after, with no Chrome process
 ## left either way. chromote waits 10 s for a paused browser before ending it,
-## so this test takes about 13 s.
+## so this test takes about 13 s. A Chrome ended so leaves its lock folder in
+## the temp folder (on Linux, R CMD check's "detritus in the temp directory"
+## NOTE: org.chromium.Chromium.*, CI run 46178314395's 3 Ubuntu jobs), so the
+## test gives its Chrome a profile folder of its own, whose SingletonSocket
+## links into the lock folder, and removes that folder when it ends: each entry
+## first, because unlink() does not remove the dangling SingletonCookie link
+## (measured, macOS). Windows has no such link.
 test_that(".closeChrome() leaves no timer that prints an unhandled promise
            error when R's event loop runs after it", {
   .skipUnlessBrowser()
   skip_if_not_installed("ps")
   skip_if_not_installed("later")
-  chrome <- .startChrome()
+  profile <- withr::local_tempdir()
+  chrome <- .startChrome(c(chromote::get_chrome_args(),
+                           paste0("--user-data-dir=", profile)))
   withr::defer(if (chrome$is_alive()) chrome$close())
+  socket <- Sys.readlink(file.path(profile, "SingletonSocket"))
+  if (nzchar(socket)) {
+    lock <- dirname(socket)
+    withr::defer({
+      if (dir.exists(lock)) {
+        file.remove(list.files(lock, all.files = TRUE, no.. = TRUE,
+                               full.names = TRUE))
+        unlink(lock, recursive = TRUE)
+      }
+    }, priority = "last")
+  }
   chrome$default_timeout <- 1
   processes <- .chromeProcesses(chrome)
   ps::ps_suspend(processes$browser)
