@@ -271,7 +271,7 @@ test_that(
     chromeParent$default_timeout <- 60
   }
   if (!isTRUE(.chromoteParentTeardownRegistered$done)) {
-    withr::defer(chromeParent$close(), envir = testthat::teardown_env())
+    withr::defer(.closeChrome(chromeParent), envir = testthat::teardown_env())
     .chromoteParentTeardownRegistered$done <- TRUE
   }
   session <- chromote::ChromoteSession$new()
