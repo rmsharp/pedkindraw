@@ -11,14 +11,7 @@ issues).*
 *S103's hand test of the 1.0.0 tarball found these (`docs/planning/cran-submission-runbook.md`, the record). Each is
 its own strict-TDD session and changes shipped paths; after all four, a new tarball, 17n's gate and 17o's runs again,
 then 17p. Scope, measurements to make first and DONE: `docs/planning/cran-submission-plan.md` "Phases H1-H4".
-Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176; `methodology/CHANGELOG.md`).*
-
-- [ ] **H2. The Chrome timeout message while the tests run** (READY, Effort S-M, a guess; finding 1) -- RStudio's
-      Test Package (`devtools::test()`) printed "Unhandled promise error: Chromote: timed out waiting for response to
-      command Browser.close" twice; no test failed or warned; `testthat::test_local()` from `Rscript` never printed it
-      (S100). Reproduce, find the test and the close (`R/savePedigreeDiagram.R:401`, `.closeChrome()`, or a test's
-      own browser), then fix test-first or record by Mark's pick. Trace too why RStudio counted 17,354 expectations
-      and S100 17,353.
+Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176), H2 DONE (S105, R177; `methodology/CHANGELOG.md`).*
 
 - [ ] **H3. The speed page's two tables say what each holds** (READY, Effort S, documentation; finding 2) --
       `vignettes/speed.Rmd`'s first table, "The computations the packages share", is the November study's
@@ -87,6 +80,15 @@ Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176; `methodology/C
       app's `.appPictureProblem()` (`R/pedigreeApp.R`) already asks that the path be a file or a command on the
       path. A fix: the same test in `savePedigreeDiagram()`, its message unchanged; RED first (mockery's stub of
       `chromote::find_chrome` returning a path with no file, as `test_pedigreeAppSave.R` does).
+
+- [ ] **Saving a drawing with no animals waits out the time limit, then says it did not finish** (READY, Effort S, a
+      guess; found S105; pedkindraw's own code, a shipped file) -- a pedigree whose animals all have no parents,
+      mates or offspring gives a layout of 0 nodes and 0 edges (`makePedigreeMatingLayout()` leaves them out, with
+      its message), and `savePedigreeDiagram()` of its drawing waits the whole limit, then stops with "did not finish
+      drawing within 60 seconds" (measured S105 alone, the limit set to 10: 10.3 s for an SVG and for a PNG; three
+      unrelated animals). The wait (`.waitUntilDrawn()`, `R/savePedigreeDiagram.R`) needs both canvases drawn,
+      which an empty network apparently never does (not traced). A fix, by Mark's pick: stop at once with a message
+      that there is nothing to draw, or save an empty page; RED first. nprcgenekeepr has no such function.
 
 - [ ] **A converted Pedixplorer object's `avail` is not drawn as genotyped** (NEEDS DECISION, Effort S; found S54, G13,
       R134) -- `asPedFrame()` returns Pedixplorer's `avail` under that name (`R/asPedFrame.R:315`), and
@@ -270,6 +272,24 @@ Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176; `methodology/C
       rerun, `PASS 17099`), and attempt 1 of run 46043167677 (S100, job 140655739961, 17n's push; Status OK at its
       rerun, `PASS 17099`): two pushes in a row. The browser had started; the click did not take. Not read further.
 
+- [ ] **The 11-second-start PNG test finds a process left after its save, now and then** (READY: the diagnosis,
+      Effort S-M, a guess; found S105) -- `test_savePedigreeDiagram.R`'s "a Chrome that takes 11 seconds to open
+      its port is waited for: the picture's browser" (its last check, `setdiff(.saveRunningChildren(), before)`)
+      read one process still running after the save in 3 of 17 runs of the file on macOS 27.2, Chrome 158: 3 of 8
+      from the working tree (2 before S105's GREEN 1, 1 after), 0 of 8 on `git archive` copies (4 at `bf26fa6`, 4
+      with S105's RED tests), 0 of 3 with the check instrumented to name the process, 0 of 4 full suites. Not the
+      start hang above (the save finished). Next: the check's names printed on CI too, or a short wait before
+      reading, then a picker; the process is not yet named.
+
+- [ ] **Measure a browser close that waits for Chrome's answer** (READY, Effort S; found S105, Mark's pick "Record
+      it, no fix") -- websocketpp prints "[warning] got non-close frame while closing" when Chrome's answer to
+      chromote's "Browser.close" arrives while the connection closes: 6 and 10 of 8 and 20 closes before S105's
+      fix, 7 and 17 after (the fix sends the command a little sooner before the close; a guess); 63 lines in a full
+      suite. C++ writes it to the process's error output, outside R (R captured 0 of 40), so no test sees it; it
+      shows in a terminal and in check logs, and was not reported from RStudio. If wanted: measure a
+      `.closeChrome()` that sends "Browser.close" and waits for the answer (a short `timeout_`) before
+      `chrome$close()`, counting the line, the time and the processes left, then a picker.
+
 - [ ] **Tell nprcgenekeepr: its help says a re-routed marked mate line falls back** (READY, Effort S; found S96,
       checked S97) -- nprcgenekeepr's `?makePedigreeMatingLayout` (`R/makePedigreeDiagramData.R:1622` at
       `3e06730c5`) says a marked mate edge replaced by a right-angle projection "currently falls back to the generic
@@ -285,6 +305,16 @@ Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176; `methodology/C
       hand test, ED5PDV's drawing). pedkindraw's copy keeps the order the row had before the step (`DIVERGENCE.md`,
       the `.positionMatingUnitForest()` row; `tests/testthat/test_layoutTieOrder.R`), and its fidelity tool compares
       a run with nprcgenekeepr's rule put back. For an nprcgenekeepr session (R98: at the switch it takes the copy's).
+
+- [ ] **Tell nprcgenekeepr: its tests' close of the shared browser can print an unhandled promise error** (READY,
+      Effort S; found S103, fixed here S105, R177) -- nprcgenekeepr's `tests/testthat/helper-live-render-positions.R:126`
+      at `3e06730c5`, `withr::defer(chromeParent$close(), envir = testthat::teardown_env())`: chromote 0.5.1's close
+      leaves a timer when Chrome's answer is lost, and once R's event loop runs (RStudio's console after Test
+      Package) it prints "Unhandled promise error: Chromote: timed out waiting for response to command
+      Browser.close". pedkindraw's copy closes through `.closeChrome()`, which sets `default_timeout` to `Inf` first
+      (its header's Changes line). nprcgenekeepr has no `.closeChrome()`, and its
+      `test_helper_live_render_positions_teardown.R` reads the helper's teardown, so its fix is its own. For an
+      nprcgenekeepr session.
 
 - [ ] **Report a vacuous test to nprcgenekeepr** (READY, Effort S) -- the first expectation of
       `test_findPedigreeNumber.R` checks the ids containing "1", and the Lacy pedigree's ids are letters, so it
