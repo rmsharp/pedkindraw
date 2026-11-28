@@ -1218,7 +1218,12 @@ session re-runs section 2.4's parse of the calls on its own tree first (the coun
   (RED `2c853e4`): Chrome paused (`ps::ps_suspend()`) before the close, so its answer never comes, then 2.5 s of the
   loop (3 of 3 printed before, 0 of 3 after); `tests/testthat/test_chromeTeardowns.R`, every shared browser's
   teardown through `.closeChrome()` (20 found); `later` in Suggests. GREEN `6c04591` and `35d5b7d`, `5e05d0f`,
-  `c8f380b`, `cc5a6d3`; REFACTOR `1f9b0da` (one reader of a browser's processes for the two close tests). After:
+  `c8f380b`, `cc5a6d3`; REFACTOR `1f9b0da` (one reader of a browser's processes for the two close tests). Push 1's
+  CI (run 46178314395) passed every test on all 5 jobs, but its 3 Ubuntu checks read 1 NOTE, "detritus in the temp
+  directory: `org.chromium.Chromium.sZugeA`": the paused test's Chrome, ended by force, never removes its lock
+  folder. `fffadd7` (Mark's pick "Fix it now, in H2"): the test gives its Chrome a profile folder of its own and
+  removes the lock folder the profile's `SingletonSocket` links to (macOS: 1 left before, 0 after, 2 runs each; with
+  the old close the test still fails and leaves 0); push 2's CI (run 46184940902): the 3 Ubuntu checks' detritus check OK and `Status: OK`, Windows OK, macOS OK at its rerun (attempt 1 failed the app's click test, the known flake, backlog "The app's click test times out on macOS now and then"). After:
   the suite and 90 s of the loop 0 lines; 4 PNG saves, each then 75 s, 0 (each file 121,291 bytes, as before);
   suite 17,381 expectations, 0 failed, WARN 0; lint 0; roxygen unchanged; drift 91 / 23 / 0 (`.closeChrome()` is
   pedkindraw's own). The 17,354: S100's commit `fa799c5` reads `PASS 17353` again; the one more is
@@ -1594,7 +1599,11 @@ pedkindraw's own:
     place each line. The lost answer is a race (10 of 20 closes), so a RED test of plain closes passes now and then;
     pausing Chrome first (`ps::ps_suspend()`) makes the loss certain. A count that differs between two runs of the
     same tests can come from files outside `tests/` that a test loops over (the CI workflow files): rerun the old
-    commit, save `as.data.frame()` of both runs, and merge them by file and test.
+    commit, save `as.data.frame()` of both runs, and merge them by file and test. A test that ends Chrome by force
+    must remove Chrome's lock folder from the temp folder, or Linux's `R CMD check` reports it as detritus
+    (`org.chromium.Chromium.*`; S638 had removed the same NOTE by closing gracefully, and the copied helper's comment
+    says so): give that Chrome `--user-data-dir`, read the folder from the profile's `SingletonSocket` link, and
+    `file.remove()` its entries before `unlink()`, which skips the dangling `SingletonCookie` link.
 
 ---
 

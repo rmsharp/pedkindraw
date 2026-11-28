@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S105
 date: 2026-11-28
-status: pending
-active_task: H2 (R175): the Chrome Browser.close timeout message RStudio's Test Package printed, reproduced and traced to its test and close, then fixed test-first or recorded by Mark's pick; the 17,354 count traced. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 7
+predecessor_score: 9
+active_task: H2 DONE (R177): closing a browser starts no timer that prints "Unhandled promise error ... Browser.close" when R's event loop runs (.closeChrome(), and the tests' 20 shared-browser closes through it); RStudio's 17,354 is S101's R-hub workflow file. Next H3 or H4 (Mark picks), then 17n and 17o again, then 17p.
+what_was_done: claim bf26fa6; RED 2c853e4; GREEN 6c04591 (.closeChrome()), 35d5b7d, 5e05d0f, c8f380b, cc5a6d3 (20 teardowns); REFACTOR 1f9b0da; push 1 (CI run 46178314395, 3 Ubuntu detritus NOTEs); close-out 1 526393f; the test's lock-folder fix fffadd7, push 2 (CI run 46184940902: all 5 Status OK, macOS at its rerun after the click-test flake); close-out 2.
+next_steps: Mark picks H3 or H4 (suggested H3); a picker on the words first (SESSION_NOTES.md What You Must Do 2); after H4, 17n again then 17o again.
+key_files: R/savePedigreeDiagram.R:410, :417; tests/testthat/test_savePedigreeDiagram.R:670; tests/testthat/test_chromeTeardowns.R:39; docs/planning/cran-submission-plan.md:1208, :1235, :1594; methodology/BACKLOG.md:16.
+gotchas: the paused-Chrome test runs R's event loop mid-suite, so any earlier unhandled promise fails it; test_chromeTeardowns.R needs at least 20 teardown closes; a test that ends Chrome by force must remove its lock folder (Linux detritus NOTE); read each CI job's Status line; the 11-second-start test's leftover process (3 of 17 runs); websocketpp's non-close-frame line is recorded, not a failure.
+runtime_smoke: 4 PNG saves through savePedigreeDiagram(), each then 75 s of R's event loop: 0 timeout lines (7 before), files 121,291 bytes as before; the suite then 90 s of the loop: 0 (79 before). quality_ratchet: 7/7 pass · 0 fail · 0 unmeasured · results dd3bb45ce615 · manifest 4127d978ffc1
+changelog_ref: CHANGELOG.md "2026-11-28 · [BL-H2] S105: H2 DONE (R177)"
+commit: close-out 2 (the commit holding this receipt)
 ```
 
 ```handoff
