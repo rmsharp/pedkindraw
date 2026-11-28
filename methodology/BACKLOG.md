@@ -271,6 +271,8 @@ Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176), H2 DONE (S105
       attempts of run 45737321097 (S93), attempt 1 of run 45946860858 (S99, job 140333435751; Status OK at its
       rerun, `PASS 17099`), and attempt 1 of run 46043167677 (S100, job 140655739961, 17n's push; Status OK at its
       rerun, `PASS 17099`): two pushes in a row. The browser had started; the click did not take. Not read further.
+      S105: attempt 1 of run 46184940902 (job 141102631231), now at `test_pedigreeAppBrowser.R:91`, waiting for
+      `s1` (the file's lines moved since); Status OK at its rerun (job 141108686541, `PASS 17126`).
 
 - [ ] **The 11-second-start PNG test finds a process left after its save, now and then** (READY: the diagnosis,
       Effort S-M, a guess; found S105) -- `test_savePedigreeDiagram.R`'s "a Chrome that takes 11 seconds to open

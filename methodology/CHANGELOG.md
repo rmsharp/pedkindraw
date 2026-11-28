@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-H2] S105 push 3: the close-out to GitHub, no CI run
+- **Change:** pushed `fffadd7..e28c5fa` (close-out 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI was read at `fffadd7` (push 2). Close-out 2b (this entry) adds S105's occurrence of the macOS click-test timeout to its backlog item.
+- **Commit/PR:** the push of `e28c5fa`; close-out 2b (this entry) · **Session:** S105 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `e28c5fa`; `gh run list` showed no new run.
+
 ### 2026-11-28 · [BL-H2] S105 push 2: the paused test's lock-folder fix to GitHub, CI run
 - **Change:** pushed `1f9b0da..fffadd7` (close-out 1 and the test's fix), the head without the skip marker: R-CMD-check run 46184940902 and pkgdown 46184940985: R-CMD-check success at attempt 2, pkgdown success. Attempt 1: the 3 Ubuntu jobs, Windows `Status: OK` (the detritus check OK on Ubuntu); macOS failed `test_pedigreeAppBrowser.R:91`, the app's click test timing out after 60 s (the known macOS flake, backlog "The app's click test times out on macOS now and then"); its rerun (attempt 2) `Status: OK`.
 - **Commit/PR:** the push of `fffadd7` · **Session:** S105 · **Model:** Claude Opus 5.5 · **Verified:** each job's log through `gh run view --job`: Ubuntu oldrel-1, release and devel `[ FAIL 0 | WARN 0 | SKIP 44 | PASS 17115 ]`, "checking for detritus in the temp directory ... OK", `Status: OK`; Windows release `SKIP 46 | PASS 17114` `Status: OK`; macOS release attempt 1 `FAIL 1 | SKIP 42 | PASS 17122` (`Status: 1 ERROR`, job 141102631231), attempt 2 `FAIL 0 | WARN 0 | SKIP 42 | PASS 17126` `Status: OK` (job 141108686541); pkgdown 46184940985 success.
