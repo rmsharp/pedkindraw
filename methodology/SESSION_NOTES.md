@@ -110,6 +110,16 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 105 Did
+**Deliverable:** H2 (R175; plan "Phases H1-H4"): the Chrome "Browser.close" timeout message RStudio's Test Package
+printed twice, reproduced, traced to its test and close, then fixed test-first or recorded by Mark's pick; and why
+RStudio counted 17,354 expectations (IN PROGRESS).
+**Started:** 2026-11-28 08:58 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "H2: Chrome message
+(Recommended)" (orient picker).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+
 ### What Session 104 Did
 **Deliverable:** H1 (R175; plan "Phases H1-H4"), the ED5PDV drawing's 2 avoidable crossings and the order hint a
 tie overrode, fixed under strict TDD. DONE (R176).

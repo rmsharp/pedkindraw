@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-H2] S105 (in progress): H2, the Chrome timeout message in RStudio's test run, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S105's stub), `methodology/HANDOFFS.md` (S105's `status: pending` receipt) and this entry. The deliverable is H2 (R175, Mark's orient pick): "Chromote: timed out waiting for response to command Browser.close", printed twice by RStudio's Test Package, reproduced, traced to its test and close, then fixed test-first or recorded by Mark's pick; and why RStudio counted 17,354 expectations.
+- **Commit/PR:** the S105 claim commit · **Session:** S105 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `3e06730c5` with the same 4 commits on the copied files, a clean tree; ledgers current at `0e28def`, no ghost session, no merge; S104's receipt complete; quality-gate citation matches the results file, `dd3bb45ce615`; last CI run 46124789964 5/5 OK).
+
 ### 2026-11-28 · [BL-H1] S104 push 2: the close-out to GitHub, no CI run
 - **Change:** pushed `aa62798..acfda5f` (close-out 1 and 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI was read at `aa62798` (push 1).
 - **Commit/PR:** the push of `acfda5f`; close-out 2b (this entry) · **Session:** S104 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `acfda5f`; `gh run list` showed no new run.
