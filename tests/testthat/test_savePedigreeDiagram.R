@@ -24,6 +24,10 @@
 ## the height is, and 10 inches (960 px) otherwise; drawPedigreeDiagram() sets
 ## no width. Its test stubs Chrome and the recording, so it needs no browser.
 ##
+## pedkindraw S105 (CRAN plan Phase H2, R175, finding 1 of S103's hand test):
+## .closeChrome() leaves no timer behind that prints "Unhandled promise error"
+## when R's event loop runs after the close; its test pauses Chrome first.
+##
 ## The tests that need no browser (the first nine) run everywhere, CRAN too.
 ## The ones that start Chrome skip on CRAN and where no browser is found; the
 ## function starts its own Chrome for each call, so these take a second or two
@@ -641,6 +645,42 @@ test_that(".closeChrome() leaves none of the browser's processes running, even
   children <- ps::ps_children(browser, recursive = TRUE)
   expect_gt(length(children), 0L)
   .closeChrome(chrome)
+  expect_false(ps::ps_is_running(browser))
+  expect_false(any(vapply(children, ps::ps_is_running, logical(1L))))
+})
+
+## CRAN plan Phase H2 (pedkindraw S105; R175, finding 1 of S103's hand test:
+## RStudio's Test Package printed the line below twice). chromote 0.5.1's
+## Chromote$close() sends Chrome "Browser.close" without waiting for or
+## handling the answer, and closes the connection at once. When the answer is
+## lost in that close, the command's timer (the browser's default_timeout)
+## stays, and once R's event loop runs past it, promises prints "Unhandled
+## promise error: Chromote: timed out waiting for response to command
+## Browser.close" (RStudio's console runs that loop while idle; Rscript ends
+## first). Measured (macOS 27.2, Chrome 158): 10 of 20 plain closes printed
+## it, and a PNG save then 75 s of the loop printed it in 4 of 4 saves. Here
+## Chrome is paused before the close, so its answer never comes: the line came
+## in 3 of 3 closes before the fix and 0 of 3 after, with no Chrome process
+## left either way. chromote waits 10 s for a paused browser before ending it,
+## so this test takes about 13 s.
+test_that(".closeChrome() leaves no timer that prints an unhandled promise
+           error when R's event loop runs after it", {
+  .skipUnlessBrowser()
+  skip_if_not_installed("ps")
+  skip_if_not_installed("later")
+  chrome <- .startChrome()
+  withr::defer(if (chrome$is_alive()) chrome$close())
+  chrome$default_timeout <- 1
+  browser <- ps::ps_handle(chrome$get_browser()$get_process()$get_pid())
+  children <- ps::ps_children(browser, recursive = TRUE)
+  ps::ps_suspend(browser)
+  .closeChrome(chrome)
+  said <- utils::capture.output(type = "message", {
+    deadline <- Sys.time() + 2.5
+    while (Sys.time() < deadline) later::run_now(0.2)
+  })
+  expect_false(any(grepl("Unhandled promise error", said, fixed = TRUE)),
+               info = paste(said, collapse = "\n"))
   expect_false(ps::ps_is_running(browser))
   expect_false(any(vapply(children, ps::ps_is_running, logical(1L))))
 })

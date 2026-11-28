@@ -33,6 +33,7 @@ Suggests:
     jsonlite,
     kinship2,
     knitr,
+    later,
     mockery,
     Pedixplorer,
     pkgload,
