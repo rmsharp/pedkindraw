@@ -2,8 +2,11 @@
 ## This file is part of pedkindraw
 ## Copied from nprcgenekeepr tests/testthat/helper-live-render-positions.R
 ## at nprcgenekeepr commit baef1e12c (unchanged to 4375e2715), whole.
-## Changes: this header only (the source has none). The comments below
-## name nprcgenekeepr's documents, sessions, files and app.
+## Changes: this header (the source has none), and the suite's close of the
+## shared browser, .closeChrome(chromeParent) for chromeParent$close()
+## (pedkindraw S105, CRAN plan Phase H2: chromote's own close can leave a
+## timer that prints an unhandled promise error once R's event loop runs).
+## The comments below name nprcgenekeepr's documents, sessions, files and app.
 
 # Helper for the Walker/BJL pedigree-diagram redesign's live-render
 # verification (Phase 2, docs/planning/pedigree-diagram-walker-bjl-
@@ -130,7 +133,7 @@ getLiveRenderedPositions <- function(nodes, edges, width = 1200L,
   ## launch, reused across every call (see the macos-latest first-launch
   ## timeout sensitivity documented above).
   if (!isTRUE(.chromoteParentTeardownRegistered$done)) {
-    withr::defer(chromeParent$close(), envir = testthat::teardown_env())
+    withr::defer(.closeChrome(chromeParent), envir = testthat::teardown_env())
     .chromoteParentTeardownRegistered$done <- TRUE
   }
   b <- chromote::ChromoteSession$new()

@@ -271,7 +271,7 @@
       args = unique(c(chromote::default_chrome_args(), "--disable-lcd-text"))
     ))
     parent$default_timeout <- 60
-    withr::defer(parent$close(), envir = testthat::teardown_env())
+    withr::defer(.closeChrome(parent), envir = testthat::teardown_env())
     .saveChrome$parent <- parent
   }
   session <- chromote::ChromoteSession$new(parent = .saveChrome$parent,

@@ -351,7 +351,7 @@ test_that("in a browser, vis.js draws each carrier's dot and the legend row's", 
     chromeParent$default_timeout <- 60
   }
   if (!isTRUE(.chromoteParentTeardownRegistered$done)) {
-    withr::defer(chromeParent$close(), envir = testthat::teardown_env())
+    withr::defer(.closeChrome(chromeParent), envir = testthat::teardown_env())
     .chromoteParentTeardownRegistered$done <- TRUE
   }
   session <- chromote::ChromoteSession$new()
