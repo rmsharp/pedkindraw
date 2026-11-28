@@ -9,8 +9,9 @@
 ## writes and (G16b, S71) of a PDF's pages and words and a PNG's size, and the
 ## photograph-and-compare of the live widget with the file (an SVG or a PNG), run
 ## in headless Chrome as docs/planning/picture-files-plan.md section 11's
-## measures ran it; and (pedkindraw S93) a stand-in Chrome whose port opens
-## late.
+## measures ran it; (pedkindraw S93) a stand-in Chrome whose port opens late;
+## and (pedkindraw S105) the reader of a browser's processes for the tests of
+## .closeChrome().
 ##
 ## The comparison (section 11, "Method"): the live widget is photographed over
 ## the box of its two canvases, its select box, button and labels hidden; the
@@ -278,6 +279,21 @@
                                            width = 1200L, height = 1300L)
   withr::defer(session$close(), envir = envir)
   session
+}
+
+## The processes of a running browser, read before it is closed: its main
+## process and every process under it, as ps handles (needs ps).
+.chromeProcesses <- function(chrome) {
+  browser <- ps::ps_handle(chrome$get_browser()$get_process()$get_pid())
+  list(browser = browser,
+       children = ps::ps_children(browser, recursive = TRUE))
+}
+
+## Expects none of the processes .chromeProcesses() read to be running.
+.expectChromeGone <- function(processes) {
+  expect_false(ps::ps_is_running(processes$browser))
+  expect_false(any(vapply(processes$children, ps::ps_is_running,
+                          logical(1L))))
 }
 
 .saveEvaluate <- function(session, js, awaitPromise = FALSE) {

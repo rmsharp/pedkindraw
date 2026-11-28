@@ -641,12 +641,10 @@ test_that(".closeChrome() leaves none of the browser's processes running, even
              page)
   session$Page$navigate(paste0("file://", page))
   Sys.sleep(0.5)
-  browser <- ps::ps_handle(chrome$get_browser()$get_process()$get_pid())
-  children <- ps::ps_children(browser, recursive = TRUE)
-  expect_gt(length(children), 0L)
+  processes <- .chromeProcesses(chrome)
+  expect_gt(length(processes$children), 0L)
   .closeChrome(chrome)
-  expect_false(ps::ps_is_running(browser))
-  expect_false(any(vapply(children, ps::ps_is_running, logical(1L))))
+  .expectChromeGone(processes)
 })
 
 ## CRAN plan Phase H2 (pedkindraw S105; R175, finding 1 of S103's hand test:
@@ -671,9 +669,8 @@ test_that(".closeChrome() leaves no timer that prints an unhandled promise
   chrome <- .startChrome()
   withr::defer(if (chrome$is_alive()) chrome$close())
   chrome$default_timeout <- 1
-  browser <- ps::ps_handle(chrome$get_browser()$get_process()$get_pid())
-  children <- ps::ps_children(browser, recursive = TRUE)
-  ps::ps_suspend(browser)
+  processes <- .chromeProcesses(chrome)
+  ps::ps_suspend(processes$browser)
   .closeChrome(chrome)
   said <- utils::capture.output(type = "message", {
     deadline <- Sys.time() + 2.5
@@ -681,8 +678,7 @@ test_that(".closeChrome() leaves no timer that prints an unhandled promise
   })
   expect_false(any(grepl("Unhandled promise error", said, fixed = TRUE)),
                info = paste(said, collapse = "\n"))
-  expect_false(ps::ps_is_running(browser))
-  expect_false(any(vapply(children, ps::ps_is_running, logical(1L))))
+  .expectChromeGone(processes)
 })
 
 ## The pixel comparison above photographs the live widget and the SVG file
