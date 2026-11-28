@@ -127,6 +127,16 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 106 Did
+**Deliverable:** H3 (R175; plan "Phases H1-H4"): the speed page's two tables (`vignettes/speed.Rmd`) get headings
+and a sentence that say what each holds, the words by picker, under strict TDD; `tools/checkSpeedTables.R` passes
+unchanged (IN PROGRESS).
+**Started:** 2026-11-28 15:12 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "H3: speed page headings
+(Recommended)" (orient picker).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+
 ### What Session 105 Did
 **Deliverable:** H2 (R175; plan "Phases H1-H4"), the Chrome "Browser.close" timeout message RStudio's Test Package
 printed twice, reproduced, traced and fixed under strict TDD; and why RStudio counted 17,354 expectations. DONE (R177).

@@ -202,6 +202,15 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 <!-- Receipts go below, newest on top. Delete the seed-sentinel line above when you add the first one. -->
 
 ```handoff
+session: S106
+date: 2026-11-28
+status: pending
+active_task: H3 (R175): the speed page's two tables (vignettes/speed.Rmd) get headings and a sentence that say what each holds, the words by picker, under strict TDD; tools/checkSpeedTables.R passes unchanged. Claimed.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S105
 date: 2026-11-28
 status: complete

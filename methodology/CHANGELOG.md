@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-H3] S106 (in progress): H3, the speed page's table headings, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S106's stub), `methodology/HANDOFFS.md` (S106's `status: pending` receipt) and this entry. The deliverable is H3 (R175, Mark's orient pick): `vignettes/speed.Rmd`'s two tables get headings and a sentence that say what each holds (the November study's computations; 9 more functions all three packages share), the words by picker; `tools/checkSpeedTables.R` passes unchanged.
+- **Commit/PR:** the S106 claim commit · **Session:** S106 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `3e06730c5` with the same 4 commits on the copied files, a clean tree; ledgers current at `6d0c826`, no ghost session, no merge; S105's receipt complete; quality-gate citation matches the results file, `dd3bb45ce615`; last CI run 46184940902 5/5 OK). The handoff's backlog lines from `:275` on read 2 more now (close-out 2b's 2 lines at `:268`).
+
 ### 2026-11-28 · [BL-H2] S105 push 3: the close-out to GitHub, no CI run
 - **Change:** pushed `fffadd7..e28c5fa` (close-out 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI was read at `fffadd7` (push 2). Close-out 2b (this entry) adds S105's occurrence of the macOS click-test timeout to its backlog item.
 - **Commit/PR:** the push of `e28c5fa`; close-out 2b (this entry) · **Session:** S105 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `e28c5fa`; `gh run list` showed no new run.
