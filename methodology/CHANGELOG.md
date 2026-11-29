@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-H4] S107 (in progress): H4, saying how to move around a drawing, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S107's stub), `methodology/HANDOFFS.md` (S107's `status: pending` receipt) and this entry. The deliverable is H4 (R175 finding 4, Mark's orient pick): say how to move around a drawing (zoom, move the picture, move one symbol, click for the focal box), the places and words by picker, each statement checked in Chrome first, under strict TDD.
+- **Commit/PR:** the S107 claim commit · **Session:** S107 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `3e06730c5` with the same 4 commits on the copied files, a clean tree; ledgers current at `6eee495`, no ghost session, no merge; S106's receipt complete; quality-gate citation matches the results file, `dd3bb45ce615`; last CI run 46204919060 5/5 OK). The handoff's 42 backlog lines all exact.
+
 ### 2026-11-28 · [BL-H3] S106 push 2: the close-out to GitHub, no CI run
 - **Change:** pushed `4550332..754ea82` (close-out 1 and 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI was read at `4550332` (push 1). Close-out 2b (this entry) touches only this file, so the line numbers the handoff cites in other files stay as written.
 - **Commit/PR:** the push of `754ea82`; close-out 2b (this entry) · **Session:** S106 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `754ea82`; `gh run list` showed no new run.

@@ -124,6 +124,16 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 107 Did
+**Deliverable:** H4 (R175 finding 4; plan "Phases H1-H4"): say how to move around a drawing (a two-finger swipe
+zooms, a drag on blank space moves the picture, a drag on an animal moves that symbol, a click fills the app's focal
+box), the places and words by picker, each statement checked in Chrome first, under strict TDD (IN PROGRESS).
+**Started:** 2026-11-28 19:47 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "H4: how to move a drawing
+(Recommended)" (orient picker).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+
 ### What Session 106 Did
 **Deliverable:** H3 (R175; plan "Phases H1-H4"), the speed page's two computation tables headed by what each holds,
 with a paragraph saying why they are split, under strict TDD. DONE (R178).
