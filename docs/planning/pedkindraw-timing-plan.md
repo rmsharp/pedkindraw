@@ -703,6 +703,16 @@ copy). Commands run from the root with renv's library and `RENV_PROJECT` unset u
   of 0.3 s or more within -2.6% to +3.0% (the page at 1,000: 15.139 s and 15.112 s; direct, 7.490 s and 7.446 s),
   inside each build's own spread over its 3 runs (up to 6.0%); the millisecond cells within 1 ms. So no time on the
   page moves; not run: the sizes over 1,000 (the direct page at 2,000 takes 105 s a run).
+  **17n again (S108, at `de7d3e5`, `R/` tree `7a6d862`; R180):** `git diff 2456253 -- R DESCRIPTION NAMESPACE`, 4
+  files. Help only (parsed code identical): `R/drawPedigreeDiagram.R` (H4). Code changed in timed calls:
+  `R/makePedigreeDiagramData.R` (H1, `.positionMatingUnitForest()`'s second backstop run; `pkd_page`,
+  `pkd_page_direct`); `R/savePedigreeDiagram.R` (H2, `.closeChrome()`; `pkd_svg`, `pkd_pdf`, `pkd_png`).
+  `DESCRIPTION`: `later` in Suggests; `NAMESPACE` unchanged. **Measured** as S100 did, the record's code (`7f13d98`)
+  against HEAD, the page cases at rhesus375, 300 and 1,000, the saves at rhesus375 and 300, `pkd_data` at 3,000
+  (load 5-17): the page cases -1.3% to +3.1%; the saves -5.0% to +3.4%, but the PNG at 300 +6.1%, every HEAD run
+  above every record run. A second round with `2456253` as a third build (5 measured runs each, load 10-22): the PNG
+  at 300 +5.0% from the record to `2456253`, +1.2% from there to HEAD; the PDF at 300 +1.0% and +1.5%. So H1 and H2
+  move no time beyond their runs' spread; the page is kept as the dated record (Mark's pick).
 - **17j** (full coverage) and **17k** (the CRAN-mode test time) change tests only, so they do not move the timed code.
 
 ---

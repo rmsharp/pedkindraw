@@ -226,6 +226,10 @@ issues).*
       (`:186`, `chromote::Chrome$new()` at `:382`), "port not open after 60 seconds", a folder left
       (`org.chromium.Chromium.zOcUEx`); Status OK at its rerun (job 141213559201); so 6 of 8 at
       `.renderPicture()`'s start, 2 at the recording's.
+      S108: perhaps the first on this Mac, not counted above: in 17n's A/B timing one warm-up
+      (`tools/timing/drawOne.R pkd_svg rhesus375`, HEAD's build, an SVG save, so the recording's start) ran 63 s and
+      printed no TIMING line, at load about 7; its output was not kept and no `org.chromium.Chromium.*` folder was
+      left, so the cause is unread; the other 139 of its 140 timed runs, 83 of them saves, each printed theirs.
       S93 added a 60 s start wait (R166): an 11-s-slow stand-in passes, a hung Chrome does not. **Next (Mark's
       pick):** a diagnostic push, as S91's for the Windows hang (`89e28f1`; dragon 35): on the runners, many starts
       of each kind (with and without `--disable-lcd-text`, right after a close and alone), on release and oldrel-1,
