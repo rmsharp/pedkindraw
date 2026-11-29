@@ -31,7 +31,8 @@
 ## Open the drawing's page in the shared Chrome, with helpers in the page:
 ## where(id) an animal's place in the window, blank() the empty point of the
 ## drawing farthest from every node, state() the zoom, the view and every
-## node's position, the selection, the "Select by id" box and A's color.
+## node's position, the selection, the "Select by id" box and A's color; the
+## window scrolled so the drawing's canvas starts 300 pixels down.
 .movesPage <- function(envir = parent.frame()) {
   skip_on_cran()
   skip_if_no_chrome()
@@ -56,6 +57,9 @@
   withr::defer(page$close(), envir = envir)
   page$go_to(paste0("file://", file), timeout_ = 60)
   .movesHelpers(page)
+  .appJs(page, paste0("window.scrollTo(0, window.scrollY + ",
+                      "box().top - 300); true"))
+  Sys.sleep(0.3)
   page
 }
 
@@ -126,18 +130,10 @@
   Sys.sleep(0.5)
 }
 
-## The window scrolled so the drawing's canvas starts 300 pixels down.
-.movesScrollTo <- function(page) {
-  .appJs(page, paste0("window.scrollTo(0, window.scrollY + ",
-                      "box().top - 300); true"))
-  Sys.sleep(0.3)
-}
-
 test_that("in Chrome, the wheel or a two-finger swipe zooms a drawing in and
            out at the pointer, instead of scrolling the page, and scrolls the
            page with the pointer beside the drawing", {
   page <- .movesPage()
-  .movesScrollTo(page)
   at <- .appJs(page, "blank()")
   under <- function() .appJs(page, sprintf(paste0(
     "(() => { const c = net.DOMtoCanvas({x: %f - box().left, ",
@@ -169,7 +165,6 @@ test_that("in Chrome, the wheel or a two-finger swipe zooms a drawing in and
 test_that("in Chrome, a drag that starts on blank space moves the picture,
            and one that starts on an animal moves that symbol alone", {
   page <- .movesPage()
-  .movesScrollTo(page)
   before <- .movesState(page)
   .movesDrag(page, .appJs(page, "blank()"))
   panned <- .movesState(page)
@@ -191,7 +186,6 @@ test_that("in Chrome, a click on an animal highlights it and the animals joined
            to it and shows its id in 'Select by id', a click on blank space
            ends it, and a reload shows the whole drawing again", {
   page <- .movesPage()
-  .movesScrollTo(page)
   first <- .movesState(page)
   .movesClick(page, .appJs(page, "where('H')"))
   clicked <- .movesState(page)
