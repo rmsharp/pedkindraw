@@ -9,106 +9,92 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** Phase 17, the CRAN submission (`docs/planning/cran-submission-plan.md`). 17a-17o DONE (S33-S102); the gap
-phases G1-G17 DONE (S42-S77); the hand test DONE (S103, R175), its four fixes H1-H4 DONE (S104-S107, R176-R179).
-**S107: H4 DONE (R179):** the two vignettes (`vignettes/drawing.Rmd:20`, `vignettes/pedkindraw.Rmd:185`), the README
-(`README.Rmd:138`, `README.md:124`) and `?drawPedigreeDiagram` (`R/drawPedigreeDiagram.R:166`) say how to move around
-a drawing, each statement measured in Chrome and held there by `tests/testthat/test_drawPedigreeDiagramMoves.R`.
-**Next: 17n again** (plan `:1053`; H1-H4's "Then" `:1290`): the full local gate on a new tarball; then 17o again;
-then 17p. **`abb78758…` will not be submitted.**
-**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). H4's code pushed
-(`6eee495..6dfe0c6`; CI: R-CMD-check run 46218390539: all 5 jobs `Status: OK`, each `FAIL 0 | WARN 0`, macOS at attempt 3 (the app's click test, backlog `:257`, failed attempts 1 and 2), Ubuntu release at attempt 2 (a Chrome start hang, `:208`), the other three at attempt 1; pkgdown 46218390470 success); the close-out pushed after it with the skip marker.
-**The orient picker:** "(Recommended)" on 17n again (R175: after the four fixes, 17n and 17o again, then 17p). Name
-the rest of the backlog in the question (41 items, `grep -n '^- \[ \]' methodology/BACKLOG.md`, each line re-found
-after S107's close-out 2, the last edit to the file): outside the shipped files READY `:11`, `:168`, `:177`, `:187`,
-`:202`, `:270`, `:279`, `:288`, `:295`, `:304`, `:314`, `:320`, `:334`, `:339`, `:390`, `:409`; changing shipped files
-(only by Mark's pick; the tree freezes at 17n, R172) `:29`, `:39`, `:45`, `:55`, `:64`, `:97`, `:208`, `:374`; after
-acceptance `:351`, `:360`; NEEDS DECISION `:73`, `:81`, `:90`, `:103`, `:235`, `:257`, `:380`, `:400`; "Waiting on
-Mark" `:131`, `:138`, `:145`, `:157`. Not offered: `:114` (an nprcgenekeepr session, R101), `:20` and `:125`
-(BLOCKED on acceptance). Re-run the grep at Orient. **Say in the orient report that `:400` (`HANDOFFS.md`'s growth)
-is near forcing itself:** the file is 256,759 B with S107's receipt, 5,385 B (3 or 4 receipts) under the
-262,144 B where a default read returns nothing.
-**Session boundary:** 17n again, then close out.
-**Priority:** HIGH (the release waits on 17n and 17o).
+**Task:** Phase 17, the CRAN submission (`docs/planning/cran-submission-plan.md`). 17a-17o DONE (S33-S102); G1-G17
+DONE (S42-S77); the hand test DONE (S103, R175) and its fixes H1-H4 (S104-S107, R176-R179).
+**S108: 17n again DONE (R180):** every item of 17n's list on a `git archive` of `de7d3e5` (the package files as at
+`6dfe0c6`). **The new tarball:** `pedkindraw_1.0.0.tar.gz` at the repository root (git-ignored), 1,731,455 B,
+SHA-256 `6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9`. The old `abb78758…` was moved to the
+scratchpad (it will not be submitted). The tree is frozen again (R172).
+**Next: 17o again** (plan `:1143`; H1-H4's "Then" `:1328`): runbook sections 1-7 with the new tarball, then the
+runs, then `cran-comments.md`'s results lines refilled; then 17p (Mark's).
+**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). S108 changed documents only and
+pushed them with the skip marker; the package's CI is `6dfe0c6`'s (R-CMD-check run 46218390539 5/5 `Status: OK`).
+**The orient picker:** "(Recommended)" on 17o again. Name the rest of the backlog in the question (41 items, `grep -n
+'^- \[ \]' methodology/BACKLOG.md`, each line re-found after S108's close-out 1, the last edit to the file): outside
+the shipped files READY `:11`, `:168`, `:177`, `:187`, `:202`, `:274`, `:283`, `:292`, `:299`, `:308`, `:318`,
+`:324`, `:338`, `:343`, `:394`, `:413`; changing shipped files (only by Mark's pick; the tree is frozen, R172) `:29`,
+`:39`, `:45`, `:55`, `:64`, `:97`, `:208`, `:378`; after acceptance `:355`, `:364`; NEEDS DECISION `:73`, `:81`,
+`:90`, `:103`, `:239`, `:261`, `:384`, `:404`; "Waiting on Mark" `:131`, `:138`, `:145`, `:157`. Not offered: `:114`
+(an nprcgenekeepr session, R101), `:20` and `:125` (BLOCKED on acceptance). Re-run the grep at Orient.
+**Say in the orient report that `:404` (`HANDOFFS.md`'s growth) is now forcing itself:** with S108's receipt the file
+is 257,923 B, 4,221 B under the 262,144 B where a default read returns nothing (S108's receipt 1,164 B): room for
+S109's receipt if it is short, and perhaps two more. Offer `:404` as the second option.
+**Session boundary:** 17o again's first session (the runbook edited and the runs started), then close out.
+**Priority:** HIGH (the release waits on 17o).
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr's log on the copied files,
    `files=($(grep -l 'Copied from nprcgenekeepr' R/*.R tests/testthat/*.R | xargs -n1 basename | sed 's#^#*/#'));
    git -C ../nprcgenekeepr log --oneline baef1e12c..HEAD -- "${files[@]}"`: the same 4 commits (`4283e3502`,
-   `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `3e06730c5` (S107's Orient and each of its gates).
-2. **macOS's app click test** (backlog `:257`) failed attempts 1 and 2 of H4's push and passed at the third
-   (Mark's pick): the first CI run with S107's Chrome guard, which runs just before it in the same shared
-   browser; here the click test passed in all 3 of S107's full suites, each with the guard before it. If 17n's
-   push meets it again, say so to Mark before rerunning more than once.
-3. **17n again**, every item of plan `:1053`'s list, on a `git archive` of HEAD in the scratchpad: a new tarball and
-   SHA-256; `R CMD check --as-cran` `Status: 1 NOTE` (R16's); the CRAN-mode test time; the depends-only check
-   (dragon 45); the suite tallied by hand; lint 0; roxygen unchanged; coverage (17n's 9 of 3,802 never run; H1 added
-   statements); the drift tool and the fidelity tool (H1 changed a function its cases call: expect R176's put-back,
-   24 results changed by the rule and 600 of 600 with nprcgenekeepr's rule put back); Bioconductor 3.24 (S99's
-   recipe); `uptime` recorded. The speed page: `git diff 2456253 -- R DESCRIPTION NAMESPACE` lists H1's code
-   (`sweepMinSepBackstop()`, inside timed calls: time the changed cells A/B as S100 did), H2's (`.closeChrome()`;
-   `later` in Suggests, so the check's dependency lines change) and H4's `R/drawPedigreeDiagram.R`, whose change is
-   help text only (compare the parsed code); H3 changed the page's words, not its numbers. Then the tree freezes
-   (R172).
-4. After 17n: 17o again (runbook sections 1-7 with the new SHA-256, section 2 `:43`; `cran-comments.md`'s results
-   lines refilled), then 17p (Mark's).
-5. **CI on every push:** five jobs, without renv. Known flakes `:208`, `:235`, `:257` (rerun a failed job once).
+   `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `3e06730c5` (S108's Orient and end).
+2. **The tarball:** `shasum -a 256 pedkindraw_1.0.0.tar.gz` at the root must read `6ffc8b9b…2fd464c9`. If it is gone,
+   the scratchpad copy is `/private/tmp/claude-501/-Users-rmsharp-Development-pedkindraw/1acd4b86-31fe-4cc0-995c-560b4a51c14f/scratchpad/n17/check/pedkindraw_1.0.0.tar.gz`
+   (a reboot clears it); a rebuild gives a new SHA-256, and the runbook's record then names that one.
+3. **17o again**, `docs/planning/cran-submission-runbook.md`: section 1 (`:30`) compares with `2456253`, which now
+   prints H1-H4's changes, so change its commit to `6dfe0c6` (the package files 17n checked) and recount its "276
+   tracked files" (H1-H4 added test files); section 2 (`:43`, the SHA-256 at `:49`, the size `:45`) and the record
+   (`:146`-`:148`) to the new tarball; the intro's "They will run again" (`:16`). The runs (sections 3-5: win-builder
+   x3, the macOS builder tried once more, R-hub) start only on Mark's pick in that session (D9, R173): his S101 pick
+   does not carry over. win-builder's R-devel queue has held an upload 3 h 47 min (dragon 34), so reading the
+   results and refilling `cran-comments.md` (`:19`) may be a second session.
+4. Then 17p, Mark's upload (runbook section 8, `:136`). A second hand test of what changed is offered if Mark wants
+   one (plan `:1328`).
+5. **CI on every push:** five jobs, without renv. Known flakes `:208`, `:239`, `:261` (rerun a failed job once).
    Read each job's `Status:` line, not only the run's conclusion.
 
 ### Gotchas
-- **The tree freezes again at 17n (R172).** H1-H4 are done; any other shipped-file change needs Mark's pick first.
-- **S107's Chrome guard** (`tests/testthat/test_drawPedigreeDiagramMoves.R`) sends DevTools mouse and wheel events
-  with pauses of 0.3-0.5 s: 3 of 3 runs of the file and both full suites passed here, at loads up to 77. If a CI job
-  fails it, rerun the job once, then read which expectation, before changing anything.
-- **`README.md` is made from `README.Rmd`:** install the current package first (S107: from the root,
-  `env -u RENV_PROJECT R_LIBS=<lib> R_LIBS_USER=<lib> R CMD INSTALL --no-test-load --library=<lib> .`, `<lib>` from
-  `Rscript -e 'cat(renv::paths$library())'`), then `rmarkdown::render("README.Rmd")`. `test_releaseTextDocs.R:54`,
-  `test_runPedigreeAppDocs.R:24` and `test_drawPedigreeDiagramMovesDocs.R` read both files.
-- **Don't reuse the old tarball:** 17n's new SHA-256 replaces `abb78758…` in runbook section 2 (`:43`), and
-  `cran-comments.md`'s results lines are refilled from 17o's new runs.
-- **Load (dragon 51):** S107's two full suites ran at load averages of 14-77 from outside work (Spotlight's
-  `mds_stores`, other projects' Python and vitest), 1,025 s and 925 s, and both passed. Read `uptime` first; if a
-  picture test fails under load, rerun the file once, then the suite, and say so.
-- **testthat's progress reporter stops after 10 failures** (S107): count a RED file's failures with
-  `reporter = "silent"` and `as.data.frame()`.
-- **`htmltools` is not in `DESCRIPTION`:** a test calling `htmltools::` gives the check's unstated-dependency
-  warning; build a test page with `htmlwidgets::saveWidget()` (dragon 52).
-- **The Claude in Chrome extension was not connected in S107;** chromote's DevTools events and the vis network
-  (`document.querySelector('[id^=graph]').chart`) served for every check (dragon 52).
-- **R's event loop (S105, dragon 50):** chromote's timers print only when `later`'s loop runs; the paused-Chrome test
-  (`test_savePedigreeDiagram.R:670`) runs the loop mid-suite, so a new unhandled promise in an earlier test fails it.
-- **`tests/testthat/test_chromeTeardowns.R` requires at least 20 teardown closes** (`:39`); 21 with S107's file.
-- **The 11-second-start PNG test** found a process left after its save in 3 of 17 runs (backlog `:270`): rerun once.
-- **websocketpp's "[warning] got non-close frame while closing"** prints in terminals and logs (backlog `:279`); not a
-  failure.
+- **The tree is frozen (R172).** Any shipped-file change reopens 17n (about 2.5 hours with the A/B) and needs a new
+  tarball; it needs Mark's pick first. The runbook and `cran-comments.md` are not in the tarball (`.Rbuildignore`).
+- **The speed page is the dated record (R180):** its PNG save at 300 reads 2.46 s; tonight the record's own code
+  read 2.57-2.67 s and HEAD +6% on it, +1.2% of that from H2. Not a change to make; say so if a reviewer asks.
+- **A transient GitHub 503** for `README.md`'s link to `DIVERGENCE.md` showed once in an incoming check (dragon 53):
+  re-read the URL with `tools:::check_url_db(tools:::url_db_from_package_sources(<dir>))` before rerunning a check.
+- **The scratch R home** (dragon 45) sees `~/Library/R/arm64/4.6/library` (openxlsx, visNetwork) unless
+  `R_LIBS_USER` is set too; S108 set it to renv's library.
+- **Load (dragon 51):** S108's suite ran at load 54-95 from outside work (Dropbox, another project's Python) and
+  passed in 1,008 s. Read `uptime` first; if a picture test fails under load, rerun the file once, then the suite.
+- **testthat's progress reporter stops after 10 failures**: count failures with `reporter = "silent"` and
+  `as.data.frame()`.
+- **`htmltools` is not in `DESCRIPTION`:** build a test page with `htmlwidgets::saveWidget()` (dragon 52).
+- **R's event loop (dragon 50):** the paused-Chrome test (`test_savePedigreeDiagram.R:670`) runs the loop mid-suite.
+- **The 11-second-start PNG test** found a process left after its save in 3 of 17 runs (backlog `:274`): rerun once.
+- **websocketpp's "[warning] got non-close frame while closing"** prints in logs (backlog `:283`); not a failure.
 - **A scratch copy of the tree (`git archive HEAD | tar -x -C <dir>`) runs only with renv's library and no
-  `.Rprofile`:** `env -u RENV_PROJECT R_LIBS=<lib> R_LIBS_USER=<lib> Rscript --no-init-file ...`; `devtools` is not
-  in renv's library.
+  `.Rprofile`:** `env -u RENV_PROJECT R_LIBS=<lib> R_LIBS_USER=<lib> Rscript --no-init-file ...`; a test run there
+  leaves an empty `tests/testthat/_snaps` (remove it before building from the copy).
 - **The fidelity tool's sixth set-aside (S104):** `putBackNprcgenekeeprTie()` (`tools/compareResultsWithNprcgenekeepr.R:620`)
   needs `sweepMinSepBackstop()`'s `order()` call text (`R/makePedigreeDiagramData.R:1337`) unchanged.
 - **RStudio cannot open a file in Claude's scratchpad:** a script Mark runs goes under his home folder (dragon 48).
 - **While Mark tests or asks, answer each question; no close-out picker until he says he has finished** (memory).
 - **The rulings table's R172 and R173 rows have 2 of its 4 cells** (`docs/planning/standalone-pedigree-package-plan.md`
-  `:357`-`:358`), left as found; R174-R179 (`:359`-`:364`) have all 4.
+  `:357`-`:358`), left as found; R174-R180 (`:359`-`:365`) have all 4.
 - **Seen, not acted on (S104):** in ED5PDV's drawing the dashed "same animal" line from 5LDNWE runs through D1WP48's
   label. Not a backlog item; say so to Mark if a drawing session meets it.
 - **Say why before running a check the plan does not list** (S100).
 - **Carried:** `"${VAR:?}"` in `rm -rf`; zsh does not split an unquoted variable (use an array); local runs use
-  renv's lock (Bioconductor 3.23), CI does not; run the full suite alone (11-17 min); backslashes in `Rscript -e` go
-  in a file (S107 slipped on it too); the 5-file cap splits commits; `CLAUDE.md` is over its budget (learnings go to
-  the cran plan's dragons, now 52); `methodology/HANDOFFS.md` about 257 KB: keep the receipt short; the ratchet's
-  run takes 12-20 min.
+  renv's lock (Bioconductor 3.23), CI does not; run the full suite alone; backslashes in `Rscript -e` go in a file;
+  the 5-file cap splits commits; `CLAUDE.md` is over its budget (learnings go to the cran plan's dragons, now 53);
+  keep the receipt short (`:404`); the ratchet's run takes 12-20 min.
 - **Words:** describe each result by what it measured, never call one "real" (memory, S84).
 
 ### Key files
-- The CRAN plan `docs/planning/cran-submission-plan.md`: status `:39`; 17n `:1053`; 17o `:1105`; "Phases H1-H4"
-  `:1167` (H4 `:1259`, DONE `:1266`, Then `:1290`); 17p `:1297`; session map `:1332`; dragons 51 `:1647`, 52 `:1659`.
-- `docs/planning/cran-submission-runbook.md`: section 2 `:43`; section 8 `:136`.
-- `docs/planning/standalone-pedigree-package-plan.md`: Next `:118`; R179 `:364`. `methodology/ROADMAP.md:120`.
-- H4's work: `vignettes/drawing.Rmd:20`; `vignettes/pedkindraw.Rmd:185`; `README.Rmd:138` (`README.md:124`);
-  `R/drawPedigreeDiagram.R:166`; `tests/testthat/test_drawPedigreeDiagramMovesDocs.R` (the words, `.movesWords`);
-  `tests/testthat/test_drawPedigreeDiagramMoves.R` (`.movesPage()` `:36`, `.movesHelpers()` `:66`, the tests `:133`,
-  `:165`, `:185`); `tests/testthat/slowTestFiles.txt:38`-`:39`.
+- The CRAN plan `docs/planning/cran-submission-plan.md`: status `:39`; 17n `:1053` (DONE again `:1104`); 17o `:1143`;
+  "Phases H1-H4" `:1205` (Then `:1328`); 17p `:1335`; session map `:1394`; dragons 52 `:1697`, 53 `:1708`.
+- `docs/planning/cran-submission-runbook.md`: intro `:16`; section 1 `:30`; 2 `:43`; 3 `:57`; 4 `:77`; 5 `:89`;
+  6 `:104`; 7 `:124`; 8 `:136`; the record `:144`. `cran-comments.md`: results `:19`.
+- `docs/planning/standalone-pedigree-package-plan.md`: Next `:118`; R180 `:365`. `methodology/ROADMAP.md:120`.
+- `docs/planning/pedkindraw-timing-plan.md`: the amendments' S108 list (17n's bullet, after S100's).
+- `methodology/BACKLOG.md:208` (the Chrome start hang; S108's warm-up `:229`).
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -123,13 +109,43 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 108 Did
-**Deliverable:** 17n again (plan `:1053`; H1-H4's "Then" `:1290`): the full local gate on a new tarball from a
-`git archive` of HEAD, every item of 17n's list, then the tree freezes (R172) (IN PROGRESS).
-**Started:** 2026-11-29 01:11 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "17n again (Recommended)" (orient
-picker).
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
-rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+**Deliverable:** 17n again (plan `:1053`; H1-H4's "Then"), the full local gate on a new tarball. DONE (R180).
+**Started:** 2026-11-29 01:11 CST · **Model:** Claude Opus 5.5 · **Mark's picks (each the recommended option):**
+"17n again" (orient); "Record it; 17n done" (the speed page).
+**Commits:** claim `de7d3e5`; close-out 1 `8135cc0` (plans, R180, dragon 53, timing plan, roadmap, backlog `:208`);
+close-out 2 (these notes, the receipt, the ledger); pushed after, documents only, with the skip marker.
+**Measured** (on a `git archive` of `de7d3e5` in the scratchpad; load 5-144 from outside work): the tarball
+1,731,455 B, `6ffc8b9b…`; `--as-cran` `Status: 1 NOTE` (R16's), 110 s; CRAN-mode `[ FAIL 0 | WARN 0 | SKIP 27 |
+PASS 2719 ]` 34.9 s; depends-only (a scratch R home of the 29 standard packages, `RHOME`) CRAN mode 1 NOTE, `SKIP 59`,
+`PASS 1365`; `NOT_CRAN=true` `SKIP 234`, `PASS 11831` twice, the first NOTE also a GitHub 503 (gone at once: R's URL
+check 0 problems in 3 runs), the second R16's only; suite 113 files, 1,247 tests, 17,447 expectations, 0 failed, WARN
+0, 1,008 s; lint 0; roxygen unchanged; coverage 9 of 3,805 never run (S100's 9); drift 91 / 23 / 0; fidelity 600 of
+600, 24 by H1's rule; Bioconductor 3.24 (MD5s the index's) 30 files, 378 tests, 0 failed, build and check 1 NOTE;
+the speed page: parsed code (H4 help only), A/B against the record (pages -1.3% to +3.1%; PNG at 300 +6.1%), and a
+second round with `2456253` as a third build (+1.2% from it to HEAD); 1 of 140 timed runs printed no TIMING line
+(63 s, output not kept).
+
+#### Session 107 Handoff Evaluation (by Session 108)
+**Score: 9/10.** ROI high: Orient, the orient picker and the gate's whole list ran from its notes.
+- **What helped:** What You Must Do 1 (91 / 23 / 0, the 4 commits, `3e06730c5`), exact; the 41 backlog lines, each
+  exact; 3's 17n list with what H1, H2 and H4 would change (the put-back's 24 and 600 of 600, H4's help-only change,
+  `later`, H1's new statements: 3,802 to 3,805), each as predicted; the scratch-copy recipe; "read `uptime`"; the
+  `HANDOFFS.md` numbers, which set the orient report's warning.
+- **What was missing:** where the scratch R home's recipe is written (17l's DONE paragraph, found by grep); that it
+  sees the personal library unless `R_LIBS_USER` is set; that S100's A/B base was the record's code `7f13d98`, not
+  `2456253` (the timing plan's amendments); that 17n puts the tarball at the root (runbook section 2).
+- **What was wrong:** nothing found.
+- **ROI:** high.
+
+**Self-assessment: 8/10.**
++ Orient in full, the claim before any work; every item of 17n's list measured; the A/B's +6% cell isolated by a third
+  build before the picker, so the picker stated measured shares; the 503 traced with R's own URL check and the check
+  rerun to R16's NOTE; the scratch copy proved equal to the archive before the 3.24 build.
+- **Slips:** the A/B script kept only the TIMING line, so the one failed warm-up's reason is lost (dragon 53); a
+  backlog sentence first carried uncounted numbers ("103 runs, 27 saves"; 139 and 83, recounted before the commit);
+  the coverage sentence first credited H1 alone with the moved lines (H2's too); a printout with a mis-passed
+  environment variable; the 3.24 test run's empty `_snaps` folder (removed before the build).
+- **Corrections by Mark:** none; both picks first try.
 
 ### What Session 107 Did
 **Deliverable:** H4 (R175 finding 4; plan "Phases H1-H4"), saying how to move around a drawing, under strict TDD.
@@ -222,56 +238,4 @@ failures.
   (rewritten); the first full GREEN run started without reading the load; close-out 1's first draft said "the
   rerun passed" (the file's first rerun failed once) and put load 6-9 on the wrong run, both corrected before its
   commit; the guard test passes at RED (said in the RED picker).
-- **Corrections by Mark:** none; every pick first try.
-
-### What Session 105 Did
-**Deliverable:** H2 (R175; plan "Phases H1-H4"), the Chrome "Browser.close" timeout message RStudio's Test Package
-printed twice, reproduced, traced and fixed under strict TDD; and why RStudio counted 17,354 expectations. DONE (R177).
-**Started:** 2026-11-28 08:58 CST · **Model:** Claude Opus 5.5 · **Mark's picks (each the recommended option):**
-"H2: Chrome message" (orient); "Package and tests", "Pause Chrome first", "Record it, no fix" (pre-RED); "Yes,
-proceed to RED", "Yes, proceed to GREEN", "Yes, proceed to REFACTOR"; "Fix it now, in H2" (CI's NOTE).
-**Commits:** claim `bf26fa6`; RED `2c853e4`; GREEN 1 `6c04591` (`.closeChrome()`); GREEN 2a-2d `35d5b7d`, `5e05d0f`,
-`c8f380b`, `cc5a6d3` (the 20 teardowns); REFACTOR `1f9b0da` (`.chromeProcesses()`, `.expectChromeGone()`); push 1
-(`0e28def..1f9b0da`, CI run 46178314395: 3 Ubuntu NOTEs); close-out 1 `526393f` (plans, R177, dragon 50, roadmap,
-backlog); the test's fix `fffadd7` (Mark's pick "Fix it now, in H2"), push 2 (`1f9b0da..fffadd7`, CI run
-46184940902); close-out 2 (these notes, the receipt, the ledger, the fix in the plan and R177), pushed after.
-**Measured:** chromote 0.5.1's `Chromote$close()` sends "Browser.close" with `wait_ = FALSE`, never handles the
-promise, and closes the socket; its timer (`promise_timeout()` on the browser's child loop, `default_timeout`)
-rejects it once R's global loop runs past the timeout, and promises `cat()`s the line to stderr. Reproduced in
-`Rscript` by running `later::run_now()` after the code: plain closes 10 of 20 (a race; websocketpp's "non-close
-frame" line when the answer arrives mid-close); one PNG save 4 of 4 (7 lines); the whole suite 79 lines at
-`bf26fa6` and at S100's `fa799c5`, 1 with only `.closeChrome()` changed (a shared test browser, about 60 s after the
-suite). `default_timeout <- Inf` first: 0 of 20. `later::loop_empty()` of the child loop could not tell the two apart
-(FALSE both ways), so RED pauses Chrome (3 of 3 before, 0 of 3 after). The 17,354: `fa799c5` reads 17,353 again;
-merged per test with HEAD's run, one test differs, `test_ciWorkflows.R`'s loop over the workflow files (S101's
-`rhub.yaml`, `1d04ba0`). After GREEN: suite + 90 s 0 lines; 4 PNG saves + 75 s 0 (121,291 bytes each, as before);
-suite `FAIL 0 | WARN 0 | PASS 17381`; REFACTOR's 1,239 tests' counts equal to GREEN's. Seen and recorded: the
-11-second-start test's leftover process (3 of 17 runs, backlog `:275`); a save of a drawing with no animals waits
-the whole limit (10.3 s at a 10 s limit, alone; backlog `:84`).
-
-#### Session 104 Handoff Evaluation (by Session 105)
-**Score: 9/10.** ROI high: Orient, the orient picker and H2's first steps ran from its notes.
-- **What helped:** What You Must Do 1 (91 / 23 / 0, the 4 commits, `3e06730c5`), exact; 2's pointers
-  (`.closeChrome()` `:401`, `chrome$close()` `:407`, exact; the websocket line S104 saw, which turned out to be the
-  same close's other symptom; the 17,354 traced to the tests, not RStudio, which sent the trace to the test side);
-  the scratch-copy gotcha (renv's library, `--no-init-file`), used for the `fa799c5` and package-only suite runs;
-  the 40 backlog items, each at its line; "say why before an unlisted check" (used for `renv::status()`).
-- **What was missing:** that `devtools` is not in renv's library, so 2's `Rscript -e 'devtools::test()'` cannot run
-  in the project (S105 used `test_local()`); nothing about R's event loop, which was the key (not knowable before
-  reproducing).
-- **What was wrong:** only that command (above).
-- **ROI:** high.
-
-**Self-assessment: 7/10.**
-+ Orient in full, the claim before any work; the cause read in chromote's own code before any fix; reproduced
-  outside RStudio; the user-facing case (saves) measured, which the plan had not foreseen; a deterministic RED found
-  after the first design (`loop_empty()`) was disproved by measurement; every picker stated counts; the fix checked
-  by the same measurements as the cause (79 to 0, 7 to 0); the 17,354 traced by rerunning S100's commit.
-- **Slips:** the first save case used a pedigree with no relations (it found the empty-drawing wait, recorded after
-  a run alone); the picker's "0 of 41" (40; corrected before the records); GREEN 1's commit message calls the slow
-  test's failures "all before or independent of this change" (2 before, 1 after; the records say so); the
-  11-second-start test's leftover process not named in 3 instrumented runs.
-- **The paused test's detritus NOTE reached CI** (push 1, 3 Ubuntu jobs): a forced end of Chrome leaves its lock
-  folder, which the copied helper's own comment (S638) describes; RED's design did not ask what the forced end
-  leaves. Found by reading each job's `Status:` line; fixed in-session by Mark's pick (`fffadd7`).
 - **Corrections by Mark:** none; every pick first try.

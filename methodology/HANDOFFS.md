@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S108
 date: 2026-11-29
-status: pending
-active_task: 17n again: the full local gate on a new tarball. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: 17n again DONE (R180): every item of its list on a new tarball (SHA-256 6ffc8b9b...2fd464c9, at the root), R16's NOTE only; the tree frozen again. Next 17o again, then 17p.
+what_was_done: claim de7d3e5; close-out 1 8135cc0 (plans, R180, dragon 53); close-out 2. Detail: SESSION_NOTES.md, CHANGELOG.md.
+next_steps: 17o again: runbook sections 1-2 to the new tarball, the runs on Mark's pick (SESSION_NOTES.md What You Must Do 3).
+key_files: docs/planning/cran-submission-plan.md:1104, :1143; docs/planning/cran-submission-runbook.md:30, :43; methodology/BACKLOG.md:404.
+gotchas: the tree is frozen (R172); HANDOFFS.md 4.2 KB from its 262,144 B limit (:404); the runs need Mark's pick in the session (D9).
+runtime_smoke: no package file changed; the gate ran the package (check, suite, depends-only, 3.24). quality_ratchet: 7/7 pass · 0 fail · 0 unmeasured · results dd3bb45ce615 · manifest 4127d978ffc1
+changelog_ref: CHANGELOG.md "2026-11-29 · [BL-Phase 17] S108: Phase 17n again DONE (R180)"
+commit: close-out 2 (the commit holding this receipt)
 ```
 
 ```handoff
