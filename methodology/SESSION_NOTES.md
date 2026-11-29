@@ -122,6 +122,15 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 108 Did
+**Deliverable:** 17n again (plan `:1053`; H1-H4's "Then" `:1290`): the full local gate on a new tarball from a
+`git archive` of HEAD, every item of 17n's list, then the tree freezes (R172) (IN PROGRESS).
+**Started:** 2026-11-29 01:11 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "17n again (Recommended)" (orient
+picker).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+
 ### What Session 107 Did
 **Deliverable:** H4 (R175 finding 4; plan "Phases H1-H4"), saying how to move around a drawing, under strict TDD.
 DONE (R179).

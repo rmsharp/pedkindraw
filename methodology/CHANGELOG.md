@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] S108 (in progress): 17n again, the full local gate on a new tarball, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S108's stub), `methodology/HANDOFFS.md` (S108's `status: pending` receipt) and this entry. The deliverable is 17n again (plan `:1053`, Mark's orient pick, the recommended option): every item of its list on a `git archive` of HEAD, a new tarball and SHA-256, then the tree freezes (R172).
+- **Commit/PR:** the S108 claim commit · **Session:** S108 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `3e06730c5` with the same 4 commits on the copied files, a clean tree; ledgers current at `977ecb3`, no ghost session, no merge; S107's receipt complete; quality-gate citation matches the results file, `dd3bb45ce615`; last CI run 46218390539 5/5 Status OK; `HANDOFFS.md` 256,759 B before this receipt).
+
 ### 2026-11-28 · [BL-H4] S107 push 2: the close-out to GitHub, no CI run
 - **Change:** pushed `6dfe0c6..8341e61` (close-out 1 and 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI was read at `6dfe0c6` (push 1). Close-out 2b (this entry) records the push, `methodology/CHANGELOG.md` only, so the handoff's line citations in other files stay as written.
 - **Commit/PR:** the push of `8341e61`; close-out 2b (this entry) · **Session:** S107 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `8341e61`; `gh run list` showed no new run.
