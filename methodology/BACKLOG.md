@@ -6,20 +6,6 @@ section 4. Each item is tagged (READY | BLOCKED | DECISION NEEDED, Effort S | M 
 commit whose `methodology/CHANGELOG.md` entry records it done (plan R23: open work lives here, not in GitHub
 issues).*
 
-## Before the CRAN upload (R175; Mark's pick "Fix all four first", S103)
-
-*S103's hand test of the 1.0.0 tarball found these (`docs/planning/cran-submission-runbook.md`, the record). Each is
-its own strict-TDD session and changes shipped paths; after all four, a new tarball, 17n's gate and 17o's runs again,
-then 17p. Scope, measurements to make first and DONE: `docs/planning/cran-submission-plan.md` "Phases H1-H4".
-Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176), H2 DONE (S105, R177), H3 DONE (S106, R178; `methodology/CHANGELOG.md`).*
-
-- [ ] **H4. Say how to move around a drawing** (READY, Effort S, a guess; finding 4) -- a two-finger swipe zooms
-      (visNetwork's default), a drag on blank space moves the picture, a drag that starts on an animal moves that
-      symbol alone, a click puts the animal in the app's focal box; the app says none of it, `vignettes/drawing.Rmd:20`
-      says "drag to move the picture", `README.md:125` and `vignettes/pedkindraw.Rmd:185` name zooming only. Picker
-      first: a line under the app's drawing (`R/pedigreeApp.R:860`), the documents' sentences, visNetwork's
-      navigation buttons; the README ships, so ask before changing it (Mark's S101 hold was on its badges).
-
 ## Up Next
 
 - [ ] **Reword `DIVERGENCE.md`'s older rows to R98's "at the switch"** (READY, Effort S, documentation only; R98)
