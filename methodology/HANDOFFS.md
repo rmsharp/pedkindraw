@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S109
 date: 2026-11-29
-status: pending
-active_task: 17o again. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: 17o again's first session DONE (R181): runbook and cran-comments.md name the second tarball (6ffc8b9b...), its 7 run lines marked; win-builder x3 and R-hub 46247998072 started (R-hub OK x3), the macOS builder 502. Next: the fold-in, then 17p.
+what_was_done: claim 5e4a3b3; work 4cb2031; close-out 1 0051729; close-out 2. Detail: SESSION_NOTES.md, CHANGELOG.md.
+next_steps: fold in the 17o results: Mark's 3 emails, R-hub's line, the macOS builder once more (SESSION_NOTES.md What You Must Do).
+key_files: cran-comments.md:31-64; docs/planning/cran-submission-runbook.md:127, :198; docs/planning/cran-submission-plan.md:1204.
+gotchas: tree frozen (R172); 22 CRAN-mode test files (dragon 54); win-builder folders go ~72 h after the check; HANDOFFS.md near its limit (:404).
+runtime_smoke: no package file changed. quality_ratchet: 6/7 pass · 0 fail · 1 unmeasured · results 66b45cf8f601 · manifest 4127d978ffc1; unmeasured: test-suite-warnings-zero (1,200 s limit, load ~137) — by hand: 17,447 expectations, 0 failed, WARN 0.
+changelog_ref: CHANGELOG.md "2026-11-29 · [BL-Phase 17] S109: Phase 17o again's first session DONE (R181)"
+commit: close-out 2 (the commit holding this receipt)
 ```
 
 ```handoff
