@@ -14,8 +14,10 @@ NOTE each (the new-submission one), and R-hub run 46055056615, `Status: OK` on i
 below). The macOS builder answered 502 to all three uploads (19:12:25 and 19:58:51 UTC, S101; 20:07:45 UTC, S102),
 so its line was dropped (Mark, R174). **They run again on the second tarball (R175, R180):** Mark's hand test found
 four things he chose to fix before the upload (the record below; H1-H4, S104-S107), each changing shipped paths, so
-17n's gate ran again (S108) and built the tarball in section 2. These runs check that one, the macOS builder tried
-once more, and `cran-comments.md`'s lines for them are marked again (S109). Run them again only if a shipped path
+17n's gate ran again (S108) and built the tarball in section 2. **Run again, 2026-11-29, on that one (S109 started
+them, S110 read them):** win-builder's three checks, 1 NOTE each (the new-submission one), and R-hub run
+46247998072, `Status: OK` on its three platforms (the record below). The macOS builder answered 502 again (09:33:19
+UTC, S109; 15:35:45 UTC, S110), so its line was dropped again (Mark, R182). Run them again only if a shipped path
 changes (step 1), which needs a new tarball too; then each section below is the recipe.
 
 **How long.** win-builder usually answers within an hour of a check starting, but its R-devel queue held a pedkindraw
@@ -108,9 +110,9 @@ and Intel macOS runners (R-hub's `platforms.json`). Results are in the Actions t
 
 | Check | Expected |
 |---|---|
-| win-builder R-devel | 0 errors, 0 warnings, 1 NOTE (Maintainer; "New submission"); "Check time in seconds" 540 or less (R85; 17k's reading was 321 s, the first tarball's 207 s) |
+| win-builder R-devel | 0 errors, 0 warnings, 1 NOTE (Maintainer; "New submission"); "Check time in seconds" 540 or less (R85; 17k's reading was 321 s, the first tarball's 207 s, the second's 205 s) |
 | win-builder R-release and R-oldrelease | 0 errors, 0 warnings, the same NOTE |
-| macOS builder | 0 errors, 0 warnings; not used before, so read any NOTE (S102: down all three tries, its line dropped, R174) |
+| macOS builder | 0 errors, 0 warnings; not used before, so read any NOTE (S102: down all three tries, its line dropped, R174; S109 and S110: down twice more, dropped again, R182) |
 | R-hub linux, windows, macos | `Status: OK` (its check step is r-lib's `check-r-package`, as CI's is, which turns the incoming check off); its tests in CRAN mode, 22 files (H1's `test_layoutTieOrder.R` is not in the slow list; R-hub's `setup-r` step sets `NOT_CRAN` to false; nprcgenekeepr's R-hub run read its CRAN-mode count) |
 
 - **Words in the NOTE.** If win-builder's NOTE lists "Possibly misspelled words in DESCRIPTION" (IBD, Schaid,
@@ -206,3 +208,19 @@ file holds only what CRAN reads), then confirm by the link CRAN emails to the ma
   package files: R-CMD-check run 46218390539, 5 jobs `Status: OK` (Ubuntu's R-devel 2026-11-27 r91004).
 - **nprcgenekeepr at S109's Orient:** unchanged: `3e06730c5`, its tree clean, the same 4 commits on the copied files
   since `baef1e12c`; the drift tool 91 / 23 / 0.
+- **The results on the second tarball (S110, 2026-11-29; read from each folder's files, which win-builder removes
+  about 72 hours after the check):** win-builder R-devel (2026-11-17 r90926 ucrt; folder `hSPf1JvI50XX`, check
+  started 09:34:16 UTC), R-release (4.6.2; `N5OxPHeFqmTf`, 09:40:14 UTC) and R-oldrelease (4.5.3; `0XQC0DoE71ig`),
+  each on Windows Server 2022 x64 (build 20348): `00check.log` `Status: 1 NOTE`, the incoming check's Maintainer line
+  and "New submission" alone (no misspelled words, no URL), the other 45 checks OK, the three logs the same but for
+  timings and R 4.5.3's missing `current time` line; "Check time in seconds" 205, 201 and 229 (R85's limit 540);
+  `tests/testthat.Rout` `[ FAIL 0 | WARN 0 | SKIP 28 | PASS 2718 ]` on each (the local check's 27 skips and one test
+  skipped on Windows, `test_savePedigreeDiagram.R:532`), `proc.time()` elapsed 78.15, 78.78 and 92.84 s against CPU
+  (user + system) 78.21, 78.79 and 92.82 s (dragon 8). R-hub run 46247998072 (GitHub's `3ef7930`, the package files
+  `6dfe0c6`'s), read from its job logs: linux (Ubuntu 26.04.1, R-devel 2026-11-28 r91005) and macos (Sequoia 15.7.9,
+  Intel x86_64-apple-darwin20, r91005) `[ FAIL 0 | WARN 0 | SKIP 27 | PASS 2719 ]`, windows (Server 2022 build 26100,
+  r90926) `SKIP 28 | PASS 2718`, `Status: OK` on each; its jobs about 4, 5 and 11 minutes. The macOS builder: 502 at
+  09:33:19 UTC (S109) and 15:35:45 UTC (S110; its `/v1/` address 502, its form page 200), its fifth refusal since
+  S101; its line dropped again (Mark, R182).
+- **nprcgenekeepr at the fold-in (S110, 15:56 UTC):** unchanged: `3e06730c5`, its tree clean, the same 4 commits on
+  the copied files; the drift tool 91 / 23 / 0.
