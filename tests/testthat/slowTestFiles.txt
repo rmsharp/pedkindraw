@@ -35,6 +35,8 @@ test_correctParentSex.R
 test_diagramSolverEquivalence.R
 test_drawPedigreeDiagram.R
 test_drawPedigreeDiagramLegendLines.R
+test_drawPedigreeDiagramMoves.R
+test_drawPedigreeDiagramMovesDocs.R
 test_evaluatedMark.R
 test_findAvailAffected.R
 test_findAvailNonInform.R
