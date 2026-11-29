@@ -11,13 +11,7 @@ issues).*
 *S103's hand test of the 1.0.0 tarball found these (`docs/planning/cran-submission-runbook.md`, the record). Each is
 its own strict-TDD session and changes shipped paths; after all four, a new tarball, 17n's gate and 17o's runs again,
 then 17p. Scope, measurements to make first and DONE: `docs/planning/cran-submission-plan.md` "Phases H1-H4".
-Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176), H2 DONE (S105, R177; `methodology/CHANGELOG.md`).*
-
-- [ ] **H3. The speed page's two tables say what each holds** (READY, Effort S, documentation; finding 2) --
-      `vignettes/speed.Rmd`'s first table, "The computations the packages share", is the November study's
-      computations (R153); the second, "The other functions kinship2 or Pedixplorer also has", holds 9 that all three
-      packages share (`bitSize()` among them), and the page does not say why. New headings and a sentence, the words
-      by picker; `tools/checkSpeedTables.R` passes unchanged.
+Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176), H2 DONE (S105, R177), H3 DONE (S106, R178; `methodology/CHANGELOG.md`).*
 
 - [ ] **H4. Say how to move around a drawing** (READY, Effort S, a guess; finding 4) -- a two-finger swipe zooms
       (visNetwork's default), a drag on blank space moves the picture, a drag that starts on an animal moves that
@@ -263,7 +257,11 @@ Suggested order H1, H2, H3, H4 (Mark picks). H1 DONE (S104, R176), H2 DONE (S105
       same comparison on Ubuntu release: run 45888606992's attempt 1 failed `:184` with the feature pedigree's
       legend 50.2% differing (bound 1.0%), its rerun passed (PASS 17045); and S96's second local full run had 1
       error in the same test at load average 9-10 (the file alone 235 of 235; its message not kept). So it is not
-      Windows-only.
+      Windows-only. S106, locally on macOS: GREEN's first full run (1,343 s; load average 54-66, the 15- and 5-minute
+      averages as it ended, from work outside the session) failed the comparison (now `:217`) with the feature
+      pedigree's legend 53.4% differing (bound 1.0%); the file alone then failed 1 of 240 once (which expectation
+      not kept) and passed once; the next full run (691 s, load falling from 18) passed. A vignette-only change,
+      which neither the file nor its helper reads.
 
 - [ ] **The app's click test times out on macOS now and then** (DECISION NEEDED, Effort S, a guess; found S88,
       S93) -- `test_pedigreeAppBrowser.R:103` ("a click on a repeat or an animal makes it the focal animal"):
