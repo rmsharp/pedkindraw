@@ -108,6 +108,15 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 109 Did
+**Deliverable:** 17o again (plan `:1143`; H1-H4's "Then" `:1328`): the runbook pointed at S108's tarball
+(`6ffc8b9b…`), then the outside runs on Mark's pick (D9) (IN PROGRESS).
+**Started:** 2026-11-29 03:26 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "17o again (Recommended)" (orient
+picker).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+
 ### What Session 108 Did
 **Deliverable:** 17n again (plan `:1053`; H1-H4's "Then"), the full local gate on a new tarball. DONE (R180).
 **Started:** 2026-11-29 01:11 CST · **Model:** Claude Opus 5.5 · **Mark's picks (each the recommended option):**

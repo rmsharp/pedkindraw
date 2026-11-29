@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] S109 (in progress): 17o again, the runbook to the new tarball and the outside runs, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S109's stub), `methodology/HANDOFFS.md` (S109's `status: pending` receipt) and this entry. The deliverable is 17o again (plan `:1143`, Mark's orient pick, the recommended option): runbook sections 1-2 and the record to S108's tarball (`6ffc8b9b…`), then the outside runs only on Mark's pick (D9).
+- **Commit/PR:** the S109 claim commit · **Session:** S109 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `3e06730c5` with the same 4 commits on the copied files, a clean tree; ledgers current at `3ef7930`, no ghost session, no merge; S108's receipt complete; quality-gate citation matches the results file, `dd3bb45ce615`; the tarball's SHA-256 `6ffc8b9b…`; `HANDOFFS.md` 257,923 B before this receipt).
+
 ### 2026-11-29 · [BL-Phase 17] S108 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `977ecb3..04be786` (claim, close-out 1 and 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check 46218390539 5/5). Close-out 2b (this entry) touches only this file, so the line numbers the handoff cites in other files stay as written.
 - **Commit/PR:** the push of `04be786`; close-out 2b (this entry) · **Session:** S108 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `04be786`; `gh run list` showed no new run.
