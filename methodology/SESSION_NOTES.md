@@ -10,113 +10,98 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 
 ## ACTIVE TASK
 **Task:** Phase 17, the CRAN submission (`docs/planning/cran-submission-plan.md`). 17a-17o DONE (S33-S102); G1-G17
-DONE (S42-S77); the hand test DONE (S103, R175), its fixes H1-H4 (S104-S107, R176-R179); 17n again DONE (S108, R180).
-**S109: 17o again's first session DONE (R181):** the runbook (`docs/planning/cran-submission-runbook.md`) and
-`cran-comments.md` name the second tarball, `pedkindraw_1.0.0.tar.gz` at the root (git-ignored), 1,731,455 B, SHA-256
-`6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9`; `cran-comments.md`'s 7 lines for the outside runs
-read "to be run before submission" again. **The runs, started 2026-11-29 by Mark's pick (D9):** win-builder R-devel,
-R-release and R-oldrelease by FTP (reply 226 each, 09:32:59-09:33:06 UTC; results go by email to Mark; R-devel's had
-left its queue by 09:37 UTC, so it started); R-hub run 46247998072 (09:33:31 UTC, on GitHub's `3ef7930`, whose package
-files are `6dfe0c6`'s; done by 09:44:42 UTC, `Status: OK` on all 3 jobs, S109's reading in What You Must Do 3); the
-macOS builder 502 at 09:33:19 UTC, its fourth refusal.
-**Next: 17o again's second session, "fold in the 17o results"** (runbook section 7, `:127`): Mark pastes win-builder's
-three emails; R-hub read with `gh`; the macOS builder once more; the 7 lines filled; then 17p (Mark's upload).
-**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). S109 changed documents only and
+DONE (S42-S77); the hand test DONE (S103, R175), its fixes H1-H4 (S104-S107, R176-R179); 17n again DONE (S108, R180);
+**17o again DONE (S109-S110, R181-R182).** The second tarball, `pedkindraw_1.0.0.tar.gz` at the root (git-ignored),
+1,731,455 B, SHA-256 `6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9`, checked outside the Mac:
+win-builder R-devel (r90926), R-release (4.6.2) and R-oldrelease (4.5.3) `Status: 1 NOTE` each, the Maintainer line
+and "New submission" alone, the CRAN-mode tests `[ FAIL 0 | WARN 0 | SKIP 28 | PASS 2718 ]`, check time 205, 201 and
+229 s; R-hub run 46247998072 `Status: OK` on Linux, Windows and Intel macOS; the macOS builder 502 a fifth time, its
+line dropped again (Mark, R182). `cran-comments.md`'s 7 lines are filled (`grep -c 'to be run before submission'
+cran-comments.md` prints 0).
+**Next: 17p, Mark's upload** (runbook section 8, `:141`; plan `:1375`): Mark uploads the tarball above at
+<https://cran.r-project.org/submit.html> with `cran-comments.md` pasted whole, then confirms by the link CRAN emails
+the maintainer. **HARD STOP: no session uploads.** The plan's 17p: "A session records it in the ledger. If the
+incoming pretest fails, the work returns to the phase that owns the failure."
+**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). S110 changed documents only and
 pushed them with the skip marker; the package's CI is `6dfe0c6`'s (R-CMD-check run 46218390539 5/5 `Status: OK`).
-**The orient picker:** "(Recommended)" on "Fold in the 17o results", under its condition: Mark has win-builder's three
-emails (S109's D9 option said so). If they have not come, say which part can run without them (R-hub's line, the macOS
-builder) and offer `:404` second. Name the rest of the backlog in the question: 41 items, unchanged by S109, at the same
-lines S108 listed (`grep -n '^- \[ \]' methodology/BACKLOG.md`, re-run at S109's close-out): outside the shipped files
-READY `:11`, `:168`, `:177`, `:187`, `:202`, `:274`, `:283`, `:292`, `:299`, `:308`, `:318`, `:324`, `:338`, `:343`,
-`:394`, `:413`; changing shipped files (only by Mark's pick; the tree is frozen, R172) `:29`, `:39`, `:45`, `:55`,
-`:64`, `:97`, `:208`, `:378`; after acceptance `:355`, `:364`; NEEDS DECISION `:73`, `:81`, `:90`, `:103`, `:239`,
-`:261`, `:384`, `:404`; "Waiting on Mark" `:131`, `:138`, `:145`, `:157`. Not offered: `:114` (an nprcgenekeepr session,
-R101), `:20` and `:125` (BLOCKED on acceptance).
-**Say in the orient report that `:404` (`HANDOFFS.md`'s growth) is forcing itself:** with S109's receipt the file is
-259,227 B, 2,917 B under the 262,144 B where a default read returns nothing: room for S110's receipt
-only if it is short (S109's 1,303 B). `CHANGELOG.md` is 222,577 B, over its 196,608 B trim budget (the trimmer's
-`--check` fires; 39.6 KB under 262,144 B): the same decision, not yet a backlog item; say so with `:404`.
-**Session boundary:** the fold-in is one session (S102's took one); then 17p is Mark's.
-**Priority:** HIGH (the release waits on the results).
+**The orient picker:** Mark picked no next task at S110's close-out. In the orient report, ask (in the picker's
+question) whether he has uploaded and what CRAN has sent. Put "(Recommended)" by that answer: a CRAN reply that names
+a problem first (read it; a fix is its own strict-TDD session and reopens 17n, R172); otherwise `:404`, because the
+file it is about can hold about two more short receipts, S111's included (Gotchas). If Mark has uploaded, recording
+it (a `CHANGELOG.md` entry for his action, the plan's 17p paragraph, the roadmap) is small; offer it as its own
+option. Name the rest of
+the backlog in the question: 41 items, unchanged by S110 (`grep -n '^- \[ \]' methodology/BACKLOG.md`, re-run at
+S110's close-out): outside the shipped files READY `:11`, `:168`, `:177`, `:187`, `:202`, `:274`, `:283`, `:292`,
+`:299`, `:308`, `:318`, `:324`, `:338`, `:343`, `:394`, `:413`; changing shipped files (only by Mark's pick; the tree
+is frozen, R172) `:29`, `:39`, `:45`, `:55`, `:64`, `:97`, `:208`, `:378`; after acceptance `:355`, `:364`; NEEDS
+DECISION `:73`, `:81`, `:90`, `:103`, `:239`, `:261`, `:384`, `:404`; "Waiting on Mark" `:131`, `:138`, `:145`, `:157`.
+Not offered: `:114` (an nprcgenekeepr session, R101), `:20` and `:125` (BLOCKED on acceptance).
+**Session boundary:** each is one session; 17q (plan `:1381`) waits for CRAN's acceptance.
+**Priority:** HIGH (`:404` blocks every later receipt).
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr's log on the copied files,
    `files=($(grep -l 'Copied from nprcgenekeepr' R/*.R tests/testthat/*.R | xargs -n1 basename | sed 's#^#*/#'));
    git -C ../nprcgenekeepr log --oneline baef1e12c..HEAD -- "${files[@]}"`: the same 4 commits (`4283e3502`,
-   `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `3e06730c5` (S109's Orient). Runbook section 1 (`:31`):
-   both diffs print nothing; the tarball's SHA-256 `6ffc8b9b…2fd464c9`.
-2. **win-builder** (runbook sections 3 `:60`, 6 `:107`): read each email's folder, `00check.log` and
-   `tests/testthat.Rout` (S102's way). Each folder goes about 72 hours after its check, so by about 2026-12-02 09:30
-   UTC. Expected (runbook section 6): `Status: 1 NOTE`, the Maintainer line and "New submission" alone; "Check time
-   in seconds" 540 or less (the first tarball's 207; this one runs a 22nd file, so somewhat more is likely, a guess);
-   the CRAN-mode tests `FAIL 0 | WARN 0` (locally `SKIP 27 | PASS 2719`). An upload gives no receipt: never upload
-   again because an email is late; `curl -sS ftp://win-builder.r-project.org/R-devel/` lists what has not started.
-3. **R-hub run 46247998072, finished; S109 read it (re-read it before filling the line, as S102 did):** `gh run view
-   46247998072 --log | grep -E ' version +R |  os +|Status: |\[ FAIL'` (the macOS job prints its R and system only
-   as `* using R ...` and `* running under: ...`). linux: Ubuntu 26.04.1, R-devel 2026-11-28 r91005, `[ FAIL 0 | WARN
-   0 | SKIP 27 | PASS 2719 ]`; windows: Server 2022 x64 (build 26100), r90926 ucrt, `SKIP 28 | PASS 2718`; macos:
-   Sequoia 15.7.9, Intel (x86_64-apple-darwin20), r91005, `SKIP 27 | PASS 2719`; `Status: OK` on each; the jobs 4,
-   5 and 11 min (macOS 45 min on the first tarball).
-4. **The macOS builder** (runbook section 4, `:80`): try once more; if it answers 502 again, a picker on dropping its
-   line (as R174 did); if it takes the upload, keep the reply's link and read its results there.
-5. **`cran-comments.md`:** fill the 7 lines (`:31`, `:43`, `:59`-`:62`, `:64`) so `grep -c 'to be run before
-   submission' cran-comments.md` prints 0. S102's filled lines are the template: `git show 3ef7930:cran-comments.md`,
-   its `:30`-`:32`, `:43`-`:44`, `:60`-`:66`. Lines at most 78 characters, the file's width. Then the results go into
-   the runbook's record (`:147`; the second tarball's bullet `:198`) and a "session two" paragraph in the plan's 17o
-   entry (after `:1204`); the drift tool and nprcgenekeepr's log again (the DONE list, plan `:1149`).
-6. Then 17p, Mark's upload (runbook section 8, `:139`). **HARD STOP:** no session uploads.
-7. **CI on every push:** documents only with the skip marker run nothing. A push of a shipped file runs five jobs;
+   `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `3e06730c5` (S110, 15:56 UTC). Runbook section 1 (`:33`):
+   both diffs print nothing (write the 11 paths out: zsh does not split a variable); the tarball's SHA-256
+   `6ffc8b9b…2fd464c9`.
+2. **Ask Mark** whether he has uploaded (17p) and what CRAN has sent. Do not guess CRAN's steps or their wording;
+   read what he pastes. A reply that names a problem: stop and read it (runbook section 6's bullets `:118`-`:127`
+   say what to do with a misspelled word or a URL); any fix to a shipped file reopens 17n (R172).
+3. **If he has uploaded:** record his action: a `CHANGELOG.md` entry (`[BL-Phase 17]`, the date and time he gives, the
+   tarball's SHA-256), a "DONE" line in the plan's 17p (`:1375`), the roadmap (`methodology/ROADMAP.md:120`), the
+   plan's Next line (`docs/planning/standalone-pedigree-package-plan.md:118`).
+4. **`:404`** (`methodology/BACKLOG.md:404`, DECISION NEEDED): `HANDOFFS.md` is 260,199 B after S110's receipt,
+   1,945 B under the 262,144 B at which a default read returns nothing. The backlog's choices: shorter receipts
+   (each field a pointer), a `--force` archive by Mark's ruling (the trimmer refuses by its SRF rule), or both.
+   `CHANGELOG.md` (about 226,000 B) is over its 196,608 B budget too (`python3 methodology/methodology_trim.py --file
+   methodology/CHANGELOG.md --check` fires; SRF 1.2668): the same decision, not yet a backlog item. Measure what each
+   choice leaves before the picker (Learning 17).
+5. **17q after acceptance** (plan `:1381`): the tag, the GitHub release, `.9000`, the README's CRAN install and badges
+   (backlog `:364`), CRAN's check page a few days later.
+6. **CI on every push:** documents only with the skip marker run nothing. A push of a shipped file runs five jobs;
    known flakes `:208`, `:239`, `:261` (rerun a failed job once); read each job's `Status:` line.
 
 ### Gotchas
-- **The tree is frozen (R172).** Any shipped-file change reopens 17n (about 2.5 hours with the A/B) and needs a new
-  tarball and these runs again; it needs Mark's pick first. The runbook and `cran-comments.md` are not in the tarball
+- **No session uploads; do not run the outside checks again** for this tarball: the runbook's record (`:211`) holds
+  what S110 read. win-builder removes its folders about 2026-12-02 09:30 UTC.
+- **The tree is frozen (R172).** Any shipped-file change reopens 17n (about 2.5 hours with the A/B), needs a new
+  tarball and 17o's runs again, and needs Mark's pick first. `cran-comments.md` and `docs/` are not in the tarball
   (`.Rbuildignore` `:25`, `:31`).
-- **A CRAN check runs 22 test files now, not 21:** H1's `test_layoutTieOrder.R` is not in `slowTestFiles.txt` and
-  skips nothing (dragon 54). Locally the CRAN-mode tests took 34.9 s against the first tarball's 27.9 s. If
-  win-builder's check time nears 540 s, that file is the one new to a CRAN check (not timed alone).
+- **`HANDOFFS.md` has room for about two short receipts** (What You Must Do 4): 1,945 B, and S110's receipt is about
+  970 B with its fences. S111's fits if as short; then about 1 KB is left, so `:404` is decided by S111, or S112 at the
+  latest, before its claim.
+- **Windows skips one more test** than the Mac: `test_savePedigreeDiagram.R:532` ("On Windows"), so win-builder and
+  R-hub's windows read `SKIP 28 | PASS 2718` against `SKIP 27 | PASS 2719`, as S102's 27 against 26. Not a fault.
+- **The macOS builder's line is dropped** (R174, R182): it refused all 5 uploads since S101 (502; its form page 200).
+- **win-builder's tests output** is at `<folder>/examples_and_tests/tests/testthat.Rout`; its folder pages are German
+  ("Zum übergeordneten Verzeichnis"). Each download went to its own scratch folder.
 - **A number in `cran-comments.md` is a claim no check reads** (dragon 54): recount from the tree if anything shipped
-  changes; count by file name (a path pattern through `/testthat/` matched every file).
-- **The macOS builder:** its form page answers 200 while its upload address answers 502; read the upload's status.
-- **R-hub checks GitHub's `master`**, not the tarball: runbook section 1's second diff is what it checks. A push of
-  documents while it runs does not change the run (it checked out `3ef7930`).
-- **`gh workflow list` shows R-hub's workflow as "R-hub"**, its `name:`; `gh workflow run rhub.yaml` takes the file.
-- **The speed page is the dated record (R180):** not a change to make; say so if a reviewer asks.
-- **A transient GitHub 503** for `README.md`'s link to `DIVERGENCE.md` showed once (dragon 53): re-read it with
-  `tools:::check_url_db(tools:::url_db_from_package_sources(<dir>))` before rerunning a check. Runbook section 6's
-  bullets (`:116`-`:125`) say what to do with a misspelled-words NOTE, a URL, R-devel over 540 s, or R-hub's install.
-- **Load (dragon 51):** at load about 137 from other projects' Python and vitest (5.7 at S109's Orient), the ratchet's
-  suite gate hit its 1,200 s limit (unmeasured); its command by hand took 1,126 s at load 41-129, WARN 0. Read
-  `uptime` first; if a picture test fails under load, rerun the file once, then the suite.
-- **The scratch R home** (dragon 45) sees `~/Library/R/arm64/4.6/library` unless `R_LIBS_USER` is set too.
-- **testthat's progress reporter stops after 10 failures**: count failures with `reporter = "silent"`.
-- **`htmltools` is not in `DESCRIPTION`:** build a test page with `htmlwidgets::saveWidget()` (dragon 52).
-- **R's event loop (dragon 50):** the paused-Chrome test (`test_savePedigreeDiagram.R:670`) runs the loop mid-suite.
-- **The 11-second-start PNG test** found a process left after its save in 3 of 17 runs (backlog `:274`): rerun once.
-- **websocketpp's "[warning] got non-close frame while closing"** prints in logs (backlog `:283`); not a failure.
-- **A scratch copy of the tree (`git archive HEAD | tar -x -C <dir>`) runs only with renv's library and no
-  `.Rprofile`:** `env -u RENV_PROJECT R_LIBS=<lib> R_LIBS_USER=<lib> Rscript --no-init-file ...`.
-- **RStudio cannot open a file in Claude's scratchpad:** a script Mark runs goes under his home folder (dragon 48).
+  changes.
+- **A transient GitHub 503** for `README.md`'s link to `DIVERGENCE.md` showed once (dragon 53); if CRAN's pretest names
+  a URL, check it with `tools:::check_url_db(tools:::url_db_from_package_sources(<dir>))` before acting (dragon 10).
+- **R-hub checks GitHub's `master`**, not the tarball; `gh workflow list` shows its workflow as "R-hub".
+- **Load (dragon 51):** S110's ratchet read 7/7, 0 unmeasured, at load 16-79 (about 20 min); S109's suite gate hit
+  its 1,200 s limit at load about 137, so run its command by hand if that recurs. Read `uptime` first.
 - **While Mark tests or asks, answer each question; no close-out picker until he says he has finished** (memory).
 - **The rulings table's R172 and R173 rows have 2 of its 4 cells** (`docs/planning/standalone-pedigree-package-plan.md`
-  `:357`-`:358`), left as found; R174-R181 (`:359`-`:366`) have all 4.
-- **Seen, not acted on (S104):** in ED5PDV's drawing the dashed "same animal" line from 5LDNWE runs through D1WP48's
-  label. Not a backlog item; say so to Mark if a drawing session meets it.
+  `:357`-`:358`), left as found; R174-R182 (`:359`-`:367`) have all 4. Table cells avoid `|`, even in code.
 - **Say why before running a check the plan does not list** (S100).
-- **Carried:** `"${VAR:?}"` in `rm -rf`; zsh does not split an unquoted variable (use an array); local runs use
-  renv's lock (Bioconductor 3.23), CI does not; run the full suite alone; backslashes in `Rscript -e` go in a file;
-  the 5-file cap splits commits; `CLAUDE.md` is over its budget (learnings go to the cran plan's dragons, now 54);
-  keep the receipt short (`:404`); the ratchet's run takes 12-20 min.
+- **Carried:** `"${VAR:?}"` in `rm -rf`; zsh does not split an unquoted variable (use an array); a scratch copy of the
+  tree runs only with renv's library and no `.Rprofile`; RStudio cannot open a file in Claude's scratchpad; local runs
+  use renv's lock (Bioconductor 3.23), CI does not; `CLAUDE.md` is over its budget (learnings go to the cran plan's
+  dragons, now 54); the ratchet's run takes 12-20 min.
 - **Words:** describe each result by what it measured, never call one "real" (memory, S84).
 
 ### Key files
-- The CRAN plan `docs/planning/cran-submission-plan.md`: status `:39`; 17n DONE again `:1104`; 17o `:1143` (its DONE
-  list `:1149`; again, session one `:1204`); "Phases H1-H4" `:1225` (Then `:1348`); 17p `:1355`; session map `:1390`;
-  dragons 53 `:1728`, 54 `:1735`.
-- `docs/planning/cran-submission-runbook.md`: intro `:12`; sections 1 `:31`, 2 `:45` (SHA-256 `:51`), 3 `:60`, 4
-  `:80`, 5 `:92`, 6 `:107`, 7 `:127`, 8 `:139`; the record `:147` (the second tarball `:198`, nprcgenekeepr `:207`).
-- `cran-comments.md`: the 7 marked lines `:31`, `:43`, `:59`-`:62`, `:64`.
-- `docs/planning/standalone-pedigree-package-plan.md`: Next `:118`; R181 `:366`. `methodology/ROADMAP.md:120`.
+- `cran-comments.md` (71 lines): what Mark pastes into CRAN's comment box; its run lines `:30`-`:32`, `:44`-`:45`,
+  `:61`-`:67`.
+- `docs/planning/cran-submission-runbook.md`: intro `:7`; section 1 `:33`; 6 `:109`; 8 `:141`; the record `:149` (the
+  second tarball `:200`, S110's results `:211`, nprcgenekeepr at the fold-in `:225`).
+- The CRAN plan `docs/planning/cran-submission-plan.md`: status `:39`; 17o `:1143` (again, session two `:1224`); 17p
+  `:1375`; 17q `:1381`; session map `:1435`; dragon 54 `:1755`.
+- `docs/planning/standalone-pedigree-package-plan.md`: Next `:118`; R182 `:367`. `methodology/ROADMAP.md:120`.
 - `methodology/BACKLOG.md:404` (`HANDOFFS.md`'s growth).
 
 ### How You Will Be Evaluated
@@ -132,12 +117,45 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 110 Did
-**Deliverable:** 17o again's second session, "fold in the 17o results" (runbook section 7 `:127`; Mark's orient
-pick, the recommended option): win-builder's three results, R-hub's line, the macOS builder once more, the 7 lines.
-(IN PROGRESS)
-**Started:** 2026-11-29 09:33 CST · **Model:** Claude Opus 5.5
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable:** 17o again's second session, "fold in the 17o results" (runbook section 7; plan 17o `:1224`). DONE, so
+17o again DONE (R182).
+**Started:** 2026-11-29 09:33 CST · **Model:** Claude Opus 5.5 · **Mark's picks (each the recommended option):**
+"Fold in the results" (orient); "Drop its line" (the macOS builder). Mark pasted win-builder's three emails.
+**Commits:** claim `36d6e8a`; work `2db6981` (`cran-comments.md`, the runbook); close-out 1 `63ae963` (plans, R182,
+roadmap); close-out 2 (these notes, the receipt, the ledger; the gate results file is git-ignored); pushed after,
+documents only, with the skip marker.
+**Measured:** each win-builder folder's files (each downloaded to its own scratch folder): R-devel `hSPf1JvI50XX`,
+R-release `N5OxPHeFqmTf`, R-oldrelease `0XQC0DoE71ig`, Windows Server 2022 x64 (build 20348): `Status: 1 NOTE`, the
+Maintainer line and "New submission" alone, 45 other checks OK, the logs equal but for timings, the R line and R
+4.5.3's missing `current time`; tests `[ FAIL 0 | WARN 0 | SKIP 28 | PASS 2718 ]` each (27 "On CRAN", 1 "On Windows",
+`test_savePedigreeDiagram.R:532`), elapsed 78.15 / 78.78 / 92.84 s against CPU 78.21 / 78.79 / 92.82; check time (the
+emails) 205 / 201 / 229 s. R-hub run 46247998072 re-read from its log: as S109 read it, no NOTE, WARNING or ERROR line.
+The macOS builder 502 at 15:35:45 UTC (form 200, `/v1/` 502). Runbook section 1's diffs empty (a control diff of
+`docs` lists 4 files); drift 91 / 23 / 0 and nprcgenekeepr unchanged at Orient and 15:56 UTC. Gates:
+quality_ratchet 7/7 pass, 0 fail, 0 unmeasured at `63ae963` (results `dd3bb45ce615`), load 16-79.
+
+#### Session 109 Handoff Evaluation (by Session 110)
+**Score: 9/10.** ROI high: Orient, both pickers and the whole fold-in ran from its notes.
+- **What helped:** What You Must Do 1 (91 / 23 / 0, the 4 commits, `3e06730c5`, the SHA-256), exact; 2's expected
+  values and the 72-hour window; 3's R-hub command and readings, each matched on re-reading; 4's "a picker on
+  dropping its line", which set the second picker; 5's `cran-comments.md` lines (`:31`, `:43`, `:59`-`:64`) and S102's
+  template (`git show 3ef7930:cran-comments.md`, its lines), which made the fill a copy of reviewed wording; the 41
+  backlog lines, each exact; `:404`'s 259,227 B.
+- **What was missing:** that the runbook's intro and section 6's table also state the runs' progress (found by
+  reading); where the tests' output sits in a win-builder folder (`examples_and_tests/tests/`, found by listing).
+- **What was wrong:** `CHANGELOG.md`'s 222,577 B was its size before close-out 2b's entry (223,362 B at Orient).
+- **ROI:** high.
+
+**Self-assessment: 8/10.**
++ Orient in full, the claim before any work; every number the filled lines state read from its primary source (each
+  folder's `00check.log` and `testthat.Rout`, R-hub's job log), the three logs compared by `diff`, not by eye; the
+  macOS builder's state read before the upload and its picker; the record and plan written from the files, each
+  citation re-found by `grep` after the last edit.
+- **Slips:** a draft plan sentence claimed the 22nd test file "did not lengthen" the check (two runs, 205 against
+  207 s, do not show that), reworded to the measured times before the commit; R182's row first escaped `|` inside a
+  table cell where earlier rows avoid it; Orient's first diff used `$=P` with a fallback, re-run with the paths
+  written out and a control diff.
+- **Corrections by Mark:** none; both picks first try.
 
 ### What Session 109 Did
 **Deliverable:** 17o again's first session (plan `:1143`; H1-H4's "Then" `:1348`): the runbook and
@@ -219,50 +237,3 @@ second round with `2456253` as a third build (+1.2% from it to HEAD); 1 of 140 t
   the coverage sentence first credited H1 alone with the moved lines (H2's too); a printout with a mis-passed
   environment variable; the 3.24 test run's empty `_snaps` folder (removed before the build).
 - **Corrections by Mark:** none; both picks first try.
-
-### What Session 107 Did
-**Deliverable:** H4 (R175 finding 4; plan "Phases H1-H4"), saying how to move around a drawing, under strict TDD.
-DONE (R179).
-**Started:** 2026-11-28 19:47 CST · **Model:** Claude Opus 5.5 · **Mark's picks:** "H4: how to move a drawing" (orient);
-the places "The two vignettes", "The README (it ships)", "drawPedigreeDiagram()'s help" (not "The app's Diagram
-tab"); "Above the drawing" (unused, no app line); "Everything measured"; "No buttons; words only"; "Yes, proceed to
-RED", "Yes, proceed to GREEN", "Yes, proceed to REFACTOR" (each the recommended option where one was marked).
-**Commits:** claim `e96d700`; RED `85e2ab2`; GREEN 1 `cd32c3e` (vignettes, help); GREEN 2 `9f42d3a` (README);
-REFACTOR `6dfe0c6`; push 1 (`6eee495..6dfe0c6`; R-CMD-check run 46218390539 5/5 `Status: OK`, macOS at attempt 3 by
-Mark's pick, Ubuntu release at 2: backlog `:257` and `:208`); close-out 1 `b12a301` (plans, R179, dragon 52, roadmap, backlog);
-close-out 2 (these notes, the receipt, the ledger), pushed after.
-**Measured:** the extension was not connected, so chromote's DevTools events on the README's drawing, reading the vis
-network: the wheel zooms at the pointer (0.84 to 0.92), a sideways-only wheel nothing, Ctrl (a pinch) zooms; on a
-long page the wheel scrolls until the drawing reaches the pointer, then zooms it (scroll held at 1,620, zoom 0.84 to
-0.61), and scrolls the page with the pointer beside it; a drag from blank space moves the view, from an animal that
-symbol alone; a click highlights and fills "Select by id" (the help said "A click does nothing"); double-click
-nothing; a reload restores the view; navigation buttons cover the drawing's corners. Drafts on a scratch copy
-before the RED picker: docs tests 26 of 26 failing, with GREEN's words 26 of 26 passing; the guard 23 of 23 in 3 of
-3 runs, 8 failing with zoom and drags off. RED, GREEN and REFACTOR as predicted; each document byte for byte the
-measured draft; suites 1,247 tests, 17,447 expectations, 0 failed, WARN 0 (GREEN 1,025 s, REFACTOR 925 s, each
-test's count equal); lint 0; roxygen unchanged; drift 91 / 23 / 0.
-
-#### Session 106 Handoff Evaluation (by Session 107)
-**Score: 9/10.** ROI high: Orient, the orient picker and H4's framing picker ran from its notes.
-- **What helped:** What You Must Do 1 (91 / 23 / 0, the 4 commits, `3e06730c5`), exact; the 42 backlog lines, every
-  one exact (re-found after close-out 1, and close-out 2b said it touched only the ledger); 2's H4 list (the places
-  with their lines, `R/pedigreeApp.R:859`, `vignettes/drawing.Rmd:20`, `vignettes/pedkindraw.Rmd:185`,
-  `README.Rmd:26`/`:138` making `README.md:18`/`:125`, each exact; "check each statement in Chrome before writing
-  it"; ask before the README), which set the framing picker; the README render gotcha; "read `uptime`"; the
-  scratch-copy recipe, used for every draft run.
-- **What was missing:** that `htmltools` is not in `DESCRIPTION` (a draft test used it; found before RED); that new
-  test files go in `slowTestFiles.txt`; that `?drawPedigreeDiagram` said "A click does nothing" (found by reading);
-  the command that installs the package for the README render (found).
-- **What was wrong:** nothing found.
-- **ROI:** high.
-
-**Self-assessment: 8/10.**
-+ Orient in full, the claim before any work; every statement measured in Chrome before the framing picker, which
-  found the long-page trap and the help's wrong sentence; the tests and the words drafted and run on a scratch copy
-  before the RED picker, its counts exact at RED; the guard shown to fail with the moves off; GREEN byte for byte;
-  REFACTOR's 1,247 tests' counts equal to GREEN's.
-- **Slips:** a doubled path and a reload that dropped the page helpers in the first measurement runs; the first full
-  suite started with an unset output variable (stopped and restarted); a backslash in `Rscript -e` (a carried
-  gotcha); draft slips caught before RED: a tolerance too tight, `htmltools::`, a file name out of the list's order,
-  and a header claiming a trackpad measurement that was DevTools wheel events.
-- **Corrections by Mark:** none; every pick first try.

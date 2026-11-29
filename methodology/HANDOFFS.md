@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S110
 date: 2026-11-29
-status: pending
-active_task: 17o fold-in. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: 17o again DONE (R182): cran-comments.md's 7 lines filled (win-builder x3 1 NOTE, R-hub OK x3; macOS builder dropped). Next: 17p, Mark's upload.
+what_was_done: claim 36d6e8a; work 2db6981; close-out 1 63ae963; close-out 2. Detail: SESSION_NOTES.md, CHANGELOG.md.
+next_steps: ask Mark about 17p and CRAN's reply; else :404 (SESSION_NOTES.md What You Must Do).
+key_files: cran-comments.md:30-67; docs/planning/cran-submission-runbook.md:141, :211; methodology/BACKLOG.md:404.
+gotchas: no session uploads; tree frozen (R172); HANDOFFS.md under 2 KB from its read limit (:404).
+runtime_smoke: no package file changed. quality_ratchet: 7/7 pass · 0 fail · 0 unmeasured · results dd3bb45ce615 · manifest 4127d978ffc1
+changelog_ref: CHANGELOG.md "2026-11-29 · [BL-Phase 17] S110: Phase 17o again DONE (R182)"
+commit: close-out 2 (the commit holding this receipt)
 ```
 
 ```handoff
