@@ -221,6 +221,11 @@ issues).*
       `.startChrome()` (`:185`, `chromote::Chrome$new()` at `:381`), "port not open after 60 seconds", a folder left
       (the same Chrome); so 6 of 7 at `.renderPicture()`'s start, 1 at the recording's, and the title's "second
       start" no longer covers every case.
+      S107: the second at the recording's start (run 46218390539, job 141207535620, Ubuntu release, attempt 1):
+      `test_savePedigreeDiagram.R:207`, `.recordDiagramSvg()` (`R/savePedigreeDiagram.R:138`) to `.startChrome()`
+      (`:186`, `chromote::Chrome$new()` at `:382`), "port not open after 60 seconds", a folder left
+      (`org.chromium.Chromium.zOcUEx`); Status OK at its rerun (job 141213559201); so 6 of 8 at
+      `.renderPicture()`'s start, 2 at the recording's.
       S93 added a 60 s start wait (R166): an 11-s-slow stand-in passes, a hung Chrome does not. **Next (Mark's
       pick):** a diagnostic push, as S91's for the Windows hang (`89e28f1`; dragon 35): on the runners, many starts
       of each kind (with and without `--disable-lcd-text`, right after a close and alone), on release and oldrel-1,
@@ -257,6 +262,10 @@ issues).*
       rerun, `PASS 17099`): two pushes in a row. The browser had started; the click did not take. Not read further.
       S105: attempt 1 of run 46184940902 (job 141102631231), now at `test_pedigreeAppBrowser.R:91`, waiting for
       `s1` (the file's lines moved since); Status OK at its rerun (job 141108686541, `PASS 17126`).
+      S107: attempts 1 and 2 of run 46218390539 (jobs 141207535719, 141213559358), at `:103`, waiting for `g1`;
+      Status OK at attempt 3 (job 141234016366, `PASS 17149`), by Mark's pick of a third run. It was the first CI
+      run with S107's Chrome guard (`test_drawPedigreeDiagramMoves.R`), which runs before this file in the same
+      shared browser; here the click test passed in all 3 of S107's full suites, each with the guard before it.
 
 - [ ] **The 11-second-start PNG test finds a process left after its save, now and then** (READY: the diagnosis,
       Effort S-M, a guess; found S105) -- `test_savePedigreeDiagram.R`'s "a Chrome that takes 11 seconds to open

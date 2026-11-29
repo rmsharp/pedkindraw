@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S107
 date: 2026-11-28
-status: pending
-active_task: H4 (R175 finding 4): say how to move around a drawing, the places and words by picker, each checked in Chrome first, under strict TDD. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: H4 DONE (R179): the two vignettes, the README and ?drawPedigreeDiagram say how to move around a drawing, each statement held in Chrome by a test; so H1-H4 done. Next 17n again, then 17o again, then 17p.
+what_was_done: claim e96d700; RED 85e2ab2; GREEN 1 cd32c3e; GREEN 2 9f42d3a; REFACTOR 6dfe0c6; push 1 (R-CMD-check 46218390539 5/5 Status OK, macOS at attempt 3, Ubuntu release at 2: known flakes); close-out 1 b12a301; close-out 2.
+next_steps: 17n again on a new tarball (SESSION_NOTES.md What You Must Do 3), then 17o again, then 17p.
+key_files: docs/planning/cran-submission-plan.md:1053, :1266, :1659; vignettes/drawing.Rmd:20; R/drawPedigreeDiagram.R:166; tests/testthat/test_drawPedigreeDiagramMoves.R:36; methodology/BACKLOG.md:257, :400.
+gotchas: the tree freezes at 17n (R172); macOS's app click test failed twice on the guard's first CI run (backlog :257); README.md is rendered after installing; HANDOFFS.md about 257 KB, some 3 receipts from the 262,144 B limit (:400).
+runtime_smoke: both vignettes and README rendered; the guard drives the drawing in Chrome. quality_ratchet: 7/7 pass · 0 fail · 0 unmeasured · results dd3bb45ce615 · manifest 4127d978ffc1
+changelog_ref: CHANGELOG.md "2026-11-28 · [BL-H4] S107: H4 DONE (R179)"
+commit: close-out 2 (the commit holding this receipt)
 ```
 
 ```handoff
