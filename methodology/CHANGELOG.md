@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-H3] S106 push 2: the close-out to GitHub, no CI run
+- **Change:** pushed `4550332..754ea82` (close-out 1 and 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI was read at `4550332` (push 1). Close-out 2b (this entry) touches only this file, so the line numbers the handoff cites in other files stay as written.
+- **Commit/PR:** the push of `754ea82`; close-out 2b (this entry) · **Session:** S106 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `754ea82`; `gh run list` showed no new run.
+
 ### 2026-11-28 · [BL-H3] S106 push 1: H3's commits to GitHub, CI run
 - **Change:** pushed `6d0c826..4550332` (claim, RED, GREEN, REFACTOR); `vignettes/speed.Rmd` is a shipped path, so the package check, the speed-tables workflow and pkgdown ran.
 - **Commit/PR:** the push of `4550332` · **Session:** S106 · **Model:** Claude Opus 5.5 · **Verified:** speed-tables run 46204919123 success; pkgdown run 46204919090 success; R-CMD-check run 46204919060 success, all 5 jobs `Status: OK` at the first attempt, each `FAIL 0 | WARN 0`.
