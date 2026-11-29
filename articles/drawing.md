@@ -8,9 +8,15 @@ draws that layout as an interactive picture: in the RStudio viewer, in a
 web page or in a document such as this one. This vignette shows what a
 drawing shows and how to change it, one feature at a time, on small
 pedigrees typed in the code. The last drawing is the 375-animal example
-pedigree that comes with the package. In each drawing you can zoom with
-the mouse wheel or a trackpad, drag to move the picture, hover over an
-animal, and pick one in the “Select by id” box.
+pedigree that comes with the package. In each drawing, the mouse wheel
+or a two-finger swipe on a trackpad zooms in and out at the pointer, a
+drag that starts on blank space moves the picture, and a drag that
+starts on an animal moves that symbol alone, its lines following. With
+the pointer on a drawing, the wheel zooms the drawing instead of
+scrolling the page: to scroll past it, put the pointer beside it. Hover
+over an animal, or click it, to highlight the animals joined to it, and
+pick one in the “Select by id” box. To see the whole drawing again,
+reload the page.
 
 ## From a data frame to a drawing
 

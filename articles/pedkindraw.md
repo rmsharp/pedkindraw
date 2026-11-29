@@ -246,10 +246,13 @@ offspring. The mating of the half siblings 81MJXH and H16XSK is drawn in
 orange, because their kinship coefficient is above 0. Three animals are
 drawn twice, and a dashed line joins the two places of each: YPHFHF
 beside each of its two mates, and 5LDNWE and H16XSK under their sire and
-dam and again beside their mate. In the drawing you can zoom, hover over
-an animal to highlight the animals joined to it, pick an animal in the
-“Select by id” box, and save the picture with the “Export Diagram (PNG)”
-button. From a script,
+dam and again beside their mate. In the drawing, the mouse wheel or a
+two-finger swipe zooms, a drag that starts on blank space moves the
+picture, and a drag that starts on an animal moves that symbol alone;
+with the pointer on the drawing, the wheel zooms it instead of scrolling
+the page. Hover over an animal to highlight the animals joined to it,
+pick an animal in the “Select by id” box, and save the picture with the
+“Export Diagram (PNG)” button. From a script,
 [`savePedigreeDiagram()`](https://rmsharp.github.io/pedkindraw/reference/savePedigreeDiagram.md)
 saves the drawing as an SVG, a PDF or a PNG file;
 [`vignette("drawing")`](https://rmsharp.github.io/pedkindraw/articles/drawing.md)

@@ -219,9 +219,14 @@ the proband's arrow, the evaluated star, the infertile bars, the
 miscarriage line and the lines between the sections) that many times
 as wide as before; the legend keeps its widths, its “Genotyped”
 row among them.</p>
-<p>A click does nothing unless <code>onClick</code> is given: a Shiny application
-can pass one to act on the clicked animal, which needs a live Shiny
-session, so a script leaves <code>onClick</code> out.</p>
+<p>In the drawing, the mouse wheel or a two-finger swipe zooms, a drag that
+starts on blank space moves the picture, and a drag that starts on an
+animal moves that symbol alone; with the pointer on the drawing, the wheel
+zooms it instead of scrolling the page. A click on an animal highlights it
+and the animals joined to it and shows its id in the “Select by id”
+box, until a click on blank space. <code>onClick</code> adds code of its own to a
+click: a Shiny application can pass one to act on the clicked animal, which
+needs a live Shiny session, so a script leaves <code>onClick</code> out.</p>
     </div>
     <div class="section level2">
     <h2 id="how-large-a-drawing-can-be">How large a drawing can be<a class="anchor" aria-label="anchor" href="#how-large-a-drawing-can-be"></a></h2>

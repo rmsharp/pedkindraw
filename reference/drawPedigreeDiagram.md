@@ -151,9 +151,15 @@ proband's arrow, the evaluated star, the infertile bars, the miscarriage
 line and the lines between the sections) that many times as wide as
 before; the legend keeps its widths, its “Genotyped” row among them.
 
-A click does nothing unless `onClick` is given: a Shiny application can
-pass one to act on the clicked animal, which needs a live Shiny session,
-so a script leaves `onClick` out.
+In the drawing, the mouse wheel or a two-finger swipe zooms, a drag that
+starts on blank space moves the picture, and a drag that starts on an
+animal moves that symbol alone; with the pointer on the drawing, the
+wheel zooms it instead of scrolling the page. A click on an animal
+highlights it and the animals joined to it and shows its id in the
+“Select by id” box, until a click on blank space. `onClick` adds code of
+its own to a click: a Shiny application can pass one to act on the
+clicked animal, which needs a live Shiny session, so a script leaves
+`onClick` out.
 
 ## How large a drawing can be
 
