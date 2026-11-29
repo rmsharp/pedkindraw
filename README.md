@@ -121,10 +121,13 @@ the filled symbols are E and K, which have the condition. The green line
 labeled MZ joins the twins I and J. The mating of the first cousins H
 and I is drawn in orange, because their kinship coefficient is above 0.
 I is drawn twice, under her sire and dam beside her twin, and beside her
-mate H; the dashed line joins her two places. In the drawing itself you
-can zoom, hover over an animal to highlight the animals joined to it,
-pick an animal in the “Select by id” box, and save the picture with the
-“Export Diagram (PNG)” button.
+mate H; the dashed line joins her two places. In the drawing itself, the
+mouse wheel or a two-finger swipe zooms, a drag that starts on blank
+space moves the picture, and a drag that starts on an animal moves that
+symbol alone; with the pointer on the drawing, the wheel zooms it
+instead of scrolling the page. Hover over an animal to highlight the
+animals joined to it, pick an animal in the “Select by id” box, and save
+the picture with the “Export Diagram (PNG)” button.
 
 ## What it does
 
