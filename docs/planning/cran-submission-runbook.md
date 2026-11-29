@@ -9,13 +9,14 @@ receives the tarball or reads the repository on GitHub; nothing here submits to 
 runbook: that is Phase 17p, and it is Mark's.**
 
 **Who runs them (D9, R173):** Claude, with Mark's approval in the session (his pick, "Claude starts them now").
-**Already run, 2026-11-27 (S101 started them, S102 read them):** win-builder's three checks, 1 NOTE each (the
-new-submission one), and R-hub run 46055056615, `Status: OK` on its three platforms; the results are in
-`cran-comments.md` and the record below. The macOS builder answered 502 to all three uploads (19:12:25 and 19:58:51
-UTC, S101; 20:07:45 UTC, S102), so its line was dropped (Mark, R174). Run them again only if a shipped path changes
-(step 1), which needs a new tarball too; then each section below is the recipe. **They will run again (R175, S103):**
-Mark's hand test found four things he chose to fix before the upload (the record below), each fix changes shipped
-paths, so after the fixes come a new tarball, 17n's gate again and these runs again, before 17p.
+**Run once, 2026-11-27, on the first tarball (S101 started them, S102 read them):** win-builder's three checks, 1
+NOTE each (the new-submission one), and R-hub run 46055056615, `Status: OK` on its three platforms (the record
+below). The macOS builder answered 502 to all three uploads (19:12:25 and 19:58:51 UTC, S101; 20:07:45 UTC, S102),
+so its line was dropped (Mark, R174). **They run again on the second tarball (R175, R180):** Mark's hand test found
+four things he chose to fix before the upload (the record below; H1-H4, S104-S107), each changing shipped paths, so
+17n's gate ran again (S108) and built the tarball in section 2. These runs check that one, the macOS builder tried
+once more, and `cran-comments.md`'s lines for them are marked again (S109). Run them again only if a shipped path
+changes (step 1), which needs a new tarball too; then each section below is the recipe.
 
 **How long.** win-builder usually answers within an hour of a check starting, but its R-devel queue held a pedkindraw
 upload 3 h 47 min before the check began (S90-S92, dragon 34); its result folder is removed about 72 hours after the
@@ -31,25 +32,27 @@ Run everything from the repository root.
 
 ```sh
 git status --short
-git diff --stat 2456253 HEAD -- DESCRIPTION LICENSE NAMESPACE NEWS.md R README.md .aspell inst man tests vignettes
-git diff --stat 2456253 origin/master -- DESCRIPTION LICENSE NAMESPACE NEWS.md R README.md .aspell inst man tests vignettes
+git diff --stat 6dfe0c6 HEAD -- DESCRIPTION LICENSE NAMESPACE NEWS.md R README.md .aspell inst man tests vignettes
+git diff --stat 6dfe0c6 origin/master -- DESCRIPTION LICENSE NAMESPACE NEWS.md R README.md .aspell inst man tests vignettes
 ```
 
 The two `git diff` lines print nothing, and `git status --short` prints only `?? pedkindraw.Rproj`. Those 11 paths are
-the tarball's top-level entries but `build` (which `R CMD build` makes): 276 tracked files, unchanged since `2456253`
-(S101, at HEAD and on GitHub). `2456253` holds the package files Phase 17n checked. If either diff prints anything,
-stop: a change there reopens 17n (its checks again, about 1.5 hours) and needs a new tarball.
+the tarball's top-level entries but `build` (which `R CMD build` makes): 281 tracked files, unchanged since `6dfe0c6`
+(S109, at HEAD and on GitHub; a control diff from `2456253`, the first tarball's, lists H1-H4's 38 files).
+`6dfe0c6` holds the package files Phase 17n checked the second time (S108). If either diff prints anything, stop: a
+change there reopens 17n (its checks again, about 2.5 hours with the speed page's timing) and needs a new tarball.
 
 ## 2. The tarball
 
-`pedkindraw_1.0.0.tar.gz` at the repository root (`.gitignore` and `.Rbuildignore` both leave it out), 1,719,147 bytes:
+`pedkindraw_1.0.0.tar.gz` at the repository root (`.gitignore` and `.Rbuildignore` both leave it out), 1,731,455 bytes:
 
 ```sh
 shasum -a 256 pedkindraw_1.0.0.tar.gz
-# abb78758614010fda65b628e1255982b8d51893a5074cae41c62af7d22dcfe3c
+# 6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9
 ```
 
-It is the tarball Phase 17n built and checked (S100: `R CMD check --as-cran`, 1 NOTE, R16's), copied here unchanged.
+It is the tarball Phase 17n built and checked the second time (S108, R180: `R CMD check --as-cran`, 1 NOTE, R16's),
+copied here unchanged. The first tarball (`abb78758…`, S100) is not submitted (R175).
 Upload this one file everywhere below, and submit it in 17p. If it is lost, build another with 17n's recipe (a `git
 archive` of HEAD into a scratch folder, then `R CMD build` with renv's library, `CLAUDE.md` Build / Test / Verify):
 its SHA-256 will differ, because the build stamps the time, and the record below then names the new one.
@@ -105,10 +108,10 @@ and Intel macOS runners (R-hub's `platforms.json`). Results are in the Actions t
 
 | Check | Expected |
 |---|---|
-| win-builder R-devel | 0 errors, 0 warnings, 1 NOTE (Maintainer; "New submission"); "Check time in seconds" 540 or less (R85; 17k's reading was 321 s) |
+| win-builder R-devel | 0 errors, 0 warnings, 1 NOTE (Maintainer; "New submission"); "Check time in seconds" 540 or less (R85; 17k's reading was 321 s, the first tarball's 207 s) |
 | win-builder R-release and R-oldrelease | 0 errors, 0 warnings, the same NOTE |
 | macOS builder | 0 errors, 0 warnings; not used before, so read any NOTE (S102: down all three tries, its line dropped, R174) |
-| R-hub linux, windows, macos | `Status: OK` (its check step is r-lib's `check-r-package`, as CI's is, which turns the incoming check off); its tests in CRAN mode, 21 files (R-hub's `setup-r` step sets `NOT_CRAN` to false; nprcgenekeepr's R-hub run read its CRAN-mode count) |
+| R-hub linux, windows, macos | `Status: OK` (its check step is r-lib's `check-r-package`, as CI's is, which turns the incoming check off); its tests in CRAN mode, 22 files (H1's `test_layoutTieOrder.R` is not in the slow list; R-hub's `setup-r` step sets `NOT_CRAN` to false; nprcgenekeepr's R-hub run read its CRAN-mode count) |
 
 - **Words in the NOTE.** If win-builder's NOTE lists "Possibly misspelled words in DESCRIPTION" (IBD, Schaid,
   Sinnwell, Therneau), CRAN's check did not read the package's `.aspell` word list (dragon 39). They are an
@@ -143,7 +146,7 @@ file holds only what CRAN reads), then confirm by the link CRAN emails to the ma
 
 ## The record (not for CRAN; R173)
 
-- **The tarball:** `pedkindraw_1.0.0.tar.gz`, 1,719,147 bytes, SHA-256
+- **The first tarball (not submitted, R175):** `pedkindraw_1.0.0.tar.gz`, 1,719,147 bytes, SHA-256
   `abb78758614010fda65b628e1255982b8d51893a5074cae41c62af7d22dcfe3c`, built by 17n (S100) from a `git archive` of
   `fa799c5`, whose package files are `2456253`'s. S101 compared it by machine with HEAD (`47c5f86`): the 276 tracked
   files `.Rbuildignore` keeps are all in it, 275 byte-identical and `DESCRIPTION` equal field by field (the build
@@ -192,3 +195,14 @@ file holds only what CRAN reads), then confirm by the link CRAN emails to the ma
   app says none of this, and `vignettes/drawing.Rmd:20`'s "drag to move the picture" does not say to start on blank
   space. Not findings: two of the script's comments, corrected while Mark ran it (B2's on `checkTwinRelations()`;
   E3's on where the app shows the 72-collision warning, the line under "375 animals drawn").
+- **The second tarball (R180; the one section 2 names):** 1,731,455 bytes, SHA-256
+  `6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9`, built by 17n again (S108) from a `git archive`
+  of `de7d3e5`, whose package files are `6dfe0c6`'s. S109 compared it by machine with HEAD (`5e4a3b3`): the 281
+  tracked files under section 1's 11 paths are all in it, 280 byte-identical and `DESCRIPTION` equal in its 18
+  fields (the build adds the same 4); the 10 other files are the build's, the same 10 as the first tarball's. Its
+  `R CMD check --as-cran` (S108's `00check.log`): R 4.6.2, aarch64-apple-darwin23, `Status: 1 NOTE` (the Maintainer
+  line and "New submission"), `[ FAIL 0 | WARN 0 | SKIP 27 | PASS 2719 ]`. A CRAN check runs 22 of its 113 test
+  files (91 in `slowTestFiles.txt`; H1's `test_layoutTieOrder.R`, which skips nothing, is the 22nd). CI on its
+  package files: R-CMD-check run 46218390539, 5 jobs `Status: OK` (Ubuntu's R-devel 2026-11-27 r91004).
+- **nprcgenekeepr at S109's Orient:** unchanged: `3e06730c5`, its tree clean, the same 4 commits on the copied files
+  since `baef1e12c`; the drift tool 91 / 23 / 0.
