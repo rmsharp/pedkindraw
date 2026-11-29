@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-H4] S107 push 2: the close-out to GitHub, no CI run
+- **Change:** pushed `6dfe0c6..8341e61` (close-out 1 and 2), documents only (`docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI was read at `6dfe0c6` (push 1). Close-out 2b (this entry) records the push, `methodology/CHANGELOG.md` only, so the handoff's line citations in other files stay as written.
+- **Commit/PR:** the push of `8341e61`; close-out 2b (this entry) · **Session:** S107 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `8341e61`; `gh run list` showed no new run.
+
 ### 2026-11-28 · [BL-H4] S107 push 1: H4's commits to GitHub, CI run (three attempts)
 - **Change:** pushed `6eee495..6dfe0c6` (claim, RED, GREEN 1 and 2, REFACTOR); vignettes, the README and `R/` are shipped paths, so the package check and pkgdown ran; then reran the failed jobs once (the handoff's rule) and the macOS job a third time (Mark's pick "Rerun macOS once more").
 - **Commit/PR:** the push of `6dfe0c6` · **Session:** S107 · **Model:** Claude Opus 5.5 · **Verified:** pkgdown run 46218390470 success; R-CMD-check run 46218390539: attempt 1 failed Ubuntu release (`test_savePedigreeDiagram.R:207`, Chrome's port not open after 60 s at the recording's start, a detritus NOTE; backlog "A Chrome at a PDF or PNG save's second start hangs") and macOS (`test_pedigreeAppBrowser.R:103`, the focal box never read `g1`; backlog "The app's click test times out on macOS"); attempt 2 Ubuntu release `Status: OK`, macOS the same failure; attempt 3 macOS `Status: OK` (`PASS 17149`). All 5 jobs `Status: OK`, each `FAIL 0 | WARN 0`; both occurrences added to their backlog items. The new guard ran and passed on every job.
