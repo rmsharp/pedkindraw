@@ -163,9 +163,14 @@
 #' as wide as before; the legend keeps its widths, its \dQuote{Genotyped}
 #' row among them.
 #'
-#' A click does nothing unless \code{onClick} is given: a Shiny application
-#' can pass one to act on the clicked animal, which needs a live Shiny
-#' session, so a script leaves \code{onClick} out.
+#' In the drawing, the mouse wheel or a two-finger swipe zooms, a drag that
+#' starts on blank space moves the picture, and a drag that starts on an
+#' animal moves that symbol alone; with the pointer on the drawing, the wheel
+#' zooms it instead of scrolling the page. A click on an animal highlights it
+#' and the animals joined to it and shows its id in the \dQuote{Select by id}
+#' box, until a click on blank space. \code{onClick} adds code of its own to a
+#' click: a Shiny application can pass one to act on the clicked animal, which
+#' needs a live Shiny session, so a script leaves \code{onClick} out.
 #'
 #' @section How large a drawing can be:
 #' On one Mac (Apple M2 Max), in November 2026, a synthetic colony of 1,000
