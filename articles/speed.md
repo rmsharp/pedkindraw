@@ -67,7 +67,17 @@ millisecond. A failed size says how it failed: “time”, past 120 seconds;
 sizes after a failure were not run and are empty. kinship2 and
 Pedixplorer were given each input in their own coding.
 
-### The computations the packages share
+The first table holds the main computations: kinship, generation depth,
+families, shrinking, the unrelated set, a pedigree cut to its probands’
+ancestors or descendants, and building a pedigree object. The second
+holds every other computation that kinship2 or Pedixplorer also has,
+such as
+[`bitSize()`](https://rmsharp.github.io/pedkindraw/reference/bitSize.md).
+The third holds the functions only pedkindraw has. The first two tables
+are not split by which packages have a computation: each holds some that
+all three packages have and some that only one of the other two has.
+
+### The main computations
 
 What each computation is:
 
@@ -134,7 +144,7 @@ Seconds, the median of 3 measured runs, by the number of animals. The
 computation record, 2026-11-23: pedkindraw `7f13d98`, kinship2 1.9.6.2,
 Pedixplorer 1.8.0; Apple M2 Max, 12 cores, 96 GiB, R 4.6.2. {.table}
 
-### The other functions kinship2 or Pedixplorer also has
+### Every other computation kinship2 or Pedixplorer also has
 
 - **Bit size**: kinship2’s measure of a pedigree’s size, twice the
   number of animals with a known parent less the number of founders.
