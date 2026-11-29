@@ -10,99 +10,96 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 
 ## ACTIVE TASK
 **Task:** Phase 17, the CRAN submission (`docs/planning/cran-submission-plan.md`). 17a-17o DONE (S33-S102); G1-G17
-DONE (S42-S77); the hand test DONE (S103, R175), its fixes H1-H4 (S104-S107, R176-R179); 17n again DONE (S108, R180);
-**17o again DONE (S109-S110, R181-R182).** The second tarball, `pedkindraw_1.0.0.tar.gz` at the root (git-ignored),
-1,731,455 B, SHA-256 `6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9`, checked outside the Mac:
-win-builder R-devel (r90926), R-release (4.6.2) and R-oldrelease (4.5.3) `Status: 1 NOTE` each, the Maintainer line
-and "New submission" alone, the CRAN-mode tests `[ FAIL 0 | WARN 0 | SKIP 28 | PASS 2718 ]`, check time 205, 201 and
-229 s; R-hub run 46247998072 `Status: OK` on Linux, Windows and Intel macOS; the macOS builder 502 a fifth time, its
-line dropped again (Mark, R182). `cran-comments.md`'s 7 lines are filled (`grep -c 'to be run before submission'
-cran-comments.md` prints 0).
-**Next: 17p, Mark's upload** (runbook section 8, `:141`; plan `:1375`): Mark uploads the tarball above at
-<https://cran.r-project.org/submit.html> with `cran-comments.md` pasted whole, then confirms by the link CRAN emails
-the maintainer. **HARD STOP: no session uploads.** The plan's 17p: "A session records it in the ledger. If the
-incoming pretest fails, the work returns to the phase that owns the failure."
-**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). S110 changed documents only and
+DONE (S42-S77); the hand test and its fixes H1-H4 DONE (S103-S107, R175-R179); 17n and 17o again DONE (S108-S110,
+R180-R182); **17p DONE (S111): Mark uploaded `pedkindraw_1.0.0.tar.gz` (the root tarball, git-ignored, 1,731,455 B,
+SHA-256 `6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9`) with `cran-comments.md` and confirmed it
+on 2026-11-29.** CRAN's incoming pretest (folder `pedkindraw_1.0.0_20261129_192524`, 18:25:24 UTC): R-devel on
+Windows (r90926) and Debian (r91005), `Status: 1 NOTE` each, the Maintainer line and "New submission" alone, check
+time 208 s. CRAN's email: "pending a manual inspection of this new CRAN submission. A CRAN team member will typically
+respond to you within the next 10 working days" (an estimate: the 10th weekday from 30 November is 11 December, or
+14 December if Austria's 8 December holiday does not count).
+**Next: CRAN's answer (it comes to Mark).** Acceptance: 17q (plan `:1395`). A team member's request for a change:
+read it; a change to a shipped file is its own strict-TDD session and reopens 17n (R172), then a new tarball and
+17o's runs again before Mark resubmits. The email also says "you may receive a second copy of this message when a
+team member triggers a new check": a second pretest email alone is not an answer.
+**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). S111 changed documents only and
 pushed them with the skip marker; the package's CI is `6dfe0c6`'s (R-CMD-check run 46218390539 5/5 `Status: OK`).
-**The orient picker:** Mark picked no next task at S110's close-out. In the orient report, ask (in the picker's
-question) whether he has uploaded and what CRAN has sent. Put "(Recommended)" by that answer: a CRAN reply that names
-a problem first (read it; a fix is its own strict-TDD session and reopens 17n, R172); otherwise `:404`, because the
-file it is about can hold about two more short receipts, S111's included (Gotchas). If Mark has uploaded, recording
-it (a `CHANGELOG.md` entry for his action, the plan's 17p paragraph, the roadmap) is small; offer it as its own
-option. Name the rest of
-the backlog in the question: 41 items, unchanged by S110 (`grep -n '^- \[ \]' methodology/BACKLOG.md`, re-run at
-S110's close-out): outside the shipped files READY `:11`, `:168`, `:177`, `:187`, `:202`, `:274`, `:283`, `:292`,
-`:299`, `:308`, `:318`, `:324`, `:338`, `:343`, `:394`, `:413`; changing shipped files (only by Mark's pick; the tree
-is frozen, R172) `:29`, `:39`, `:45`, `:55`, `:64`, `:97`, `:208`, `:378`; after acceptance `:355`, `:364`; NEEDS
-DECISION `:73`, `:81`, `:90`, `:103`, `:239`, `:261`, `:384`, `:404`; "Waiting on Mark" `:131`, `:138`, `:145`, `:157`.
-Not offered: `:114` (an nprcgenekeepr session, R101), `:20` and `:125` (BLOCKED on acceptance).
-**Session boundary:** each is one session; 17q (plan `:1381`) waits for CRAN's acceptance.
-**Priority:** HIGH (`:404` blocks every later receipt).
+**The orient picker:** ask (in the picker's question) whether CRAN has answered, and ask Mark to paste what it sent
+(memory: ask for the email, not its facts). Put "(Recommended)" by: a CRAN reply that names a problem or asks for a
+change first; acceptance, 17q, only if CRAN has accepted; otherwise `:404`, which is now urgent (Gotchas: room for
+one more receipt). Name the rest of the backlog in the question: 41 items, unchanged by S111 (`grep -n '^- \[ \]'
+methodology/BACKLOG.md`, re-run at S111's close-out): outside the shipped files READY `:11`, `:168`, `:177`, `:187`,
+`:202`, `:274`, `:283`, `:292`, `:299`, `:308`, `:318`, `:324`, `:338`, `:343`, `:394`, `:413`; changing shipped
+files (only by Mark's pick; the tree is frozen, R172) `:29`, `:39`, `:45`, `:55`, `:64`, `:97`, `:208`, `:378`;
+after acceptance `:355`, `:364`; NEEDS DECISION `:73`, `:81`, `:90`, `:103`, `:239`, `:261`, `:384`, `:404`;
+"Waiting on Mark" `:131`, `:138`, `:145`, `:157`. Not offered: `:114` (an nprcgenekeepr session, R101), `:20` and
+`:125` (BLOCKED on acceptance).
+**Session boundary:** each is one session; 17q waits for CRAN's acceptance.
+**Priority:** HIGH (`:404`: after S112's receipt there is no room for S113's).
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr's log on the copied files,
    `files=($(grep -l 'Copied from nprcgenekeepr' R/*.R tests/testthat/*.R | xargs -n1 basename | sed 's#^#*/#'));
    git -C ../nprcgenekeepr log --oneline baef1e12c..HEAD -- "${files[@]}"`: the same 4 commits (`4283e3502`,
-   `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `3e06730c5` (S110, 15:56 UTC). Runbook section 1 (`:33`):
+   `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `3e06730c5` (S111's Orient). Runbook section 1 (`:33`):
    both diffs print nothing (write the 11 paths out: zsh does not split a variable); the tarball's SHA-256
-   `6ffc8b9b…2fd464c9`.
-2. **Ask Mark** whether he has uploaded (17p) and what CRAN has sent. Do not guess CRAN's steps or their wording;
-   read what he pastes. A reply that names a problem: stop and read it (runbook section 6's bullets `:118`-`:127`
-   say what to do with a misspelled word or a URL); any fix to a shipped file reopens 17n (R172).
-3. **If he has uploaded:** record his action: a `CHANGELOG.md` entry (`[BL-Phase 17]`, the date and time he gives, the
-   tarball's SHA-256), a "DONE" line in the plan's 17p (`:1375`), the roadmap (`methodology/ROADMAP.md:120`), the
-   plan's Next line (`docs/planning/standalone-pedigree-package-plan.md:118`).
-4. **`:404`** (`methodology/BACKLOG.md:404`, DECISION NEEDED): `HANDOFFS.md` is 260,199 B after S110's receipt,
-   1,945 B under the 262,144 B at which a default read returns nothing. The backlog's choices: shorter receipts
-   (each field a pointer), a `--force` archive by Mark's ruling (the trimmer refuses by its SRF rule), or both.
-   `CHANGELOG.md` (about 226,000 B) is over its 196,608 B budget too (`python3 methodology/methodology_trim.py --file
-   methodology/CHANGELOG.md --check` fires; SRF 1.2668): the same decision, not yet a backlog item. Measure what each
-   choice leaves before the picker (Learning 17).
-5. **17q after acceptance** (plan `:1381`): the tag, the GitHub release, `.9000`, the README's CRAN install and badges
-   (backlog `:364`), CRAN's check page a few days later.
+   `6ffc8b9b…2fd464c9`. Keep that tarball: it is the submitted one.
+2. **Ask Mark** whether CRAN has answered; ask him to paste it. Read only what he pastes; do not guess CRAN's
+   resubmission rules or wording.
+3. **A request for a change:** stop and read it. A fix to a shipped file reopens 17n (R172: about 2.5 hours with the
+   A/B), needs a new tarball, 17o's runs again and `cran-comments.md` again, and starts with a picker on scope (strict
+   TDD). Runbook section 6's bullets (`docs/planning/cran-submission-runbook.md:118`-`:127`) cover a misspelled word or
+   a URL.
+4. **Acceptance:** 17q (plan `:1395`): tag the release at the submitted commit (the tarball was built from a `git
+   archive` of `de7d3e5`, whose package files are `6dfe0c6`'s: runbook `:200`), the GitHub release from NEWS,
+   `.9000` (test-first: `test_package.R`), the README's CRAN install and badges (backlog `:364`), the roadmap, a push;
+   CRAN's check page a few days later.
+5. **`:404`** (`methodology/BACKLOG.md:404`, DECISION NEEDED): `HANDOFFS.md` is 261,142 B after S111's receipt,
+   1,002 B under the 262,144 B at which a default read returns nothing. S111's receipt is 942 B with its fences, so
+   S112's fits only if as short, and S113's does not: decide `:404` in S112, or in S113 before its claim. The choices:
+   shorter receipts (each field a pointer), a `--force` archive by Mark's ruling (the trimmer refuses by its SRF
+   rule), or both. `CHANGELOG.md` (about 229,000 B) is over its 196,608 B budget too
+   (`python3 methodology/methodology_trim.py --file methodology/CHANGELOG.md --check`): the same decision, not yet a
+   backlog item. Measure what each choice leaves before the picker (Learning 17), in a scratch copy.
 6. **CI on every push:** documents only with the skip marker run nothing. A push of a shipped file runs five jobs;
    known flakes `:208`, `:239`, `:261` (rerun a failed job once); read each job's `Status:` line.
 
 ### Gotchas
-- **No session uploads; do not run the outside checks again** for this tarball: the runbook's record (`:211`) holds
-  what S110 read. win-builder removes its folders about 2026-12-02 09:30 UTC.
-- **The tree is frozen (R172).** Any shipped-file change reopens 17n (about 2.5 hours with the A/B), needs a new
-  tarball and 17o's runs again, and needs Mark's pick first. `cran-comments.md` and `docs/` are not in the tarball
-  (`.Rbuildignore` `:25`, `:31`).
-- **`HANDOFFS.md` has room for about two short receipts** (What You Must Do 4): 1,945 B, and S110's receipt is about
-  970 B with its fences. S111's fits if as short; then about 1 KB is left, so `:404` is decided by S111, or S112 at the
-  latest, before its claim.
-- **Windows skips one more test** than the Mac: `test_savePedigreeDiagram.R:532` ("On Windows"), so win-builder and
-  R-hub's windows read `SKIP 28 | PASS 2718` against `SKIP 27 | PASS 2719`, as S102's 27 against 26. Not a fault.
-- **The macOS builder's line is dropped** (R174, R182): it refused all 5 uploads since S101 (502; its form page 200).
-- **win-builder's tests output** is at `<folder>/examples_and_tests/tests/testthat.Rout`; its folder pages are German
-  ("Zum übergeordneten Verzeichnis"). Each download went to its own scratch folder.
+- **No session uploads or resubmits.** CRAN's pretest folder (its two `00check.log` files and the Windows tests'
+  output; no tarball) is removed "after roughly 7 days" (about 6 December); S111's reading is in 17p's paragraph
+  (`:1380`). win-builder's 17o folders go about 2 December.
+- **The tree is frozen (R172)** until CRAN answers. Any shipped-file change reopens 17n and needs Mark's pick first.
+  `cran-comments.md` and `docs/` are not in the tarball (`.Rbuildignore` `:25`, `:31`).
+- **`HANDOFFS.md` has room for one more receipt** (What You Must Do 5): 1,002 B. If S112 does not do `:404` (CRAN's
+  reply comes first), its receipt must stay under 1,000 B with its fences (S111's 942 B), and `:404` comes next.
+- **CRAN's emails show no hash** of the upload (dragon 55, `:1776`): compare the `DESCRIPTION` they repeat with the
+  tarball's (`Packaged:`), and the comment with `cran-comments.md`, whitespace collapsed. The pretest folder's name is
+  on the server's clock, UTC+1.
+- **Windows skips one more test** than the Mac (`test_savePedigreeDiagram.R:532`): `SKIP 28 | PASS 2718` against
+  `SKIP 27 | PASS 2719`. Not a fault.
+- **The macOS builder's line is dropped** (R174, R182).
 - **A number in `cran-comments.md` is a claim no check reads** (dragon 54): recount from the tree if anything shipped
   changes.
-- **A transient GitHub 503** for `README.md`'s link to `DIVERGENCE.md` showed once (dragon 53); if CRAN's pretest names
-  a URL, check it with `tools:::check_url_db(tools:::url_db_from_package_sources(<dir>))` before acting (dragon 10).
-- **R-hub checks GitHub's `master`**, not the tarball; `gh workflow list` shows its workflow as "R-hub".
-- **Load (dragon 51):** S110's ratchet read 7/7, 0 unmeasured, at load 16-79 (about 20 min); S109's suite gate hit
-  its 1,200 s limit at load about 137, so run its command by hand if that recurs. Read `uptime` first.
+- **Load (dragon 51):** read `uptime` first; the ratchet's run takes 12-20 min, and its suite gate can hit its 1,200 s
+  limit at high load (S109), then run its command by hand.
 - **While Mark tests or asks, answer each question; no close-out picker until he says he has finished** (memory).
 - **The rulings table's R172 and R173 rows have 2 of its 4 cells** (`docs/planning/standalone-pedigree-package-plan.md`
-  `:357`-`:358`), left as found; R174-R182 (`:359`-`:367`) have all 4. Table cells avoid `|`, even in code.
+  `:357`-`:358`), left as found. Table cells avoid `|`, even in code.
 - **Say why before running a check the plan does not list** (S100).
 - **Carried:** `"${VAR:?}"` in `rm -rf`; zsh does not split an unquoted variable (use an array); a scratch copy of the
   tree runs only with renv's library and no `.Rprofile`; RStudio cannot open a file in Claude's scratchpad; local runs
   use renv's lock (Bioconductor 3.23), CI does not; `CLAUDE.md` is over its budget (learnings go to the cran plan's
-  dragons, now 54); the ratchet's run takes 12-20 min.
+  dragons, now 55); downloads from outside go to their own scratch folder.
 - **Words:** describe each result by what it measured, never call one "real" (memory, S84).
 
 ### Key files
-- `cran-comments.md` (71 lines): what Mark pastes into CRAN's comment box; its run lines `:30`-`:32`, `:44`-`:45`,
-  `:61`-`:67`.
-- `docs/planning/cran-submission-runbook.md`: intro `:7`; section 1 `:33`; 6 `:109`; 8 `:141`; the record `:149` (the
-  second tarball `:200`, S110's results `:211`, nprcgenekeepr at the fold-in `:225`).
-- The CRAN plan `docs/planning/cran-submission-plan.md`: status `:39`; 17o `:1143` (again, session two `:1224`); 17p
-  `:1375`; 17q `:1381`; session map `:1435`; dragon 54 `:1755`.
-- `docs/planning/standalone-pedigree-package-plan.md`: Next `:118`; R182 `:367`. `methodology/ROADMAP.md:120`.
-- `methodology/BACKLOG.md:404` (`HANDOFFS.md`'s growth).
+- The CRAN plan `docs/planning/cran-submission-plan.md`: status `:39`; 17p `:1375` (S111's DONE `:1380`); 17q `:1395`;
+  session map `:1424` (17p's row `:1449`); dragons 54 `:1769`, 55 `:1776`.
+- `docs/planning/cran-submission-runbook.md`: section 1 `:33`; 6 `:109`; 8 `:141`; the record `:149` (the second
+  tarball `:200`).
+- `cran-comments.md` (71 lines): what CRAN received as the comment.
+- `docs/planning/standalone-pedigree-package-plan.md`: Next `:118`. `methodology/ROADMAP.md:120`.
+- `methodology/BACKLOG.md:404` (`HANDOFFS.md`'s growth); `methodology/HANDOFFS.md`.
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -117,12 +114,43 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 111 Did
-**Deliverable:** 17p recorded: Mark's upload of the tarball to CRAN (ledger, the CRAN plan's 17p, the roadmap, the
-plan's Next line). (IN PROGRESS)
-**Started:** 2026-11-29 15:17 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "Record my upload" (orient).
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
-rest.
+**Deliverable:** 17p recorded (plan `:1375`): Mark's upload of the second tarball to CRAN. DONE.
+**Started:** 2026-11-29 15:17 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "Record my upload" (orient). He
+rejected S111's four-question picker on the facts (time, file, confirmation, reply) and pasted CRAN's two emails.
+**Commits:** claim `948a332`; work `1f9451b` (the CRAN plan's status, 17p's DONE paragraph and session map; the main
+plan's Next line; the roadmap); close-out (dragon 55, these notes, the receipt, the ledger); pushed after, documents
+only, with the skip marker.
+**Measured:** the form email's `DESCRIPTION` against the root tarball's (`tar -xOzf`, `diff -b`): equal, `Packaged:
+2026-11-29 07:12:36 UTC` included; the submitter's comment against `cran-comments.md` with whitespace collapsed:
+equal (3,094 B each). CRAN's pretest folder (downloaded to its own scratch folder): no tarball; Windows R-devel
+(r90926, build 20348) and Debian R-devel (r91005, forky/sid) `00check.log` `Status: 1 NOTE`, the incoming check's
+Maintainer line and "New submission" alone, every other check OK; Windows `testthat.Rout` `[ FAIL 0 | WARN 0 | SKIP
+28 | PASS 2718 ]`; the folder's clock UTC+1 (listing 19:33, HTTP `Last-Modified` 18:33:56 GMT), so the folder
+`..._192524` is 18:25:24 UTC. Orient: drift 91 / 23 / 0; nprcgenekeepr `3e06730c5`, the same 4 commits; runbook
+section 1's diffs empty at HEAD and `origin/master`; the tarball's SHA-256 `6ffc8b9b…`. Gates: quality_ratchet 7/7
+pass, 0 fail, 0 unmeasured at `1f9451b` (results `dd3bb45ce615`), at load 8-41.
+
+#### Session 110 Handoff Evaluation (by Session 111)
+**Score: 9/10.** ROI high: Orient, the orient picker and the record ran from its notes.
+- **What helped:** What You Must Do 1 (91 / 23 / 0, the 4 commits, `3e06730c5`, the SHA-256, the runbook's two
+  diffs), exact; the orient picker's instructions (ask about the upload, recording it as its own option), which Mark
+  picked; 3's places to record (17p `:1375`, roadmap `:120`, the plan's Next `:118`) and the key files' status `:39`
+  and session map, each exact; "read what he pastes; do not guess CRAN's steps"; the 41 backlog lines, each exact;
+  `HANDOFFS.md`'s 260,199 B, exact.
+- **What was missing:** that CRAN's emails show no SHA-256, so the entry's hash needs another tie to the file (the
+  emailed `DESCRIPTION`'s `Packaged:` stamp, dragon 55); and that the pretest folder's time stamp is on UTC+1.
+- **What was wrong:** nothing found. ("the date and time he gives" led to a picker of questions the emails answered;
+  the picker was S111's choice, not the handoff's.)
+- **ROI:** high.
+
+**Self-assessment: 8/10.**
++ Orient in full, the claim before any work; every fact the record states read from Mark's paste or the pretest's
+  files, not assumed; the upload tied to the checked build by machine (the `DESCRIPTION` diff, the comment compared);
+  the folder's time zone measured, not guessed; each cited line re-found by `grep` after the last edit.
+- **Slips:** a four-question picker for facts the emails held (Mark rejected it and pasted them; memory "ask for the
+  email, not its facts"); the handoff's first draft carried guessed byte counts for `HANDOFFS.md`, replaced by
+  measured ones before the commit.
+- **Corrections by Mark:** one (the rejected picker).
 
 ### What Session 110 Did
 **Deliverable:** 17o again's second session, "fold in the 17o results" (runbook section 7; plan 17o `:1224`). DONE, so
@@ -205,43 +233,4 @@ command read 113 files, 1,247 tests, 17,447 expectations, 0 failed, WARN 0 (1,12
   stated it; section 1 re-run right before the uploads; each reply and time kept.
 - **Slips:** a first count of test files by path pattern (138, through `/testthat/`), caught before use; a grep for
   "rhub" in `gh workflow list` missed "R-hub"; a draft citation one line off (`:1148` for `:1149`), caught by grep.
-- **Corrections by Mark:** none; both picks first try.
-
-### What Session 108 Did
-**Deliverable:** 17n again (plan `:1053`; H1-H4's "Then"), the full local gate on a new tarball. DONE (R180).
-**Started:** 2026-11-29 01:11 CST · **Model:** Claude Opus 5.5 · **Mark's picks (each the recommended option):**
-"17n again" (orient); "Record it; 17n done" (the speed page).
-**Commits:** claim `de7d3e5`; close-out 1 `8135cc0` (plans, R180, dragon 53, timing plan, roadmap, backlog `:208`);
-close-out 2 (these notes, the receipt, the ledger); pushed after, documents only, with the skip marker.
-**Measured** (on a `git archive` of `de7d3e5` in the scratchpad; load 5-144 from outside work): the tarball
-1,731,455 B, `6ffc8b9b…`; `--as-cran` `Status: 1 NOTE` (R16's), 110 s; CRAN-mode `[ FAIL 0 | WARN 0 | SKIP 27 |
-PASS 2719 ]` 34.9 s; depends-only (a scratch R home of the 29 standard packages, `RHOME`) CRAN mode 1 NOTE, `SKIP 59`,
-`PASS 1365`; `NOT_CRAN=true` `SKIP 234`, `PASS 11831` twice, the first NOTE also a GitHub 503 (gone at once: R's URL
-check 0 problems in 3 runs), the second R16's only; suite 113 files, 1,247 tests, 17,447 expectations, 0 failed, WARN
-0, 1,008 s; lint 0; roxygen unchanged; coverage 9 of 3,805 never run (S100's 9); drift 91 / 23 / 0; fidelity 600 of
-600, 24 by H1's rule; Bioconductor 3.24 (MD5s the index's) 30 files, 378 tests, 0 failed, build and check 1 NOTE;
-the speed page: parsed code (H4 help only), A/B against the record (pages -1.3% to +3.1%; PNG at 300 +6.1%), and a
-second round with `2456253` as a third build (+1.2% from it to HEAD); 1 of 140 timed runs printed no TIMING line
-(63 s, output not kept).
-
-#### Session 107 Handoff Evaluation (by Session 108)
-**Score: 9/10.** ROI high: Orient, the orient picker and the gate's whole list ran from its notes.
-- **What helped:** What You Must Do 1 (91 / 23 / 0, the 4 commits, `3e06730c5`), exact; the 41 backlog lines, each
-  exact; 3's 17n list with what H1, H2 and H4 would change (the put-back's 24 and 600 of 600, H4's help-only change,
-  `later`, H1's new statements: 3,802 to 3,805), each as predicted; the scratch-copy recipe; "read `uptime`"; the
-  `HANDOFFS.md` numbers, which set the orient report's warning.
-- **What was missing:** where the scratch R home's recipe is written (17l's DONE paragraph, found by grep); that it
-  sees the personal library unless `R_LIBS_USER` is set; that S100's A/B base was the record's code `7f13d98`, not
-  `2456253` (the timing plan's amendments); that 17n puts the tarball at the root (runbook section 2).
-- **What was wrong:** nothing found.
-- **ROI:** high.
-
-**Self-assessment: 8/10.**
-+ Orient in full, the claim before any work; every item of 17n's list measured; the A/B's +6% cell isolated by a third
-  build before the picker, so the picker stated measured shares; the 503 traced with R's own URL check and the check
-  rerun to R16's NOTE; the scratch copy proved equal to the archive before the 3.24 build.
-- **Slips:** the A/B script kept only the TIMING line, so the one failed warm-up's reason is lost (dragon 53); a
-  backlog sentence first carried uncounted numbers ("103 runs, 27 saves"; 139 and 83, recounted before the commit);
-  the coverage sentence first credited H1 alone with the moved lines (H2's too); a printout with a mis-passed
-  environment variable; the 3.24 test run's empty `_snaps` folder (removed before the build).
 - **Corrections by Mark:** none; both picks first try.

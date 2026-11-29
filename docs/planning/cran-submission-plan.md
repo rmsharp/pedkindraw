@@ -1773,6 +1773,13 @@ pedkindraw's own:
     (`gh run view <id> --log`, its ` version ` and ` os ` lines). Count by file name, not by path pattern: a first
     count with `grep '/test.*\.R$'` matched every file, through `/testthat/`. And `gh workflow list` shows a workflow
     by its `name:` ("R-hub"), not its file name.
+55. **CRAN's emails name no hash of the uploaded file** (S111, 17p): the form's email repeats the upload's
+    `DESCRIPTION`, whose `Packaged:` line the build stamps, so `diff -b` against `tar -xOzf <tarball>
+    pedkindraw/DESCRIPTION` ties the upload to one build; the submitter's comment, which the form re-wraps, compares
+    with `cran-comments.md` after each run of spaces and line breaks is made one space (`tr -s ' \n\t' '   '`). The
+    pretest folder's name (`pedkindraw_1.0.0_20261129_192524`) is on the server's clock, UTC+1 in November: its
+    listing read 19:33 for files whose HTTP `Last-Modified` was 18:33:56 GMT. The pretest's folder holds the check
+    logs, not the tarball. A resubmission reads the same way.
 
 ---
 

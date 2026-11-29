@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S111
 date: 2026-11-29
-status: pending
-active_task: 17p record. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: 17p DONE: Mark uploaded the tarball (6ffc8b9b...) and confirmed it 2026-11-29; CRAN's pretest 1 NOTE x2 (new submission); waits for CRAN's team. Next: CRAN's answer, then 17q.
+what_was_done: claim 948a332; work 1f9451b; close-out. Detail: SESSION_NOTES.md, CHANGELOG.md.
+next_steps: ask Mark to paste CRAN's reply; a change request reopens 17n; else :404, urgent.
+key_files: docs/planning/cran-submission-plan.md:1380, :1395, :1776; methodology/BACKLOG.md:404.
+gotchas: no session uploads; tree frozen (R172); room for one more receipt, under 1,000 B (:404).
+runtime_smoke: no package file changed. quality_ratchet: 7/7 pass · 0 fail · 0 unmeasured · results dd3bb45ce615 · manifest 4127d978ffc1
+changelog_ref: CHANGELOG.md "2026-11-29 · [BL-Phase 17] S111: Phase 17p DONE"
+commit: close-out (the commit holding this receipt)
 ```
 
 ```handoff
