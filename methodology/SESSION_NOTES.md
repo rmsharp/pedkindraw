@@ -131,6 +131,14 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 110 Did
+**Deliverable:** 17o again's second session, "fold in the 17o results" (runbook section 7 `:127`; Mark's orient
+pick, the recommended option): win-builder's three results, R-hub's line, the macOS builder once more, the 7 lines.
+(IN PROGRESS)
+**Started:** 2026-11-29 09:33 CST · **Model:** Claude Opus 5.5
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 109 Did
 **Deliverable:** 17o again's first session (plan `:1143`; H1-H4's "Then" `:1348`): the runbook and
 `cran-comments.md` to the second tarball, then the outside runs started. DONE (R181).

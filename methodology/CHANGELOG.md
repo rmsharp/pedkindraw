@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] S110 (in progress): 17o again's second session, fold in the results, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S110's stub), `methodology/HANDOFFS.md` (S110's `status: pending` receipt) and this entry. The deliverable is 17o again's second session (runbook section 7, Mark's orient pick, the recommended option): win-builder's three results (Mark pasted the emails: 1 NOTE each, 201 / 205 / 229 s), R-hub's line, the macOS builder once more, `cran-comments.md`'s 7 lines.
+- **Commit/PR:** the S110 claim commit · **Session:** S110 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `3e06730c5` with the same 4 commits on the copied files, a clean tree; ledgers current at `764f15a`, no ghost session, no merge; S109's receipt complete; quality-gate citation matches the results file, `66b45cf8f601`; runbook section 1's two diffs empty; the tarball's SHA-256 `6ffc8b9b…`; `HANDOFFS.md` 259,227 B before this receipt).
+
 ### 2026-11-29 · [BL-Phase 17] S109 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `3ef7930..a0b4bd6` (claim, work, close-out 1 and 2), documents only (`cran-comments.md`, `docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check 46218390539 5/5). R-hub run 46247998072 had already checked out `3ef7930`. Close-out 2b (this entry) touches only this file, so the line numbers the handoff cites in other files stay as written.
 - **Commit/PR:** the push of `a0b4bd6`; close-out 2b (this entry) · **Session:** S109 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `a0b4bd6`; `gh run list` showed no new run.
