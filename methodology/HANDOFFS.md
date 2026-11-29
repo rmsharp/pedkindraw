@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S106
 date: 2026-11-28
-status: pending
-active_task: H3 (R175): the speed page's two tables (vignettes/speed.Rmd) get headings and a sentence that say what each holds, the words by picker, under strict TDD; tools/checkSpeedTables.R passes unchanged. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: H3 DONE (R178): the speed page's computation tables are headed "The main computations" and "Every other computation kinship2 or Pedixplorer also has", and a paragraph says the first two are not split by which packages have a computation. Next H4, the last fix, then 17n and 17o again, then 17p.
+what_was_done: claim b19e40f; RED 228cddd; GREEN 8edf549; REFACTOR 4550332 (.speedInOrder()); push 1 (R-CMD-check run 46204919060 success, all 5 jobs Status OK at the first attempt, each FAIL 0, WARN 0; speed-tables 46204919123 and pkgdown 46204919090 success); close-out 1 b0a18bf; close-out 2.
+next_steps: H4 (saying how to move around a drawing): a picker on the places and words first, each statement checked in Chrome first (SESSION_NOTES.md What You Must Do 2); then 17n again, 17o again, 17p.
+key_files: vignettes/speed.Rmd:71, :79, :145; tests/testthat/test_speedVignetteDocs.R:94, :120; docs/planning/cran-submission-plan.md:1240, :1259, :1626; R/pedigreeApp.R:859; README.Rmd:138; methodology/BACKLOG.md:16.
+gotchas: README.md is made from README.Rmd (edit README.Rmd, then render); the speed checker refuses a digit in the prose no table holds; read uptime before a full suite (the picture comparison failed at load 54-66, backlog :244); the orient picker's backlog lines move with any later close-out commit, so re-run the grep.
+runtime_smoke: vignettes/speed.Rmd rendered to HTML (rmarkdown, scratch folder): the paragraph and the three h3 headings present; tools/checkSpeedTables.R 0 problems. quality_ratchet: 7/7 pass · 0 fail · 0 unmeasured · results dd3bb45ce615 · manifest 4127d978ffc1
+changelog_ref: CHANGELOG.md "2026-11-28 · [BL-H3] S106: H3 DONE (R178)"
+commit: close-out 2 (the commit holding this receipt)
 ```
 
 ```handoff
