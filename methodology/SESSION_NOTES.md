@@ -116,6 +116,14 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 111 Did
+**Deliverable:** 17p recorded: Mark's upload of the tarball to CRAN (ledger, the CRAN plan's 17p, the roadmap, the
+plan's Next line). (IN PROGRESS)
+**Started:** 2026-11-29 15:17 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "Record my upload" (orient).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest.
+
 ### What Session 110 Did
 **Deliverable:** 17o again's second session, "fold in the 17o results" (runbook section 7; plan 17o `:1224`). DONE, so
 17o again DONE (R182).

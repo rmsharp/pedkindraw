@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] S111 (in progress): 17p, record Mark's upload to CRAN, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S111's stub), `methodology/HANDOFFS.md` (S111's `status: pending` receipt) and this entry. The deliverable is recording 17p, Mark's upload of the tarball to CRAN (Mark's orient pick "Record my upload"): a ledger entry, the CRAN plan's 17p, the roadmap, the plan's Next line. Documents only.
+- **Commit/PR:** the S111 claim commit · **Session:** S111 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `3e06730c5` with the same 4 commits on the copied files; a clean tree; ledgers current at `e98aaa2`, no ghost session, no merge; S110's receipt complete; quality-gate citation matches the results file, `dd3bb45ce615`; runbook section 1's two diffs empty at HEAD and `origin/master`; the tarball's SHA-256 `6ffc8b9b…`; `HANDOFFS.md` 260,199 B before this receipt).
+
 ### 2026-11-29 · [BL-Phase 17] S110 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `764f15a..ebc9489` (claim, work, close-out 1 and 2), documents only (`cran-comments.md`, `docs/` and `methodology/` are in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check 46218390539 5/5). Close-out 2b (this entry) touches only this file, so the line numbers the handoff cites in other files stay as written.
 - **Commit/PR:** the push of `ebc9489`; close-out 2b (this entry) · **Session:** S110 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `ebc9489`; `gh run list` showed no new run.
