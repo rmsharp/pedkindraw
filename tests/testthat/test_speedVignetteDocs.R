@@ -27,6 +27,16 @@
   if (!file.exists(file)) return("")
   .docsText("vignettes", "speed.Rmd")
 }
+
+## Where each of `marks` first appears in `text`, expecting every one found
+## and in the order given; the positions come back invisibly (S106's
+## REFACTOR: the outline test and the computation headings test shared it).
+.speedInOrder <- function(text, marks) {
+  at <- vapply(marks, function(m) regexpr(m, text, fixed = TRUE)[[1L]], 0L)
+  expect_true(all(at > 0L), label = toString(trimws(marks[at < 0L])))
+  expect_false(is.unsorted(at))
+  invisible(at)
+}
 # nolint end
 
 test_that("the speed vignette is titled 'Speed and size limits', is built by
@@ -45,11 +55,7 @@ test_that("its sections follow the plan's outline, in order", {
   headings <- c("## The machine and the method", "## Computation",
                 "## Drawing", "## What these numbers cannot tell you",
                 "## Where next")
-  at <- vapply(headings, function(h) {
-    regexpr(paste0("\n", h, "\n"), text, fixed = TRUE)[[1L]]
-  }, 0L)
-  expect_true(all(at > 0L), label = toString(headings[at < 0L]))
-  expect_false(is.unsorted(at))
+  .speedInOrder(text, paste0("\n", headings, "\n"))
 })
 
 test_that("the opening says what the page answers, from one machine, and that
@@ -95,9 +101,7 @@ test_that("the computation tables' headings say what each holds, and the
              "<!-- speed-table: computation-paired -->",
              "\n### The functions only pedkindraw has\n",
              "<!-- speed-table: computation-pedkindraw -->")
-  at <- vapply(marks, function(m) regexpr(m, section, fixed = TRUE)[[1L]], 0L)
-  expect_true(all(at > 0L), label = toString(trimws(marks[at < 0L])))
-  expect_false(is.unsorted(at))
+  at <- .speedInOrder(section, marks)
   expect_false(grepl("the packages share", section, fixed = TRUE))
   paragraph <- .docsFlat(substr(section, 1L, max(at[[1L]], 0L)))
   .docsSay(paragraph,
