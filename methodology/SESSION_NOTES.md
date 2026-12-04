@@ -113,6 +113,15 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 112 Did
+**Deliverable:** a dated comparison of pedkindraw and pedtools: features, memory footprint, speed
+(`docs/research/pedkindraw-pedtools-comparison-2026-12.md`, audit workstream). (IN PROGRESS)
+**Started:** 2026-12-04 15:56 CST · **Model:** Claude Opus 5.5 · **Mark's request:** "Compare pedkindraw to R package
+pedtools. Look at features, memory footprint, and speed." (he stopped the orient picker to ask it).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest.
+
 ### What Session 111 Did
 **Deliverable:** 17p recorded (plan `:1375`): Mark's upload of the second tarball to CRAN. DONE.
 **Started:** 2026-11-29 15:17 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "Record my upload" (orient). He

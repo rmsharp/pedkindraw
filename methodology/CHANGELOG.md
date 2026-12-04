@@ -23,6 +23,12 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 <!-- Entries go below, newest on top. Delete the seed-sentinel line near the top when you add the first one. -->
 
+## 2026-12
+
+### 2026-12-04 · [ad hoc] S112 (in progress): compare pedkindraw with pedtools, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S112's stub), `methodology/HANDOFFS.md` (S112's `status: pending` receipt) and this entry. The deliverable is a dated comparison of pedkindraw and the CRAN package pedtools (features, memory footprint, speed), Mark's request after Orient; it goes to `docs/research/`, which is not in the tarball, so the frozen tree (R172) is untouched.
+- **Commit/PR:** the S112 claim commit · **Session:** S112 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr moved to `2c957ebb7`, one new commit on a copied file, `b32b5c44f`, which adds the mockery guard pedkindraw added in S95; runbook section 1's diffs empty; the tarball's SHA-256 `6ffc8b9b...`; ledgers current at `1c5a641`, no ghost session, no merge; S111's receipt complete).
+
 ## 2026-11
 
 ### 2026-11-29 · [BL-Phase 17] S111 push: the session's commits to GitHub, no CI run
