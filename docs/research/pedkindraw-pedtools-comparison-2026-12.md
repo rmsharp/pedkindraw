@@ -242,10 +242,10 @@ yet.
 **What will run** (`ptRunTiming.R`): each of the 24 cases of `ptCases.R` on each pedigree, smallest first; for each,
 one warm-up run, which is also the capacity test (120 s counted from the call's start, 32 GB of resident memory),
 then three measured runs, the median kept; every run a fresh Rscript (`ptTimeOne.R`) under `runLimited()` of
-`tools/timing/timingHarness.R`, started when at least half the CPU is idle, the idle share, load and free memory
-kept beside it. A case stops at its first failing size. The computations run on rhesus375 and the ladder 300 to
-100,000; the drawing steps on the largest family tree of rhesus375 (343 animals), synthetic_300 (290),
-synthetic_1000 (979) and synthetic_2000.
+`tools/timing/timingHarness.R`, started when at least half the CPU is idle (or after 10 minutes' wait), the idle
+share, load and free memory kept beside it. A case stops at its first failing size. The computations run on
+rhesus375 and the ladder 300 to 100,000; the drawing steps on the largest family tree of rhesus375 (343 animals),
+synthetic_300 (290), synthetic_1000 (979) and synthetic_2000.
 
 | Computation | pedkindraw | pedtools (ribd) |
 |---|---|---|

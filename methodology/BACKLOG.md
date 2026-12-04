@@ -8,6 +8,13 @@ issues).*
 
 ## Up Next
 
+- [ ] **Run the pedtools comparison's speed section** (READY when the Mac is quiet; Effort S-M, about 1-1.5 hours of
+      runs, a guess; S112, Mark's request) -- `docs/research/pedkindraw-pedtools-comparison-2026-12.md` section 5,
+      and the peak memory of each computation, wait for nprcgenekeepr's timing trial to finish (Mark's pick; cran
+      plan dragon 56). Install the two scratch libraries as its Versions paragraph says, then from the root
+      `PKD_LIB=<lib> PT_LIB=<lib> Rscript tools/pedtoolsComparison/ptRunTiming.R --out=<folder>`; put `cells.csv` into
+      section 5 and the speed line of section 1, the header naming the session that adds them.
+
 - [ ] **Reword `DIVERGENCE.md`'s older rows to R98's "at the switch"** (READY, Effort S, documentation only; R98)
       -- measured S42: of its 16 rows, only G1's say "At the switch (R98)" (`makePedigreeDiagramData()`,
       `.checkShrinkInput()`, and the G1 sentence of `makePedigreeMatingLayout()`'s row; S43 added three G2 rows and
@@ -414,4 +421,11 @@ issues).*
       S81, R156) -- its `tools/pedigreeComparison/runTiming.R`'s `runOnce()` makes each run's row after
       `runLimited()` returns, so `timingRuns.csv`'s `started` is the run's end (at `3e06730c5`); pedkindraw's copy now
       writes the time `runLimited()` launched the child (`tools/timing/timingHarness.R`, `launched`; timing plan dragon
-      24). For an nprcgenekeepr session (R8), like `:270` and `:276`.
+      24). For an nprcgenekeepr session (R8), like `:270` and `:276`. S112: nprcgenekeepr's S1195 (`a0b240a2a`,
+      `2c957ebb7`, 2026-12-04) fixed its version script from its own backlog item and left `runTiming.R` and
+      `runDrawingTiming.R` frozen ("pedkindraw's copies carry the fix"), so this item may close (Mark's call).
+
+- [ ] **`tests/testthat/test_isAddedRecord.R:12` says nprcgenekeepr's copy has no mockery guard** (READY after
+      CRAN answers, a shipped file, R172; Effort S; found S112) -- nprcgenekeepr's S1194 (`b32b5c44f`, 2026-12-03) added
+      `skip_if_not_installed("mockery")` to its five mockery tests, the guard pedkindraw added in S95 (R167). The
+      header's last clause is true of the copy's source commit `baef1e12c` and no longer of nprcgenekeepr's HEAD.

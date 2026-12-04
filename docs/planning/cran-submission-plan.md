@@ -1780,6 +1780,19 @@ pedkindraw's own:
     pretest folder's name (`pedkindraw_1.0.0_20261129_192524`) is on the server's clock, UTC+1 in November: its
     listing read 19:33 for files whose HTTP `Last-Modified` was 18:33:56 GMT. The pretest's folder holds the check
     logs, not the tarball. A resubmission reads the same way.
+56. **Another session's timing study can be running on this Mac** (S112, the pedtools comparison): list the R
+    processes before timing anything (`ps -Ao pid,etime,command | grep exec/R`). On 2026-12-04 nprcgenekeepr's
+    `tools/pedigreeComparison/runVersionTiming.R` (another Claude session) had waited 3 h 23 min without writing a
+    run: it waits for 80% of the CPU idle and 50% of memory free with no time limit, and the Mac read 5-58% idle.
+    Runs of ours would slow its runs and be slowed by them (FM #29); Mark chose to wait for it, so the comparison's
+    speed section became a session of its own. Also: renv's library holds links into renv's cache, so `du -sk`
+    reads its packages as 0 KiB; use `du -skL`.
+57. **Read a function's help before timing it in another package** (S112): a probe timed pedtools'
+    `generations(x, "indiv")` at 17.6 s for 1,000 animals and over 500 s for 3,000, on a `ped(isConnected = TRUE)`
+    object. The help says `isConnected = TRUE` promises a connected pedigree (these were not), and `"indiv"` numbers
+    generations "as in the plot", so it runs the drawing layout; `"depth"`, "the length of the longest chain up to a
+    founder", is what matches `findGeneration()`, and took under 0.01 s. Those numbers were discarded. Time the call
+    the help says answers the same question, then prove it by comparing answers (`ptAgreement.R`).
 
 ---
 
