@@ -204,10 +204,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S112
 date: 2026-12-04
-status: pending
-active_task: pedtools comparison. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 7
+predecessor_score: 9
+active_task: pedtools comparison DONE but speed (BACKLOG :11, after nprcgenekeepr's trial). CRAN's answer awaited.
+what_was_done: claim dd2e6d7; work 8db7970 2f36f50 2b93005 cff3cb9; close-out. Detail: SESSION_NOTES.md.
+next_steps: CRAN's reply; else :411 (no room for S113's receipt); then :11.
+key_files: docs/research/pedkindraw-pedtools-comparison-2026-12.md:233; BACKLOG.md:11, :411.
+gotchas: tree frozen (R172); Mac shared (dragon 56).
+runtime_smoke: no package file changed. quality_ratchet: 7/7 pass · 0 fail · 0 unmeasured · results dd3bb45ce615 · manifest 4127d978ffc1
+changelog_ref: CHANGELOG.md "2026-12-04 · [ad hoc] S112"
+commit: close-out
 ```
 
 ```handoff
