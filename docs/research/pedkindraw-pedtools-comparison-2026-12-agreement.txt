@@ -1,0 +1,54 @@
+pedkindraw 1.0.0 from $PKD_LIB 
+pedtools 2.12.0 ribd 1.7.2 from $PT_LIB 
+rhesus375       | Kinship, autosomal                 | 375 by 375; largest difference 0; NA cells that differ 0
+rhesus375       | Kinship, sparse against ribd       | 375 by 375; largest difference 0; NA cells that differ 0
+rhesus375       | Kinship, X chromosome              | 375 by 375; largest difference 0; NA cells that differ 0
+rhesus375       | Inbreeding (2 x kinship diagonal - 1) | largest difference 0 over 375 animals; 29 inbred
+rhesus375       | Generation depth (pedtools - 1)    | same for all 375 animals
+rhesus375       | Family trees                       | same 5 trees
+rhesus375       | Largest family tree (drawing input) | same 343 ids
+rhesus375       | Founders                           | same 124 ids
+rhesus375       | Probands and their ancestors       | same 74 ids
+rhesus375       | Probands and their descendants     | same 17 ids
+rhesus375       | Offspring of the probands          | same 5 ids
+rhesus375       | Remove the probands (animals left) | same 370 ids
+rhesus375       | Remove the probands (parent links) | pedkindraw keeps 244 sire and 243 dam links, pedtools 241 and 241 (5 animals left with one parent in pedkindraw)
+synthetic_300   | Kinship, autosomal                 | 300 by 300; largest difference 0; NA cells that differ 0
+synthetic_300   | Kinship, sparse against ribd       | 300 by 300; largest difference 0; NA cells that differ 0
+synthetic_300   | Kinship, X chromosome              | 300 by 300; largest difference 0; NA cells that differ 0
+synthetic_300   | Inbreeding (2 x kinship diagonal - 1) | largest difference 0 over 300 animals; 97 inbred
+synthetic_300   | Generation depth (pedtools - 1)    | same for all 300 animals
+synthetic_300   | Family trees                       | same 11 trees
+synthetic_300   | Largest family tree (drawing input) | same 290 ids
+synthetic_300   | Founders                           | same 24 ids
+synthetic_300   | Probands and their ancestors       | same 21 ids
+synthetic_300   | Probands and their descendants     | same 5 ids
+synthetic_300   | Offspring of the probands          | same 0 ids
+synthetic_300   | Remove the probands (animals left) | same 295 ids
+synthetic_300   | Remove the probands (parent links) | pedkindraw keeps 271 sire and 271 dam links, pedtools 271 and 271 (0 animals left with one parent in pedkindraw)
+synthetic_1000  | Kinship, autosomal                 | 1000 by 1000; largest difference 0; NA cells that differ 0
+synthetic_1000  | Kinship, sparse against ribd       | 1000 by 1000; largest difference 0; NA cells that differ 0
+synthetic_1000  | Kinship, X chromosome              | 1000 by 1000; largest difference 0; NA cells that differ 0
+synthetic_1000  | Inbreeding (2 x kinship diagonal - 1) | largest difference 0 over 1000 animals; 632 inbred
+synthetic_1000  | Generation depth (pedtools - 1)    | same for all 1000 animals
+synthetic_1000  | Family trees                       | same 22 trees
+synthetic_1000  | Largest family tree (drawing input) | same 979 ids
+synthetic_1000  | Founders                           | same 43 ids
+synthetic_1000  | Probands and their ancestors       | same 31 ids
+synthetic_1000  | Probands and their descendants     | same 16 ids
+synthetic_1000  | Offspring of the probands          | same 11 ids
+synthetic_1000  | Remove the probands (animals left) | same 995 ids
+synthetic_1000  | Remove the probands (parent links) | pedkindraw keeps 952 sire and 941 dam links, pedtools 941 and 941 (11 animals left with one parent in pedkindraw)
+synthetic_3000  | Kinship, autosomal                 | 3000 by 3000; largest difference 0; NA cells that differ 0
+synthetic_3000  | Kinship, sparse against ribd       | 3000 by 3000; largest difference 0; NA cells that differ 0
+synthetic_3000  | Kinship, X chromosome              | 3000 by 3000; largest difference 0; NA cells that differ 0
+synthetic_3000  | Inbreeding (2 x kinship diagonal - 1) | largest difference 0 over 3000 animals; 1821 inbred
+synthetic_3000  | Generation depth (pedtools - 1)    | same for all 3000 animals
+synthetic_3000  | Family trees                       | same 49 trees
+synthetic_3000  | Largest family tree (drawing input) | same 2952 ids
+synthetic_3000  | Founders                           | same 104 ids
+synthetic_3000  | Probands and their ancestors       | same 67 ids
+synthetic_3000  | Probands and their descendants     | same 28 ids
+synthetic_3000  | Offspring of the probands          | same 23 ids
+synthetic_3000  | Remove the probands (animals left) | same 2995 ids
+synthetic_3000  | Remove the probands (parent links) | pedkindraw keeps 2891 sire and 2868 dam links, pedtools 2868 and 2868 (23 animals left with one parent in pedkindraw)

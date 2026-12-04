@@ -32,7 +32,9 @@ and how it will be, is there.
 | `ptTimeOne.R`, `ptRunTiming.R` | one timed run in a fresh process; the runner (warm-up and 3 runs per size) | 5 |
 
 They are research scripts, like `tools/gapCases.R`: they have no tests of their own. Section 6 is what checks that
-each pair of timed calls answers the same question.
+each pair of timed calls answers the same question. The outputs behind sections 4 and 6 are beside this document:
+`pedkindraw-pedtools-comparison-2026-12-footprint.txt` and `pedkindraw-pedtools-comparison-2026-12-agreement.txt`
+(the two libraries' paths written as `$PKD_LIB` and `$PT_LIB`).
 
 ---
 
@@ -55,11 +57,11 @@ each pair of timed calls answers the same question.
   for pedtools and ribd with their 13; most of pedkindraw's is its drawing stack (visNetwork, htmlwidgets,
   rmarkdown, bslib, sass). Loading it is lighter: +102.7 MiB of resident memory and 5 namespaces, against +157.5 MiB
   and 16 namespaces for ribd (which loads pedtools). pedkindraw's picture files also need chromote and a Chrome
-  (Suggests); pedtools draws on any R graphics device (section 4).
-- **A pedigree in memory is about the same size in both** (pedtools' within 19% of pedkindraw's from 1,000 to 100,000 animals); a kinship
-  matrix is a dense 8 N^2 bytes in both. pedkindraw's sparse kinship is smaller only when many pairs are unrelated:
-  in these colonies, at 10,000 animals, 70% of the matrix's cells are nonzero and the sparse matrix (807 MiB) is
-  larger than the dense one (763 MiB) (section 4.3).
+  (Suggests); pedtools draws on any R graphics device (sections 3.5, 4).
+- **A pedigree in memory is about the same size in both** (pedtools' within 19% of pedkindraw's from 1,000 to
+  100,000 animals); a kinship matrix is a dense 8 N^2 bytes in both. pedkindraw's sparse kinship is smaller only when
+  many pairs are unrelated: in these colonies, at 10,000 animals, 70% of the matrix's cells are nonzero and the sparse
+  matrix (807 MiB) is larger than the dense one (763 MiB) (section 4.3).
 - **Speed: not measured yet** (section 5).
 
 ## 2. What was compared, and how
@@ -204,9 +206,9 @@ The source tarballs: pedkindraw 1,731,455 bytes; pedtools 317,348; ribd 353,991 
 | ribd (loads pedtools) | 65.5 MiB | 223.2 MiB | +157.5 MiB | 0.518 | 16: pedtools' 15 and ribd |
 
 Medians of 5 fresh processes each; the five runs of each package lie within 3.1 MiB and 0.03 s. A second set of
-five each, at 16:42 after the scripts' style fixes, gave +100.4, +156.5 and +158.9 MiB and 0.434, 0.493 and 0.506 s. visNetwork,
-htmlwidgets and chromote are not loaded with pedkindraw, so they are not in its row; its drawing functions load them
-when called.
+five each, at 16:42 after the scripts' style fixes, gave +100.4, +156.5 and +158.9 MiB and 0.434, 0.493 and 0.506 s.
+visNetwork, htmlwidgets and chromote are not loaded with pedkindraw, so they are not in its row; its drawing
+functions load them when called.
 
 ### 4.3 A pedigree and a kinship matrix in memory
 
@@ -225,7 +227,8 @@ is 8 N^2 bytes, the size of the matrix `pedkindraw::kinship()` and `ribd::kinshi
 them equal), without its row and column names. "Pairs related" is the share of the sparse matrix's cells that are
 nonzero, its diagonal included: a sparse matrix stores about 12 bytes per nonzero cell (the value and its row
 number) against the dense matrix's 8 per cell, so it is smaller only below about two thirds; in these synthetic
-colonies most pairs are related, and of the five computed only rhesus375's matrix is smaller sparse. The peak memory of each computation is section 5's.
+colonies most pairs are related, and of the five computed only rhesus375's matrix is smaller sparse. The peak
+memory of each computation is section 5's.
 
 ## 5. Speed
 
