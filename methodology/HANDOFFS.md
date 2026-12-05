@@ -208,10 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S114
 date: 2026-12-05
-status: pending
-active_task: BACKLOG :11, the pedtools speed runs. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: BACKLOG :11 DONE (the pedtools comparison's section 5). CRAN's answer awaited; no next task picked (S114 suggests :386).
+what_was_done: claim 4e76a30; the timing run (597 runs, 16:26-17:30) and section 5 with sections 1 and 7's speed bullets 6e3c15c; close-out. Detail: SESSION_NOTES.md.
+next_steps: CRAN's reply (paste); else Mark's pick, S114 suggesting :386 (what moves kinship()'s time) under dragon 56's condition.
+key_files: docs/research/pedkindraw-pedtools-comparison-2026-12.md:241 (5.4 :382); BACKLOG.md:386; cran plan :1807 (dragon 59).
+gotchas: tree frozen (R172); Mac shared (dragon 56); pedkindraw's kinship time moves between measurements (dragon 59).
+runtime_smoke: no package file changed. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results 09e7fafd3f17 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-05 · [BL-pedtools-speed] S114"
+commit: close-out
 ```
 
 ```handoff
