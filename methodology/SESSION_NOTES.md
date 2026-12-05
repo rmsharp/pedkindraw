@@ -123,6 +123,16 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 113 Did
+**Deliverable:** backlog `:411` decided and applied: how `methodology/HANDOFFS.md` (261,900 B, 244 B under the
+262,144 B a default read refuses) and `methodology/CHANGELOG.md` (232,999 B, over its 196,608 B budget) stop
+outgrowing a readable size. (IN PROGRESS)
+**Started:** 2026-12-05 14:18 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "No answer: decide :411
+(Recommended)" (orient; CRAN has not answered).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest.
+
 ### What Session 112 Did
 **Deliverable:** `docs/research/pedkindraw-pedtools-comparison-2026-12.md` (audit workstream): pedkindraw 1.0.0
 against pedtools 2.12.0 and ribd 1.7.2, in Mark's 7 sections. DONE but section 5, speed, which by Mark's pick waits

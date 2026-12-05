@@ -25,6 +25,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-05 · [BL-handoffs-growth] S113 (in progress): decide how HANDOFFS.md and CHANGELOG.md stop outgrowing a readable size, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S113's stub), `methodology/HANDOFFS.md` (S113's `status: pending` receipt) and this entry. The deliverable is backlog `:411` decided (Mark's pick after Orient; CRAN has not answered): each choice measured in a scratch copy first, then his ruling applied. No shipped file changes, so the frozen tree (R172) is untouched
+- **Commit/PR:** the S113 claim commit · **Session:** S113 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `2c957ebb7`, the same 5 commits on copied files; runbook section 1's diffs empty; the tarball's SHA-256 `6ffc8b9b...`; ledgers current at `2007956`, no ghost session, no merge; S112's receipt `complete`, its gate citation `dd3bb45ce615` matching the results file; nprcgenekeepr's timing trial, PID 40225, 23 h 06 min and no run written)
+
 ### 2026-12-04 · [ad hoc] S112 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `1c5a641..b52affe` (claim, work, close-out 1 and 2): `docs/`, `methodology/` and `tools/` only (all in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check 46218390539 5/5). Close-out 2b (this entry) touches only this file, so the line numbers the handoff cites in other files stay as written.
 - **Commit/PR:** the push of `b52affe`; close-out 2b (this entry) · **Session:** S112 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `b52affe`; `gh run list` showed no new run.
