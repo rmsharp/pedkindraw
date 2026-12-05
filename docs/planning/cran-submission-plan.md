@@ -1793,6 +1793,17 @@ pedkindraw's own:
     generations "as in the plot", so it runs the drawing layout; `"depth"`, "the length of the longest chain up to a
     founder", is what matches `findGeneration()`, and took under 0.01 s. Those numbers were discarded. Time the call
     the help says answers the same question, then prove it by comparing answers (`ptAgreement.R`).
+58. **A tool's advice can be stricter than its proof; test the order in a scratch clone** (S113, backlog :411, R183):
+    `methodology_trim.py` warns `FRONTIER_PENDING_STUB` and says to trim only while the newest receipt is complete,
+    "before the claim, or after the finalize is committed". In a `git clone` of the repository, an archive committed
+    on its own while S113's receipt was still the claim stub, then the receipt finalized in a later commit, kept the
+    archive's `.verify.sh` green after each commit; only a trim in the same commit as the finalize breaks it. So the
+    archives ran before close-out, with room for the receipt. `--cut <date>` archives every record up to that whole
+    day (the default cut straddled one), and the tool writes its own `[ad hoc]` entry into `CHANGELOG.md`. Also: the
+    trimmer had reported `HANDOFFS.md` over its budget from S78 to S112 and nothing gated on it, so the file came
+    within 106 B of the read refusal; two gates now fail at that budget. And a process named as a blocker at Orient
+    can end minutes later (nprcgenekeepr's trial: running at 12:24, its last rows at 12:33): check it again before
+    answering from the Orient reading.
 
 ---
 

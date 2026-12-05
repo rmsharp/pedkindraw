@@ -8,10 +8,11 @@ issues).*
 
 ## Up Next
 
-- [ ] **Run the pedtools comparison's speed section** (READY when the Mac is quiet; Effort S-M, about 1-1.5 hours of
-      runs, a guess; S112, Mark's request) -- `docs/research/pedkindraw-pedtools-comparison-2026-12.md` section 5,
-      and the peak memory of each computation, wait for nprcgenekeepr's timing trial to finish (Mark's pick; cran
-      plan dragon 56). Install the two scratch libraries as its Versions paragraph says, then from the root
+- [ ] **Run the pedtools comparison's speed section** (READY; Effort S-M, about 1-1.5 hours of runs, a guess; S112,
+      Mark's request) -- `docs/research/pedkindraw-pedtools-comparison-2026-12.md` section 5, and the peak memory of
+      each computation, waited for nprcgenekeepr's timing trial to finish (Mark's pick; cran plan dragon 56). It has:
+      PID 40225 ended by 14:30 on 2026-12-05, its last rows written at 12:33 (a one-case check, S1195's, not a long
+      study); S113 read 77% idle on 12 cores at 14:30. List R processes before starting (dragon 56). Install the two scratch libraries as its Versions paragraph says, then from the root
       `PKD_LIB=<lib> PT_LIB=<lib> Rscript tools/pedtoolsComparison/ptRunTiming.R --out=<folder>`; put `cells.csv` into
       section 5 and the speed line of section 1, the header naming the session that adds them.
 
@@ -407,15 +408,6 @@ issues).*
       distinct but reads whole-number boxes, so it cannot check overlap and does not replace `pdftotext`; the colony's
       SVG test (ids and overlap read in Chrome) runs on every job, and the colony's PDF test, the third that reads a PDF's
       words, again runs only where `pdftotext` reads a PDF.
-
-- [ ] **`methodology/HANDOFFS.md` grows faster than its trimmer will archive** (DECISION NEEDED, Effort S; found S78)
-      -- at S78's close-out `python3 methodology/methodology_trim.py --file methodology/HANDOFFS.md` fired (201,179 B
-      against its 196,608 B budget) and then refused: "SRF 1.0208 (RED) against 1d571a4. The last archive has been
-      entirely given back; archiving again resets the LEVEL and not the RATE", its rule for RED "do not archive again"
-      (`--force` overrides it; not used). Since S60's archive the file grew from 92,002 B to 201,179 B, the 18 receipts
-      S61-S78 5,630 B each on average (S78's 5,077 B), so its 262,144 B hard refusal is about 11 sessions away.
-      Choices: shorter receipts (each field a pointer to `SESSION_NOTES.md` and `CHANGELOG.md`, which hold the
-      detail), or a `--force` archive by Mark's ruling, or both.
 
 - [ ] **Tell nprcgenekeepr its timing rows' `started` is each run's end** (READY, Effort S; found S80, fixed here
       S81, R156) -- its `tools/pedigreeComparison/runTiming.R`'s `runOnce()` makes each run's row after

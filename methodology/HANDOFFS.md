@@ -208,10 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S113
 date: 2026-12-05
-status: pending
-active_task: BACKLOG :411. Claimed.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: BACKLOG :411 DONE (R183). CRAN's answer awaited; the speed runs (BACKLOG :11) now READY: nprcgenekeepr's trial has ended.
+what_was_done: claim bb1836a; HANDOFFS.md archived 1c6c37f (262,038 -> 85,875 B), CHANGELOG.md f88a436 (234,818 -> 91,333 B), both --force; two size gates afdb57b; R183 3a2fe1d; close-out. Detail: SESSION_NOTES.md.
+next_steps: CRAN's reply (paste); else :11, the speed runs, when no other timing run and the Mac half idle; no gate run beside it.
+key_files: docs/research/pedkindraw-pedtools-comparison-2026-12.md:233; BACKLOG.md:11; standalone plan :368 (R183); cran plan :1796 (dragon 58).
+gotchas: tree frozen (R172); Mac shared (dragon 56); a failing size gate means archive with the trimmer (dragon 58).
+runtime_smoke: no package file changed. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results deaebba200da · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-05 · [BL-handoffs-growth] S113"
+commit: close-out
 ```
 
 ```handoff
