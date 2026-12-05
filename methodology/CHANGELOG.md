@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-05 · [BL-pedtools-speed] S114 (in progress): the pedtools comparison's speed section, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S114's stub), `methodology/HANDOFFS.md` (S114's `status: pending` receipt) and this entry. The deliverable is backlog `:11` (Mark's pick after Orient; CRAN has not answered): the full timing run of `tools/pedtoolsComparison/ptRunTiming.R`, then section 5 and section 1's speed bullet of `docs/research/pedkindraw-pedtools-comparison-2026-12.md` filled from its `cells.csv`. No shipped file changes, so the frozen tree (R172) is untouched
+- **Commit/PR:** the S114 claim commit · **Session:** S114 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `4c73e3bf2`, the same 5 commits on copied files; runbook section 1's diffs empty; the tarball's SHA-256 `6ffc8b9b...`; ledgers current at `7c2f57e`, no ghost session, no merge; S113's receipt `complete`, its gate citation `a6ac931057b3` matching the results file; no other timing run; idle 41-63% on 12 cores, macOS's audioanalyticsd and mediaanalysisd busiest; S112's two scratch libraries present)
+
 ### 2026-12-05 · [BL-handoffs-growth] S113 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `2007956..16ecdad` (claim, the two archives, the gates, R183, close-out): `docs/` and `methodology/` only (both in `.Rbuildignore`; no shipped path changed), the head commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check run 46218390539, 5/5)
 - **Commit/PR:** the push of `16ecdad`; close-out 2b (this entry) · **Session:** S113 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `16ecdad`; `gh run list` showed no new run.

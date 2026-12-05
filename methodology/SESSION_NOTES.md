@@ -123,6 +123,16 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 114 Did
+**Deliverable:** backlog `:11`, the pedtools comparison's speed section: the full timing run
+(`tools/pedtoolsComparison/ptRunTiming.R`), then section 5 and section 1's speed bullet of
+`docs/research/pedkindraw-pedtools-comparison-2026-12.md` filled from its `cells.csv` (IN PROGRESS)
+**Started:** 2026-12-05 16:25 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "Run the speed timing
+(Recommended)" (orient; CRAN has not answered).
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+
 ### What Session 113 Did
 **Deliverable:** backlog `:411` decided and applied (R183): how `methodology/HANDOFFS.md` and
 `methodology/CHANGELOG.md` stop outgrowing a readable size. DONE.
