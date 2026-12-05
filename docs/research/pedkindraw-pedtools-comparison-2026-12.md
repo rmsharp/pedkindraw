@@ -1,9 +1,9 @@
 # pedkindraw and pedtools compared: features, memory footprint, speed (2026-12)
 
-**Date:** 2026-12-04 · **Session:** pedkindraw S112 · **Asked by:** Mark, after S112's Orient: "Compare pedkindraw to R
-package pedtools. Look at features, memory footprint, and speed." Mark chose the outline below, that the timed runs
-wait until nprcgenekeepr's own timing trial (another session, on this Mac) has finished, and that drawing is timed
-(the layout and a PNG file).
+**Date:** 2026-12-04, section 5 2026-12-05 · **Session:** pedkindraw S112, section 5 S114 · **Asked by:** Mark, after
+S112's Orient: "Compare pedkindraw to R package pedtools. Look at features, memory footprint, and speed." Mark chose the
+outline below, that the timed runs wait until nprcgenekeepr's own timing trial (another session, on this Mac) has
+finished, and that drawing is timed (the layout and a PNG file).
 **Type:** a dated research record. It says what was measured and decides nothing.
 
 **Versions:** pedkindraw 1.0.0, installed from the tarball submitted to CRAN (`pedkindraw_1.0.0.tar.gz`, SHA-256
@@ -18,8 +18,9 @@ in the "pedsuite" family of packages) computes kinship, inbreeding and other rel
 
 **Surface:** this Mac only (Apple M2 Max, 12 cores, 96 GiB, macOS 27.2). The answers in section 6 do not depend on
 the machine. The install sizes in section 4 depend on the platform's builds (macOS arm64). The memory and seconds of
-section 4.2 were read at a load average of about 25-37 (see section 2.3). Section 5 (speed) has not been run yet: why,
-and how it will be, is there.
+section 4.2 were read at a load average of about 25-37 (see section 2.3). The seconds of section 5 were read with
+54-87% of the CPU idle as each run started, other work going on beside them; they depend on this machine and its
+state at the time (section 5.4).
 
 **How to rerun:** the scripts are in `tools/pedtoolsComparison/` (not in the package's tarball). Each takes `PKD_LIB`
 (a library holding pedkindraw installed from the tarball) and `PT_LIB` (a library holding pedtools and ribd from CRAN):
@@ -32,9 +33,10 @@ and how it will be, is there.
 | `ptTimeOne.R`, `ptRunTiming.R` | one timed run in a fresh process; the runner (warm-up and 3 runs per size) | 5 |
 
 They are research scripts, like `tools/gapCases.R`: they have no tests of their own. Section 6 is what checks that
-each pair of timed calls answers the same question. The outputs behind sections 4 and 6 are beside this document:
-`pedkindraw-pedtools-comparison-2026-12-footprint.txt` and `pedkindraw-pedtools-comparison-2026-12-agreement.txt`
-(the two libraries' paths written as `$PKD_LIB` and `$PT_LIB`).
+each pair of timed calls answers the same question. The outputs behind sections 4, 5 and 6 are beside this
+document: `pedkindraw-pedtools-comparison-2026-12-footprint.txt`, the two `-speed-` files (section 5) and
+`pedkindraw-pedtools-comparison-2026-12-agreement.txt` (the two libraries' paths written as `$PKD_LIB` and
+`$PT_LIB`).
 
 ---
 
@@ -62,7 +64,13 @@ each pair of timed calls answers the same question. The outputs behind sections 
   100,000 animals); a kinship matrix is a dense 8 N^2 bytes in both. pedkindraw's sparse kinship is smaller only when
   many pairs are unrelated: in these colonies, at 10,000 animals, 70% of the matrix's cells are nonzero and the sparse
   matrix (807 MiB) is larger than the dense one (763 MiB) (section 4.3).
-- **Speed: not measured yet** (section 5).
+- **Speed: about the same up to 3,000 animals; above that ribd's kinship is faster and pedkindraw's holds less
+  memory** (section 5, one run on this Mac). Every computation both packages have took at most a third of a second at
+  3,000 animals. At 30,000, ribd's dense kinship took 21.8 s against pedkindraw's 46.9 s, holding 23,092 MiB of heap
+  against 9,926; neither fits 100,000 animals in 32 GB. pedkindraw's kinship time also moved more between
+  measurements (2.75-4.55 s at 10,000 animals, against ribd's 2.05-2.46). pedtools finds family trees 4.1 times as
+  fast at 100,000 animals (3.66 against 15.2 s) and draws faster: a PNG of 979 animals in 15.9 s against 23.1;
+  neither laid out 1,964 animals within 120 s. Every other shared computation took at most 0.148 s at 100,000.
 
 ## 2. What was compared, and how
 
@@ -232,20 +240,26 @@ memory of each computation is section 5's.
 
 ## 5. Speed
 
-**Not run yet.** Mark chose that the timed runs wait until nprcgenekeepr's own timing trial has finished, so that
-neither study's numbers are slowed by the other's runs. That trial (`tools/pedigreeComparison/runVersionTiming.R`,
-started 13:18 CST) waits, with no time limit, until at least 80% of the CPU is idle and 50% of memory free; at 16:31
-the CPU was 5% idle (51% user, 44% system; at 16:20 the busiest processes were a virtual machine holding 56 GB,
-fseventsd, WindowServer and Spotlight, none of them this session's), and at 16:38 58% idle; it had written no run
-yet.
+**Run:** 2026-12-05, 16:26-17:30 CST, by pedkindraw S114, after nprcgenekeepr's timing trial had ended (Mark's
+choice, above): `ptRunTiming.R` with its defaults (3 measured runs, each started at 50% of the CPU idle or more). 597
+runs, 441 of them measured and 156 warm-ups, each a fresh process. Every run started with at least half the CPU idle
+(54.3-86.7%, median 70.7%; load average 3.0-25.4; 57-73% of memory free), and none waited out the full 10 minutes.
+Other work went on beside the runs: as they began, the busiest processes were macOS's own `audioanalyticsd` (about
+one core, as it had been for 4 days), WindowServer and a virtual machine. No pedtools run loaded pedkindraw and no
+pedkindraw run loaded pedtools (each run's loaded packages). The output is beside this document:
+`pedkindraw-pedtools-comparison-2026-12-speed-cells.csv` (each case and size, the medians) and
+`pedkindraw-pedtools-comparison-2026-12-speed-runs.csv` (every run, with the idle share, load and free memory it
+started at).
+S112's smoke pass (`--pedigrees=rhesus375 --runs=1 --idle=0`, 2026-12-04 16:32-16:36) had run all 24 cases `ok`
+first; its seconds are not used.
 
-**What will run** (`ptRunTiming.R`): each of the 24 cases of `ptCases.R` on each pedigree, smallest first; for each,
+**What ran** (`ptRunTiming.R`): each of the 24 cases of `ptCases.R` on each pedigree, smallest first; for each,
 one warm-up run, which is also the capacity test (120 s counted from the call's start, 32 GB of resident memory),
 then three measured runs, the median kept; every run a fresh Rscript (`ptTimeOne.R`) under `runLimited()` of
 `tools/timing/timingHarness.R`, started when at least half the CPU is idle (or after 10 minutes' wait), the idle
-share, load and free memory kept beside it. A case stops at its first failing size. The computations run on
+share, load and free memory kept beside it. A case stops at its first failing size. The computations ran on
 rhesus375 and the ladder 300 to 100,000; the drawing steps on the largest family tree of rhesus375 (343 animals),
-synthetic_300 (290), synthetic_1000 (979) and synthetic_2000.
+synthetic_300 (290), synthetic_1000 (979) and synthetic_2000 (1,964).
 
 | Computation | pedkindraw | pedtools (ribd) |
 |---|---|---|
@@ -263,11 +277,127 @@ synthetic_300 (290), synthetic_1000 (979) and synthetic_2000.
 | Layout of the largest family tree | `makePedigreeMatingLayout()` | `.pedAlignment()` (what `plot()` lays out with) |
 | Largest family tree to a PNG file | `findGeneration()`, the layout, `drawPedigreeDiagram()`, `savePedigreeDiagram()` (headless Chrome; the widget's 10 inches at 300 per inch) | `png()` of 3,000 by 2,000 pixels at 300 per inch, `plot()` |
 
-**Ready:** a smoke pass (`--pedigrees=rhesus375 --runs=1 --idle=0`, 16:32-16:36) ran all 24 cases, each `ok`; each
-run's loaded packages show that no pedtools run loaded pedkindraw and no pedkindraw run loaded pedtools. Its seconds
-are not used: it waited for no quiet. To run: `PKD_LIB=<lib> PT_LIB=<lib> Rscript
-tools/pedtoolsComparison/ptRunTiming.R --out=<folder>` from the repository's root, after installing the two
-libraries as under Versions.
+**Terms.** "Seconds" is the elapsed time of the one timed call, the median of the 3 measured runs, to three
+significant figures; "<0.001" is under a millisecond (the clock counts milliseconds). A failed size says how it
+failed: "memory", R refused to grow its heap past 32 GB (29.8 GiB, the `R_MAX_VSIZE` each run was given: "vector
+memory limit of 29.8 Gb reached"); "time", the call passed 120 seconds. Every failure was at its ladder's largest
+size. pedtools' times start from the `pedList` built before the clock started (building it is the first row);
+pedkindraw's start from the data frame, and its kinship includes `findGeneration()`.
+
+### 5.1 Computations
+
+Seconds, by the number of animals (rhesus375 has 375):
+
+| Computation | Package | rhesus375 | 300 | 1,000 | 3,000 | 10,000 | 30,000 | 100,000 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Build a pedigree object | pedtools | 0.002 | 0.001 | 0.002 | 0.008 | 0.060 | 0.489 | 4.78 |
+| Kinship, autosomal | pedkindraw | 0.003 | 0.003 | 0.021 | 0.266 | 4.55 | 46.9 | memory |
+| Kinship, autosomal | pedtools (ribd) | 0.002 | 0.002 | 0.018 | 0.327 | 2.05 | 21.8 | memory |
+| Kinship, autosomal, sparse | pedkindraw | 0.009 | 0.008 | 0.119 | 0.850 | 6.92 | 60.3 | memory |
+| Kinship, X chromosome | pedkindraw | 0.003 | 0.002 | 0.015 | 0.203 | 2.56 | 25.0 | memory |
+| Kinship, X chromosome | pedtools (ribd) | 0.003 | 0.002 | 0.016 | 0.318 | 1.75 | 18.5 | memory |
+| Generation depth | pedkindraw | 0.001 | <0.001 | 0.001 | 0.003 | 0.010 | 0.033 | 0.119 |
+| Generation depth | pedtools | <0.001 | 0.001 | 0.001 | 0.002 | 0.006 | 0.019 | 0.062 |
+| Family trees | pedkindraw | 0.004 | 0.002 | 0.005 | 0.020 | 0.171 | 1.54 | 15.2 |
+| Family trees | pedtools | <0.001 | 0.001 | <0.001 | 0.004 | 0.039 | 0.358 | 3.66 |
+| Founders | pedkindraw | <0.001 | <0.001 | <0.001 | <0.001 | <0.001 | <0.001 | <0.001 |
+| Founders | pedtools | <0.001 | <0.001 | <0.001 | 0.001 | 0.001 | 0.002 | 0.006 |
+| Probands and their ancestors | pedkindraw | 0.001 | 0.001 | 0.001 | 0.002 | 0.002 | 0.009 | 0.029 |
+| Probands and their ancestors | pedtools | <0.001 | 0.001 | <0.001 | <0.001 | 0.001 | 0.003 | 0.008 |
+| Probands and their descendants | pedkindraw | <0.001 | <0.001 | 0.001 | <0.001 | 0.001 | 0.003 | 0.005 |
+| Probands and their descendants | pedtools | <0.001 | <0.001 | 0.001 | 0.001 | 0.001 | 0.004 | 0.010 |
+| Offspring of the probands | pedkindraw | <0.001 | <0.001 | <0.001 | 0.001 | <0.001 | 0.001 | 0.004 |
+| Offspring of the probands | pedtools | 0.001 | 0.002 | 0.002 | 0.002 | 0.004 | 0.011 | 0.033 |
+| Remove the probands | pedkindraw | <0.001 | 0.001 | 0.001 | <0.001 | 0.001 | 0.003 | 0.014 |
+| Remove the probands | pedtools | 0.002 | 0.002 | 0.004 | 0.013 | 0.012 | 0.099 | 0.148 |
+
+- Up to 3,000 animals every computation both packages have took at most a third of a second in each; kinship at
+  3,000 took pedkindraw 0.266 s and ribd 0.327 s.
+- Dense kinship at 10,000 and 30,000 animals: ribd's was about 2.2 times as fast in this run (2.05 against 4.55 s;
+  21.8 against 46.9 s), and held 2.2-2.3 times the heap (section 5.3). X-chromosome kinship likewise: 18.5
+  against 25.0 s at 30,000. Neither package's kinship fits 100,000 animals: the matrix alone is 80 GB. pedkindraw's
+  kinship times moved between measurements more than ribd's (section 5.4).
+- pedkindraw's sparse kinship was the slowest kinship (60.3 s at 30,000), and in these colonies, where most pairs are
+  related, it was also the largest (sections 4.3 and 5.3).
+- Family trees: pedtools' `connectedComponents()` was 4.1 times as fast at 100,000 animals (3.66 against 15.2 s;
+  backlog `:386`, `findPedigreeNumber()`'s speed).
+- Generation depth, founders, ancestors, descendants, offspring and removal took at most 0.148 s at 100,000 animals
+  in both packages.
+- Building pedtools' `pedList` took 4.78 s at 100,000 animals, once, before any of pedtools' calls above;
+  pedkindraw has no object to build.
+
+### 5.2 Drawing
+
+Seconds, by pedigree; in brackets, the animals in its largest family tree, the one laid out and drawn.
+
+| Drawing step | Package | rhesus375 (343) | 300 (290) | 1,000 (979) | 2,000 (1,964) |
+|---|---|---:|---:|---:|---:|
+| Layout of the largest family tree | pedkindraw | 2.08 | 1.20 | 18.5 | time |
+| Layout of the largest family tree | pedtools | 1.39 | 0.397 | 14.6 | time |
+| Largest family tree to a PNG file | pedkindraw | 7.88 | 4.23 | 23.1 | time |
+| Largest family tree to a PNG file | pedtools | 1.57 | 0.738 | 15.9 | time |
+
+- pedtools laid out each family tree faster: 0.397 against 1.20 s at 290 animals, 14.6 against 18.5 s at 979.
+  Neither laid out 1,964 animals within 120 s.
+- A PNG file took pedtools about 0.2-1.3 s more than its layout, and pedkindraw about 3.0-5.8 s more than its own
+  (the widget and headless Chrome; each figure a median less another), so at 979 animals 15.9 against 23.1 s.
+- pedkindraw's PNG step varied most between its 3 runs: 4.88-8.23 s on rhesus375 (the median 7.88). Of the 37
+  cells whose median is 0.1 s or more, every other but one had its 3 runs within 20% of one another; the one is
+  ribd's kinship of 3,000 animals (0.320-0.455 s).
+
+### 5.3 Peak memory
+
+Two figures, in MiB, each the median of the 3 measured runs: "heap", the most memory R held during the call above
+what it held before it, sampled at R's garbage collections (`measure()`, `tools/timing/measure.R`), so a lower
+bound; and "process", the timed R process's largest resident memory as macOS's `/usr/bin/time -l` reports it, which
+includes R itself, the loaded packages and the input (234-343 MiB before the call). They are measured differently,
+so the heap can pass the process figure, as for the sparse kinship at 30,000. Every other computation stayed under
+63 MiB of heap and 344 MiB of process at every size, in both packages.
+
+Heap / process, MiB, by the number of animals:
+
+| Computation | Package | 3,000 | 10,000 | 30,000 |
+|---|---|---:|---:|---:|
+| Kinship, autosomal | pedkindraw | 104 / 340 | 1,132 / 1,805 | 9,926 / 11,498 |
+| Kinship, autosomal | pedtools (ribd) | 227 / 591 | 2,528 / 4,489 | 23,092 / 26,403 |
+| Kinship, autosomal, sparse | pedkindraw | 366 / 653 | 3,454 / 4,578 | 24,491 / 23,935 |
+| Kinship, X chromosome | pedkindraw | 104 / 339 | 1,132 / 1,453 | 9,926 / 12,139 |
+| Kinship, X chromosome | pedtools (ribd) | 213 / 558 | 2,290 / 3,641 | 20,552 / 26,601 |
+
+At 30,000 animals ribd's kinship held 2.3 times pedkindraw's heap (23,092 against 9,926 MiB) and its process peaked
+at 26,403 MiB against 11,498. No size between 30,000 and 100,000 was run, so where each stops fitting in 32 GB was
+not measured.
+
+Heap / process, MiB, for the drawing steps, by pedigree (the largest family tree's animals in brackets):
+
+| Drawing step | Package | rhesus375 (343) | 300 (290) | 1,000 (979) |
+|---|---|---:|---:|---:|
+| Layout of the largest family tree | pedkindraw | 91 / 379 | 91 / 393 | 284 / 793 |
+| Layout of the largest family tree | pedtools | 89 / 309 | 88 / 283 | 205 / 474 |
+| Largest family tree to a PNG file | pedkindraw | 128 / 449 | 128 / 424 | 281 / 918 |
+| Largest family tree to a PNG file | pedtools | 92 / 368 | 88 / 337 | 214 / 524 |
+
+pedkindraw's PNG step starts headless Chrome as a process of its own; neither figure was checked to include it.
+
+### 5.4 pedkindraw's kinship time between measurements
+
+pedkindraw's own speed vignette, recorded on this Mac on 2026-11-23 by the same method, gives its dense kinship 2.75
+s at 10,000 animals and 28.1 s at 30,000, against 4.55 and 46.9 s here. `kinship()` and `findGeneration()` are the
+same code in the vignette's commit (`7f13d98`) and the tarball's, and the heap peak is the same in both records
+(9,926 MiB at 30,000), so each did the same work. Three runs of each package's kinship of 10,000 animals, taken one
+after the other just after the study ended (between 17:31 and 17:34; 70% idle just before, 64% just after),
+gave:
+
+| Kinship, autosomal, 10,000 animals (seconds) | pedkindraw | pedtools (ribd) |
+|---|---:|---:|
+| This study (16:29-16:34, 67-86% idle as each run started; median of 3) | 4.55 | 2.05 |
+| Just after it (17:31-17:34; 3 runs each, alternating) | 3.43-3.59 | 2.17-2.46 |
+| pedkindraw's speed vignette (2026-11-23; median of 3; ribd not timed) | 2.75 | — |
+
+So the table's figures for pedkindraw's dense kinship of 10,000 animals on this Mac run from 2.75 to 4.55 s, and
+ribd's from 2.05 to 2.46 s; the idle share each run started at does not explain the spread (the study's pedkindraw
+runs started at 79-86% idle, the quicker ones just after it at 64-70%). ribd's was the faster in each measurement
+taken on the same day. Why pedkindraw's time moves more was not measured.
 
 ## 6. Same answers?
 
@@ -314,6 +444,10 @@ founders, so their kinship with that other parent's relatives is lost there.
   none of these and records only whether an animal is genotyped.
 - **Drawing:** pedkindraw draws an interactive diagram with a legend and saves SVG, PDF or PNG through Chrome;
   pedtools draws static base-graphics plots with genotypes and free text on them, to any R device, with nothing more
-  to install. Which draws a large family tree faster is section 5's question.
+  to install. pedtools also lays out and draws a family tree faster (section 5.2).
+- **Speed:** up to 10,000 animals each shared computation took at most 4.55 s in either package (pedkindraw's
+  kinship); at 30,000 ribd's kinship took about half pedkindraw's time and over twice its memory. Among the other
+  computations, `findPedigreeNumber()` is the one more than a second slower than its pedtools counterpart (15.2
+  against 3.66 s at 100,000 animals; section 5.1).
 - **Installing:** pedtools and ribd bring 26 MiB; pedkindraw 82 MiB, most of it its drawing stack, plus chromote and
   Chrome for picture files. Loading pedkindraw takes less memory and fewer packages than loading pedtools.
