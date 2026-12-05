@@ -25,6 +25,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-05 · [ad hoc] Ledger trim: `methodology/HANDOFFS.md` → `methodology/archive/HANDOFFS-through-2026-11-22.md` (29 record(s), 262,038 B → 85,875 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **29** record(s) (2026-11-19 → 2026-11-22) out of [`methodology/HANDOFFS.md`](HANDOFFS.md) into
+[`methodology/archive/HANDOFFS-through-2026-11-22.md`](archive/HANDOFFS-through-2026-11-22.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`methodology/archive/HANDOFFS-through-2026-11-22.md.verify.sh`](archive/HANDOFFS-through-2026-11-22.md.verify.sh)
+rather than trusting a digest printed here. Live file 262,038 B → 85,875 B (−67.2%).
+
 ### 2026-12-05 · [BL-handoffs-growth] S113 (in progress): decide how HANDOFFS.md and CHANGELOG.md stop outgrowing a readable size, claimed
 - **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S113's stub), `methodology/HANDOFFS.md` (S113's `status: pending` receipt) and this entry. The deliverable is backlog `:411` decided (Mark's pick after Orient; CRAN has not answered): each choice measured in a scratch copy first, then his ruling applied. No shipped file changes, so the frozen tree (R172) is untouched
 - **Commit/PR:** the S113 claim commit · **Session:** S113 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `2c957ebb7`, the same 5 commits on copied files; runbook section 1's diffs empty; the tarball's SHA-256 `6ffc8b9b...`; ledgers current at `2007956`, no ghost session, no merge; S112's receipt `complete`, its gate citation `dd3bb45ce615` matching the results file; nprcgenekeepr's timing trial, PID 40225, 23 h 06 min and no run written)
