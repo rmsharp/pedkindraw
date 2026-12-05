@@ -80,6 +80,24 @@
       "extract": "spelling words: (\\d+)",
       "timeout_seconds": 300,
       "why": "S95 (2026-11-25), CRAN plan Phase 17l, Mark's pick \"US spelling throughout\": spelling::spell_check_package() reads the help pages, vignettes, README, NEWS and DESCRIPTION against Language: en-US and inst/WORDLIST. Measured 97 words at 4f35b4c: 13 British or variant forms (colour, grey, labelled, centre and others) and 84 names, terms, ids and units. --no-init-file because spelling 2.3.2 is in R's own library, not renv's (no new Suggests)."
+    },
+    {
+      "name": "handoffs-under-archive-budget",
+      "direction": "max",
+      "threshold": 196608,
+      "unit": "bytes",
+      "command": "wc -c < methodology/HANDOFFS.md",
+      "extract": "(\\d+)",
+      "why": "S113 (2026-12-05), backlog :411, Mark's ruling R183: methodology_trim.py had reported HANDOFFS.md over its 196,608 B archive budget since S78 and refused to archive (SRF RED), and nothing acted on it until the file was 262,038 B, 106 B under the 262,144 B at which a default read returns nothing. 196,608 B is the trimmer's own budget, not a measured value: a ledger grows by design, so the gate is a fixed ceiling. Measured 85,875 B after S113's forced archive. When it fails, archive with the trimmer (its refusal reads SRF against the size before the last archive, 262,038 B, so at this ceiling it does not refuse)."
+    },
+    {
+      "name": "changelog-under-archive-budget",
+      "direction": "max",
+      "threshold": 196608,
+      "unit": "bytes",
+      "command": "wc -c < methodology/CHANGELOG.md",
+      "extract": "(\\d+)",
+      "why": "S113 (2026-12-05), backlog :411, Mark's ruling R183: CHANGELOG.md was 234,011 B, over the trimmer's 196,608 B archive budget, and the trimmer refused to archive (SRF RED); at 3.0-3.5 KB a session it was about 8 sessions from the 262,144 B default-read refusal. 196,608 B is the trimmer's own budget, not a measured value (a fixed ceiling, as for handoffs-under-archive-budget). Measured 91,333 B after S113's forced archive. When it fails, archive with the trimmer (the size before the last archive was 234,818 B, so at this ceiling it does not refuse)."
     }
   ]
 }
