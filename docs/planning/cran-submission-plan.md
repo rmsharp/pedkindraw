@@ -1804,6 +1804,15 @@ pedkindraw's own:
     within 106 B of the read refusal; two gates now fail at that budget. And a process named as a blocker at Orient
     can end minutes later (nprcgenekeepr's trial: running at 12:24, its last rows at 12:33): check it again before
     answering from the Orient reading.
+59. **Compare a new timing's shared cells with the last record before stating a ratio** (S114, backlog :11): the
+    pedtools study read pedkindraw's dense kinship of 30,000 animals at 46.9 s, against ribd's 21.8 s; the speed
+    vignette's record, same code and the same heap peak (9,926 MiB), read 28.1 s. Three runs of 10,000 just after the
+    study read 3.43-3.59 s against its 4.55, and ribd's 2.17-2.46 against 2.05, so the study's "2.2 times as fast"
+    is one reading of a figure that moves (section 5.4 of the comparison gives all three; backlog item). The idle
+    share at each run's start did not explain it (the slower runs started at 79-86% idle). Also: R's
+    `format(signif(x, 3))` drops a trailing zero (25.009 printed `25`); `formatC(x, digits = 3, format = "fg", flag =
+    "#")` keeps it. A reflow of a paragraph that runs into the next line with no blank between them joins the two
+    (the document's `**Type:**` line); reflow up to that line.
 
 ---
 

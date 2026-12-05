@@ -8,14 +8,6 @@ issues).*
 
 ## Up Next
 
-- [ ] **Run the pedtools comparison's speed section** (READY; Effort S-M, about 1-1.5 hours of runs, a guess; S112,
-      Mark's request) -- `docs/research/pedkindraw-pedtools-comparison-2026-12.md` section 5, and the peak memory of
-      each computation, waited for nprcgenekeepr's timing trial to finish (Mark's pick; cran plan dragon 56). It has:
-      PID 40225 ended by 14:30 on 2026-12-05, its last rows written at 12:33 (a one-case check, S1195's, not a long
-      study); S113 read 77% idle on 12 cores at 14:30. List R processes before starting (dragon 56). Install the two scratch libraries as its Versions paragraph says, then from the root
-      `PKD_LIB=<lib> PT_LIB=<lib> Rscript tools/pedtoolsComparison/ptRunTiming.R --out=<folder>`; put `cells.csv` into
-      section 5 and the speed line of section 1, the header naming the session that adds them.
-
 - [ ] **Reword `DIVERGENCE.md`'s older rows to R98's "at the switch"** (READY, Effort S, documentation only; R98)
       -- measured S42: of its 16 rows, only G1's say "At the switch (R98)" (`makePedigreeDiagramData()`,
       `.checkShrinkInput()`, and the G1 sentence of `makePedigreeMatingLayout()`'s row; S43 added three G2 rows and
@@ -387,7 +379,20 @@ issues).*
       size (contract section 7); new work after the copy (contract section 10 item 5). A faster version here is a
       divergence from nprcgenekeepr: a `DIVERGENCE.md` row marked "at the switch" (R98, R101). S82's record
       (`tools/timing/results/timing.csv`, case `pkd_fam`): 12.4 s at 100,000 and 1.26 s at 30,000, where kinship2's
-      `makefamid()` takes 0.609 s and 0.150 s and Pedixplorer's `make_famid()` 0.644 s and 0.139 s.
+      `makefamid()` takes 0.609 s and 0.150 s and Pedixplorer's `make_famid()` 0.644 s and 0.139 s. S114's pedtools
+      study: 15.2 s at 100,000 against pedtools' `connectedComponents()` 3.66 s
+      (`docs/research/pedkindraw-pedtools-comparison-2026-12.md` section 5.1).
+
+- [ ] **`kinship()`'s time moves between measurements on this Mac** (READY, Effort S-M, a guess; found S114) -- the
+      dense kinship of synthetic_10000 (with `findGeneration()`, pedkindraw installed from the CRAN tarball, a fresh
+      process per run, each started at half the CPU idle or more) took 2.75 s in the speed vignette's record
+      (2026-11-23, median of 3), 4.55 s in S114's pedtools study (16:29, 79-86% idle) and 3.43-3.59 s in 3 runs
+      just after (17:31-17:34, 64-70% idle); at 30,000, 28.1 s against the study's 46.9 s. The code is the same at
+      `7f13d98` and `6dfe0c6`, and so is the heap peak (1,131.8 MiB; 9,926 MiB at 30,000). ribd's kinship of 10,000
+      read 2.05-2.46 s that day. Measure what moves it (for example many runs across a day, with the user and system
+      seconds `/usr/bin/time -l` reports beside the elapsed) before the vignette's kinship figures or the
+      comparison's ratio (ribd 2.2 times as fast) are quoted again: section 5.4 of that document. The vignette is a
+      shipped file (frozen until CRAN answers, R172).
 
 - [ ] **`findGeneration(alignMates = TRUE)`'s speed** (DECISION NEEDED: before or after the release; Effort M, a
       guess; found S78) -- one call took 56.5 s and 54.8 s at 10,000 animals and passed 60 s at 100,000, where
