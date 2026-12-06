@@ -118,6 +118,17 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 115 Did
+**Deliverable:** an opinion document: how pedkindraw and pedtools (with ribd) could each benefit from the other's
+tool set and methods, from the S112/S114 comparison (`docs/research/pedkindraw-pedtools-comparison-2026-12.md`)
+(IN PROGRESS)
+**Started:** 2026-12-05 19:35 CST · **Model:** Claude Opus 5.5 · **Mark's request:** "save 1 for later; this
+session, opine as to how each package pedkindraw and pedtools could benefit from each others tool sets and
+methodologies." (He stopped the orient picker; "1" is its first option, backlog `:386`, kept for later.)
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
+rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+
 ### What Session 114 Did
 **Deliverable:** backlog `:11`, the pedtools comparison's speed section: the full `ptRunTiming.R` run, then section 5
 of `docs/research/pedkindraw-pedtools-comparison-2026-12.md` (5.1 seconds, 5.2 drawing, 5.3 peak memory, 5.4

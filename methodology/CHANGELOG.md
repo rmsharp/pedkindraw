@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-05 · [ad hoc] S115 (in progress): an opinion on what pedkindraw and pedtools could take from each other, claimed
+- **Change:** the claim commit: `methodology/SESSION_NOTES.md` (S115's stub), `methodology/HANDOFFS.md` (S115's `status: pending` receipt) and this entry. The deliverable is Mark's request after Orient: "opine as to how each package pedkindraw and pedtools could benefit from each others tool sets and methodologies", a document in `docs/research/` built on the S112/S114 comparison. Mark's decision: backlog `:386` (what moves `kinship()`'s time) is kept for a later session ("save 1 for later"). No shipped file changes, so the frozen tree (R172) is untouched
+- **Commit/PR:** the S115 claim commit · **Session:** S115 · **Model:** Claude Opus 5.5 · **Verified:** Orient (drift 91 / 23 / 0; nprcgenekeepr at `4c73e3bf2`, the same 5 commits on copied files, its tree clean; runbook section 1's diffs empty at HEAD and `origin/master`; the tarball's SHA-256 `6ffc8b9b...`; ledgers current at `f42a014`, no ghost session, no merge; S114's receipt `complete`, its gate citation `09e7fafd3f17` matching the results file; 42 backlog items at the handoff's lines; dashboard 93/100; no open issue)
+
 ### 2026-12-05 · [BL-pedtools-speed] S114 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `7c2f57e..9a0ac06` (claim, work, close-out 1 and 2): `docs/` and `methodology/` only (both in `.Rbuildignore`; no shipped path changed), every commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check 46218390539 5/5). Close-out 2b (this entry) touches only this file, so the line numbers the handoff cites in other files stay as written.
 - **Commit/PR:** the push of `9a0ac06`; close-out 2b (this entry) · **Session:** S114 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `9a0ac06`; `gh run list` showed no new run.
