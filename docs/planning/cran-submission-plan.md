@@ -1813,6 +1813,11 @@ pedkindraw's own:
     `format(signif(x, 3))` drops a trailing zero (25.009 printed `25`); `formatC(x, digits = 3, format = "fg", flag =
     "#")` keeps it. A reflow of a paragraph that runs into the next line with no blank between them joins the two
     (the document's `**Type:**` line); reflow up to that line.
+60. **Read another package's source before saying how it behaves, and count with every name** (S115, the pedtools
+    opinion): the outline said pedtools stops at the first problem in a pedigree; its `validatePed()` gathers all six
+    kinds and stops once, listing them all (pedtools 2.12.0 `R/ped.R:295`-`:300`). A search for pedtools' ready-made
+    pedigrees in its tests found 25 of 26 files until `avuncularPed()` was added to the names (26 of 26). Also, a
+    ratio from one timing (dragon 59) slipped into the first draft's summary; give the range of readings.
 
 ---
 

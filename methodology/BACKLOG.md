@@ -381,7 +381,10 @@ issues).*
       (`tools/timing/results/timing.csv`, case `pkd_fam`): 12.4 s at 100,000 and 1.26 s at 30,000, where kinship2's
       `makefamid()` takes 0.609 s and 0.150 s and Pedixplorer's `make_famid()` 0.644 s and 0.139 s. S114's pedtools
       study: 15.2 s at 100,000 against pedtools' `connectedComponents()` 3.66 s
-      (`docs/research/pedkindraw-pedtools-comparison-2026-12.md` section 5.1).
+      (`docs/research/pedkindraw-pedtools-comparison-2026-12.md` section 5.1). How pedtools does it (S115's opinion,
+      `docs/research/pedkindraw-pedtools-cross-benefits-2026-12.md` idea K1): parents matched to row numbers once
+      (pedtools 2.12.0 `R/ped.R:125`), then TRUE/FALSE vectors spread through them (`R/ped_connected.R:36`). Write it
+      fresh from that description: pedtools is GPL-3, pedkindraw MIT.
 
 - [ ] **`kinship()`'s time moves between measurements on this Mac** (READY, Effort S-M, a guess; found S114) -- the
       dense kinship of synthetic_10000 (with `findGeneration()`, pedkindraw installed from the CRAN tarball, a fresh
@@ -392,7 +395,9 @@ issues).*
       read 2.05-2.46 s that day. Measure what moves it (for example many runs across a day, with the user and system
       seconds `/usr/bin/time -l` reports beside the elapsed) before the vignette's kinship figures or the
       comparison's ratio (ribd 2.2 times as fast) are quoted again: section 5.4 of that document. The vignette is a
-      shipped file (frozen until CRAN answers, R172).
+      shipped file (frozen until CRAN answers, R172). After this: S115's idea K2, ribd's
+      generation-at-a-time fill in blocks of rows (`docs/research/pedkindraw-pedtools-cross-benefits-2026-12.md`
+      section 3.1).
 
 - [ ] **`findGeneration(alignMates = TRUE)`'s speed** (DECISION NEEDED: before or after the release; Effort M, a
       guess; found S78) -- one call took 56.5 s and 54.8 s at 10,000 animals and passed 60 s at 100,000, where
