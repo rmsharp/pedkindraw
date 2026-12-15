@@ -14,42 +14,43 @@ H1-H4 and 17n-17o again within them). **17p (S111): Mark uploaded `pedkindraw_1.
 git-ignored, 1,731,455 B, SHA-256 `6ffc8b9bf776a91a3e7044181c0443de299a8d683d2a13e26619c34b2fd464c9`) with
 `cran-comments.md` on 2026-11-29**; CRAN's pretest 1 NOTE on each of 2 machines, the new-submission one. CRAN's email:
 a team member "will typically respond to you within the next 10 working days" (S111's estimate: 11 December, or 14
-December if Austria's 8 December holiday does not count). At S114 (2026-12-05 16:25) CRAN had not answered.
-**Next: CRAN's answer (it comes to Mark).** Acceptance: 17q (plan `:1395`). A team member's request for a change:
-read it; a change to a shipped file is its own strict-TDD session and reopens 17n (R172), then a new tarball and
-17o's runs again before Mark resubmits. A second pretest email alone is not an answer.
-**Done in S114:** backlog `:11`, the pedtools comparison's speed section: the full timing run (2026-12-05
-16:26-17:30, 597 runs) and section 5 of `docs/research/pedkindraw-pedtools-comparison-2026-12.md` with section 1's
-and section 7's speed bullets (`6e3c15c`). Found: pedkindraw's dense kinship time moves between measurements (10,000
-animals: 2.75 s in the speed vignette, 4.55 s in the study, 3.43-3.59 s just after; same code, same heap); a new
-backlog item, `:386`.
-**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). S114 changed `docs/` and
+December if Austria's 8 December holiday does not count). S115 began on 2026-12-05 and closed on 2026-12-15 without
+asking again whether CRAN has answered (Mark had to shut down). **Next: CRAN's answer (it comes to Mark).**
+Acceptance: 17q (plan `:1395`). A team member's request for a change: read it; a change to a shipped file is its own
+strict-TDD session and reopens 17n (R172), then a new tarball and 17o's runs again before Mark resubmits.
+**Done in S115:** Mark's request after Orient ("opine as to how each package pedkindraw and pedtools could benefit
+from each others tool sets and methodologies"): `docs/research/pedkindraw-pedtools-cross-benefits-2026-12.md`
+(`048da52`), a dated opinion that decides nothing, with pedtools' and ribd's test coverage measured. Mark kept backlog
+`:389` (was `:386`, `kinship()`'s time) for later ("save 1 for later").
+**Left open:** S115's close-out picker, which of the opinion's ideas go on the backlog. S115 recommended K3
+(`asPedFrame()` reads pedtools' `ped`; READY after CRAN answers) and KM1 (ready-made test pedigrees with textbook values), and a
+DECISION NEEDED reminder on whether to tell pedtools' author P1, P2, P3 and PM1 (doc section 6, `:151`). Mark answered
+"I need to shut down this computer" instead; no item was added. Only `:378` and `:389` got pointers to ideas K1, K2.
+**Status:** no work in progress. The tree is clean but `pedkindraw.Rproj` (Mark's). S115 changed `docs/` and
 `methodology/` only (none in the tarball; the frozen tree, R172, untouched); pushed with the skip marker; the
 package's CI is `6dfe0c6`'s (R-CMD-check run 46218390539 5/5).
 **The orient picker:** ask (in the picker's question) whether CRAN has answered, and ask Mark to paste what it sent
-(memory: ask for the email, not its facts). Put "(Recommended)" by: a CRAN reply that names a problem or asks for a
-change first; acceptance, 17q, only if CRAN has accepted. Otherwise Mark has picked no next task: S114 suggests
-`:386` (what moves `kinship()`'s time; it decides whether the speed vignette's kinship figures, a shipped file, need
-a word after CRAN answers), under dragon 56's condition (no other timing run, the Mac at least half idle). Name the
-rest of the backlog in the question: 42 items (`grep -n '^- \[ \]' methodology/BACKLOG.md`, re-run at S114's
-close-out: `:11` removed, `:386` added; each line number before the new `:386` 8 less than S113's, each after it
-5 more): outside the shipped files READY `:11`, `:168`, `:177`, `:187`, `:202`, `:274`, `:283`, `:292`, `:299`,
-`:308`, `:318`, `:324`, `:338`, `:343`, `:386`, `:407`, `:417`; changing shipped files (only by Mark's pick; the tree
-is frozen, R172) `:29`, `:39`, `:45`, `:55`, `:64`, `:97`, `:208`, `:378`, `:425`; after acceptance `:355`, `:364`;
-NEEDS DECISION `:73`, `:81`, `:90`, `:103`, `:239`, `:261`, `:397`; "Waiting on Mark" `:131`, `:138`, `:145`,
-`:157`. Not offered: `:114` (an nprcgenekeepr session, R101), `:20` and `:125` (BLOCKED on acceptance).
+(memory: ask for the email, not its facts). "(Recommended)" by: a CRAN reply that names a problem or asks for a change
+first; acceptance, 17q, only if CRAN has accepted. Otherwise offer S115's open backlog question (options as above,
+naming the ideas by their labels: memory "picker sets") and Mark's pick. Name the rest of the backlog in the question:
+42 items (`grep -n '^- \[ \]' methodology/BACKLOG.md`, re-run at S115's close-out; S115's two pointers moved every
+line after `:378` by 3 and after `:389` by 5): outside the shipped files READY `:11`, `:168`, `:177`, `:187`, `:202`,
+`:274`, `:283`, `:292`, `:299`, `:308`, `:318`, `:324`, `:338`, `:343`, `:389`, `:412`, `:422`; changing shipped files
+(only by Mark's pick; the tree is frozen, R172) `:29`, `:39`, `:45`, `:55`, `:64`, `:97`, `:208`, `:378`, `:430`; after
+acceptance `:355`, `:364`; NEEDS DECISION `:73`, `:81`, `:90`, `:103`, `:239`, `:261`, `:402`; "Waiting on Mark"
+`:131`, `:138`, `:145`, `:157`. Not offered: `:114` (an nprcgenekeepr session, R101), `:20` and `:125` (BLOCKED on
+acceptance).
 **Session boundary:** each is one session; 17q waits for CRAN's acceptance.
-**Priority:** HIGH for CRAN's answer when it comes; otherwise MEDIUM.
+**Priority:** HIGH for CRAN's answer (likely in by now); otherwise MEDIUM.
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr's log on the copied files,
    `files=($(grep -l 'Copied from nprcgenekeepr' R/*.R tests/testthat/*.R | xargs -n1 basename | sed 's#^#*/#'));
-   git -C ../nprcgenekeepr log --oneline baef1e12c..HEAD -- "${files[@]}"`: the same 5 commits at S114's Orient
-   (`b32b5c44f`, `4283e3502`, `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `4c73e3bf2` (a docs commit
-   after S113's `2c957ebb7`), its tree clean. Runbook section 1 (`:33`): both diffs print nothing (write the 11 paths
-   out: zsh does not split a variable); the tarball's SHA-256 `6ffc8b9b…2fd464c9`. Keep that tarball: it is the
-   submitted one.
-2. **Ask Mark** whether CRAN has answered; ask him to paste it. Read only what he pastes; do not guess CRAN's rules.
+   git -C ../nprcgenekeepr log --oneline baef1e12c..HEAD -- "${files[@]}"`: the same 5 commits at S115's Orient
+   (2026-12-05: `b32b5c44f`, `4283e3502`, `a85311021`, `392dd347e`, `471589138`), nprcgenekeepr at `4c73e3bf2`, its
+   tree clean. Ten days have passed since; expect it to have moved (Learning 15). Runbook section 1 (`:33`): both
+   diffs print nothing (write the 11 paths out); the tarball's SHA-256 `6ffc8b9b…2fd464c9`. Keep that tarball.
+2. **Ask Mark** whether CRAN has answered; ask for a paste of it. Read only what Mark pastes; do not guess CRAN's rules.
 3. **A request for a change:** stop and read it. A fix to a shipped file reopens 17n (R172: about 2.5 hours with the
    A/B), needs a new tarball, 17o's runs again and `cran-comments.md` again, and starts with a picker on scope (strict
    TDD). Runbook section 6's bullets (`docs/planning/cran-submission-runbook.md:118`-`:127`) cover a misspelled word or
@@ -57,54 +58,49 @@ NEEDS DECISION `:73`, `:81`, `:90`, `:103`, `:239`, `:261`, `:397`; "Waiting on 
 4. **Acceptance:** 17q (plan `:1395`): the tag at the submitted commit (the tarball was built from a `git archive` of
    `de7d3e5`, whose package files are `6dfe0c6`'s: runbook `:200`), the GitHub release from NEWS, `.9000`
    (test-first: `test_package.R`), the README's CRAN install and badges (backlog `:364`), the roadmap, a push.
-5. **`:386`, if Mark picks it:** a measurement, no package file. `ps -Ao pid,etime,command | grep exec/R` and `top -l 2
-   -n 0 -s 2 | grep 'CPU usage'` first (dragon 56). One run is `PKD_LIB=<lib> PT_LIB=<lib> Rscript
-   tools/pedtoolsComparison/ptTimeOne.R pkd_kin synthetic_10000` from the root (its `TIMING` line: seconds, heap);
-   `pt_kin` the same for ribd. S112's libraries were still at `/private/tmp/claude-501/s/102324631181/scratchpad/
-   pedtools/pkdlib` and `.../ptlib` at 17:31 on 2026-12-05; if gone, rebuild as the comparison's Versions paragraph
-   (`:9`) says. The study's per-run rows are `docs/research/pedkindraw-pedtools-comparison-2026-12-speed-runs.csv`;
-   the vignette's are `tools/timing/results/timingRuns.csv` (case `pkd_kin`). Picker on the method before running.
-6. **CI on every push:** documents only with the skip marker run nothing. A push of a shipped file runs five jobs;
+5. **S115's open backlog question,** if no CRAN work: one picker, then add the items Mark names in one commit with a
+   CHANGELOG entry. The ideas' labels and rows: the opinion's section 3.1 (`:89`, K1-K6), 3.2 (`:100`, KM1-KM5), 4.1
+   (`:112`, P1-P6), 4.2 (`:123`, PM1-PM5), section 6 (`:151`, what S115 would do first).
+6. **`:389` (kinship time), if Mark picks it:** as S114's handoff said (dragon 56 first; `ptTimeOne.R pkd_kin
+   synthetic_10000`; a picker on the method). S112's two scratch libraries were under
+   `/private/tmp/claude-501/s/102324631181/scratchpad/pedtools/` on 2026-12-05; Mark's shutdown has most likely
+   cleared `/private/tmp`, so rebuild them as the comparison's Versions paragraph (`:9`) says.
+7. **CI on every push:** documents only with the skip marker run nothing. A push of a shipped file runs five jobs;
    known flakes `:208`, `:239`, `:261` (rerun a failed job once); read each job's `Status:` line.
 
 ### Gotchas
-- **pedkindraw's kinship time moves** (dragon 59, `docs/planning/cran-submission-plan.md:1807`; the comparison's
-  section 5.4 `:382`): quote no kinship ratio from one reading; compare a new timing's cells with the last record.
-- **The ledgers (R183):** two gates, `handoffs-under-archive-budget` and `changelog-under-archive-budget`, fail above
-  196,608 B. When one fails: `python3 methodology/methodology_trim.py --file <ledger> --cut <a whole day> --write`
-  in a commit of its own, staging the ledger, `CHANGELOG.md` (the tool writes its own entry) and both new files in
-  `methodology/archive/`; then run every `.verify.sh` (dragon 58, `:1796`). Receipts stay about 1 KB.
-- **The Mac is shared** (dragon 56, `:1783`): list R processes before timing anything. On 2026-12-05 macOS's
-  `audioanalyticsd` had held about one core for 4 days and `mediaanalysisd` up to 1.2 (Mark's to restart); idle read
-  41-87% across S114 (54-87% as the study's runs started).
-- **Read a function's help before timing it in another package** (dragon 57, `:1790`).
+- **Licences (S115):** pedkindraw and nprcgenekeepr are MIT, pedtools and ribd GPL-3. An idea from them (K1, K2, K4) is
+  written fresh from a description, never from their lines (the opinion's section 5, `:133`).
+- **Another package's behaviour is read from its source at the compared version** (dragon 60, plan `:1816`): S115's
+  outline had pedtools' checker wrong. The CRAN source tarballs were in S115's scratchpad (gone after a reboot): fetch
+  `https://cloud.r-project.org/src/contrib/pedtools_2.12.0.tar.gz` (or `Archive/pedtools/`) into an empty folder.
+- **pedkindraw's kinship time moves** (dragon 59, `:1807`): quote no kinship ratio from one reading.
+- **Pronouns:** pedtools' author is "the author" in the documents; no pronoun from a name.
+- **The ledgers (R183):** `handoffs-under-archive-budget` and `changelog-under-archive-budget` fail above 196,608 B;
+  when one fails, `python3 methodology/methodology_trim.py --file <ledger> --cut <a whole day> --write` in a commit of
+  its own, then every `.verify.sh` (dragon 58, `:1796`).
+- **The Mac is shared** (dragon 56, `:1783`): list R processes before timing anything; VS Code's R extension keeps 3 R
+  processes (help server, language server, one more), not timing runs.
 - **No session uploads or resubmits.** The tree is frozen (R172) until CRAN answers; `docs/`, `tools/`,
   `cran-comments.md` are not in the tarball (`.Rbuildignore`).
 - **`tests/testthat/test_isAddedRecord.R:12`** says nprcgenekeepr's copy has no mockery guard; since its `b32b5c44f`
-  it has (backlog `:425`; a shipped file, so after CRAN answers). Backlog `:417` may close: nprcgenekeepr's S1195 said
-  pedkindraw's copies carry the fix (Mark's call).
-- **CRAN's emails show no hash** of the upload (dragon 55, `:1776`).
-- **Windows skips one more test** than the Mac (`test_savePedigreeDiagram.R:532`). Not a fault.
-- **Load (dragon 51):** read `uptime` first; the gate run takes 12-20 min; never beside a timing run (FM #29).
-- **While Mark tests or asks, answer each question; no close-out picker until he says he has finished** (memory).
+  it has (backlog `:430`; a shipped file, so after CRAN answers). Backlog `:422` may close (Mark's call).
+- **CRAN's emails show no hash** of the upload (dragon 55, `:1776`). **Windows skips one more test** than the Mac
+  (`test_savePedigreeDiagram.R:532`). **Load (dragon 51):** read `uptime` first; the gate run takes 12-20 min.
+- **While Mark tests or asks, answer each question; no close-out picker until Mark says the testing is finished** (memory).
 - **Carried:** `"${VAR:?}"` in `rm -rf`; zsh does not split an unquoted variable; a scratch copy of the tree runs only
-  with renv's library and no `.Rprofile`; `du -sk` reads renv's linked packages as 0 (use `-L`); RStudio cannot open
-  a file in Claude's scratchpad; `CLAUDE.md` is over its budget (learnings go to the cran plan's dragons, now 59);
-  `formatC(x, digits = 3, format = "fg", flag = "#")` keeps a trailing zero `format(signif())` drops.
-- **Words:** describe each result by what it measured, never call one "real" (memory, S84).
+  with renv's library and no `.Rprofile`; `du -sk` reads renv's linked packages as 0 (use `-L`); `CLAUDE.md` is over
+  its budget (learnings go to the cran plan's dragons, now 60); describe each result by what it measured.
 
 ### Key files
-- `docs/research/pedkindraw-pedtools-comparison-2026-12.md`: Versions `:9`; section 1's speed bullet `:67`; 5 `:241`
-  (5.1 `:287`, 5.2 `:329`, 5.3 `:348`, 5.4 `:382`); 6 `:402`; 7's speed bullet `:448`; its outputs beside it
-  (`-speed-cells.csv`, `-speed-runs.csv`, `-agreement.txt`, `-footprint.txt`).
-- `tools/pedtoolsComparison/`: `ptRunTiming.R` (options in its header), `ptTimeOne.R`, `ptCases.R` (the 24 cases);
-  `tools/timing/timingHarness.R` (`waitForQuiet()` `:164`, `reportTimedCall()` `:202`, `summarizeRuns()` `:225`,
-  `runLimited()` `:291`); `tools/timing/measure.R` (the heap figure).
+- `docs/research/pedkindraw-pedtools-cross-benefits-2026-12.md` (S115): section 1 `:17`; 2 `:44` (the coverage
+  measurement and terms); 3.1 `:89`; 3.2 `:100`; 4.1 `:112`; 4.2 `:123`; 5 `:133`; 6 `:151`; 7 `:169`.
+- `docs/research/pedkindraw-pedtools-comparison-2026-12.md`: Versions `:9`; 3 features `:115`; 5 speed `:241` (5.4
+  `:382`); 6 `:402`.
 - The CRAN plan `docs/planning/cran-submission-plan.md`: status `:6`; 17q `:1395`; dragons 55 `:1776`, 56 `:1783`,
-  57 `:1790`, 58 `:1796`, 59 `:1807`. `docs/planning/cran-submission-runbook.md`: section 1 `:33`; 6 `:109`; the record
-  `:149`.
-- `methodology/BACKLOG.md:386` (kinship time), `:378` (`findPedigreeNumber()`'s speed, with pedtools' figure);
-  `methodology/ROADMAP.md:120`; `vignettes/speed.Rmd:114`-`:121` (the vignette's kinship rows, shipped).
+  57 `:1790`, 58 `:1796`, 59 `:1807`, 60 `:1816`. `docs/planning/cran-submission-runbook.md`: section 1 `:33`; 6 `:109`.
+- `methodology/BACKLOG.md:378` (`findPedigreeNumber()`'s speed, idea K1), `:389` (kinship time, before idea K2);
+  `methodology/ROADMAP.md:120`.
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -119,15 +115,47 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 115 Did
-**Deliverable:** an opinion document: how pedkindraw and pedtools (with ribd) could each benefit from the other's
-tool set and methods, from the S112/S114 comparison (`docs/research/pedkindraw-pedtools-comparison-2026-12.md`)
-(IN PROGRESS)
-**Started:** 2026-12-05 19:35 CST · **Model:** Claude Opus 5.5 · **Mark's request:** "save 1 for later; this
-session, opine as to how each package pedkindraw and pedtools could benefit from each others tool sets and
-methodologies." (He stopped the orient picker; "1" is its first option, backlog `:386`, kept for later.)
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the
-rest. Until close-out, this line is the crash breadcrumb for the next session's reconcile.
+**Deliverable:** Mark's request, an opinion on how pedkindraw and pedtools (with ribd) could each benefit from the
+other's tools and methods: `docs/research/pedkindraw-pedtools-cross-benefits-2026-12.md`. DONE.
+**Started:** 2026-12-05 19:35 CST, closed 2026-12-15 14:50 · **Model:** Claude Opus 5.5 · **Mark's words:** "save 1
+for later; this session, opine as to how each package pedkindraw and pedtools could benefit from each others tool
+sets and methodologies" (Mark stopped the orient picker; "1" was backlog `:386`, now `:389`). **Mark's picks:** "Full:
+ideas in tables (Recommended)"; "Measure it (Recommended)". The close-out backlog picker was not answered ("I need to
+shut down this computer").
+**Commits:** claim `c7bbdb1`; work `048da52` (its message reworded by `--amend` before any push: "his" for Mark
+became "Mark's"); close-out 1 `7558efd` (dragon 60, backlog pointers `:378`/`:389`, roadmap `:120`); close-out 2
+(these notes, the receipt, the ledger); pushed after, with the skip marker.
+**Measured:** covr 3.6.5 on the CRAN sources (2026-12-05 22:00, load 4-6): pedtools 57.55% of lines (3,214 of 5,585;
+57.60% by expression), ribd 57.68% (1,878 of 3,256; 58.98%); the computing files near complete (pedtools
+`ped_connected.R` 38 of 38, `ped.R` 115 of 121; ribd `kinship.R` 112 of 115), the gaps in plotting. testthat:
+pedtools 183 tests, 682 expectations, 0 failed, 2 skipped by the tests; ribd 43, 185, 0 failed, 0 skipped. Read:
+pedtools' parents as row numbers (`R/ped.R:125`), its components by TRUE/FALSE vectors (`R/ped_connected.R:36`);
+ribd's kinship a generation at a time (`R/kinship.R:126`) and per family tree (`:69`); `validatePed()` gathers all
+problems (`R/ped.R:295`); pedtools' only workflow R-hub by hand, 4 runs in its history (`gh api`). Every cited line
+re-found by grep. Orient: drift 91 / 23 / 0; nprcgenekeepr `4c73e3bf2`, the same 5 commits, tree clean; runbook
+section 1's diffs empty; the tarball's SHA-256 `6ffc8b9b…`; dashboard 93/100. Gates at close-out: see the receipt.
+
+#### Session 114 Handoff Evaluation (by Session 115)
+**Score: 9/10.** ROI high for Orient; the deliverable was Mark's new request, which no handoff could foresee.
+- **What helped:** What You Must Do 1 (91 / 23 / 0, the 5 commits, `4c73e3bf2`, the SHA-256, the 11 paths), exact;
+  the 42 backlog lines, exact; the orient picker's instructions, which gave Mark the options answered with "save 1
+  for later"; the comparison's key lines (`:9`, `:241`, `:382`), exact; the two scratch library paths, which ran the
+  coverage; "the Mac is shared" (the 3 R processes were VS Code's).
+- **What was missing:** that S112 kept only binary builds of pedtools and ribd (no readable source), so reading
+  their code meant fetching the CRAN source.
+- **What was wrong:** nothing found.
+- **ROI:** high.
+
+**Self-assessment: 7/10.**
++ Orient in full, the claim before any work; a framing picker before writing (Mark took both recommendations); every
+  statement about pedtools and ribd read from their source at the compared versions, and the coverage measured, not
+  counted; every cited line re-found by grep; licences checked, which set what can be borrowed.
+- **Slips:** my outline said pedtools stops at the first problem; its source says otherwise (caught before writing);
+  a builder count of 25 that was 26 (caught before the commit); a one-reading kinship ratio in the first draft's
+  summary, against dragon 59 (caught before the commit); "his" for pedtools' author in the document and for Mark in a
+  commit message (both reworded before the push). The close-out backlog picker came too late: Mark had to leave, so
+  it is open, and the full gate run was not done.
+- **Corrections by Mark:** none.
 
 ### What Session 114 Did
 **Deliverable:** backlog `:11`, the pedtools comparison's speed section: the full `ptRunTiming.R` run, then section 5
@@ -268,42 +296,3 @@ copied file (`b32b5c44f`); runbook section 1's diffs empty; the tarball's SHA-25
   lacked its saved outputs (a correcting commit, `cff3cb9`); section 5 not delivered (by Mark's pick, so the
   deliverable is partial).
 - **Corrections by Mark:** none.
-
-### What Session 111 Did
-**Deliverable:** 17p recorded (plan `:1375`): Mark's upload of the second tarball to CRAN. DONE.
-**Started:** 2026-11-29 15:17 CST · **Model:** Claude Opus 5.5 · **Mark's pick:** "Record my upload" (orient). He
-rejected S111's four-question picker on the facts (time, file, confirmation, reply) and pasted CRAN's two emails.
-**Commits:** claim `948a332`; work `1f9451b` (the CRAN plan's status, 17p's DONE paragraph and session map; the main
-plan's Next line; the roadmap); close-out (dragon 55, these notes, the receipt, the ledger); pushed after, documents
-only, with the skip marker.
-**Measured:** the form email's `DESCRIPTION` against the root tarball's (`tar -xOzf`, `diff -b`): equal, `Packaged:
-2026-11-29 07:12:36 UTC` included; the submitter's comment against `cran-comments.md` with whitespace collapsed:
-equal (3,094 B each). CRAN's pretest folder (downloaded to its own scratch folder): no tarball; Windows R-devel
-(r90926, build 20348) and Debian R-devel (r91005, forky/sid) `00check.log` `Status: 1 NOTE`, the incoming check's
-Maintainer line and "New submission" alone, every other check OK; Windows `testthat.Rout` `[ FAIL 0 | WARN 0 | SKIP
-28 | PASS 2718 ]`; the folder's clock UTC+1 (listing 19:33, HTTP `Last-Modified` 18:33:56 GMT), so the folder
-`..._192524` is 18:25:24 UTC. Orient: drift 91 / 23 / 0; nprcgenekeepr `3e06730c5`, the same 4 commits; runbook
-section 1's diffs empty at HEAD and `origin/master`; the tarball's SHA-256 `6ffc8b9b…`. Gates: quality_ratchet 7/7
-pass, 0 fail, 0 unmeasured at `1f9451b` (results `dd3bb45ce615`), at load 8-41.
-
-#### Session 110 Handoff Evaluation (by Session 111)
-**Score: 9/10.** ROI high: Orient, the orient picker and the record ran from its notes.
-- **What helped:** What You Must Do 1 (91 / 23 / 0, the 4 commits, `3e06730c5`, the SHA-256, the runbook's two
-  diffs), exact; the orient picker's instructions (ask about the upload, recording it as its own option), which Mark
-  picked; 3's places to record (17p `:1375`, roadmap `:120`, the plan's Next `:118`) and the key files' status `:39`
-  and session map, each exact; "read what he pastes; do not guess CRAN's steps"; the 41 backlog lines, each exact;
-  `HANDOFFS.md`'s 260,199 B, exact.
-- **What was missing:** that CRAN's emails show no SHA-256, so the entry's hash needs another tie to the file (the
-  emailed `DESCRIPTION`'s `Packaged:` stamp, dragon 55); and that the pretest folder's time stamp is on UTC+1.
-- **What was wrong:** nothing found. ("the date and time he gives" led to a picker of questions the emails answered;
-  the picker was S111's choice, not the handoff's.)
-- **ROI:** high.
-
-**Self-assessment: 8/10.**
-+ Orient in full, the claim before any work; every fact the record states read from Mark's paste or the pretest's
-  files, not assumed; the upload tied to the checked build by machine (the `DESCRIPTION` diff, the comment compared);
-  the folder's time zone measured, not guessed; each cited line re-found by `grep` after the last edit.
-- **Slips:** a four-question picker for facts the emails held (Mark rejected it and pasted them; memory "ask for the
-  email, not its facts"); the handoff's first draft carried guessed byte counts for `HANDOFFS.md`, replaced by
-  measured ones before the commit.
-- **Corrections by Mark:** one (the rejected picker).

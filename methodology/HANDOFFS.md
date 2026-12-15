@@ -207,11 +207,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
 session: S115
-date: 2026-12-05
-status: pending
-active_task: Mark's request, an opinion on what pedkindraw and pedtools could take from each other. Claimed.
-what_was_done: pending
-commit: pending
+date: 2026-12-15
+status: complete
+self_score: 7
+predecessor_score: 9
+active_task: Mark's request DONE: docs/research/pedkindraw-pedtools-cross-benefits-2026-12.md. CRAN's answer awaited (not asked at close). Backlog :389 kept for later.
+what_was_done: claim c7bbdb1; the opinion, with pedtools' and ribd's coverage measured, 048da52; close-out 1 7558efd (dragon 60, pointers :378/:389); close-out 2. Detail: SESSION_NOTES.md.
+next_steps: CRAN's reply (paste); else S115's open backlog picker (K3, KM1, a pedtools-author reminder), then Mark's pick.
+key_files: cross-benefits doc :89 (3.1), :112 (4.1), :151 (6); BACKLOG.md :378, :389; cran plan :1816 (dragon 60).
+gotchas: tree frozen (R172); pedtools/ribd GPL-3, pedkindraw MIT; scratch libraries likely gone after the shutdown.
+runtime_smoke: no package file changed. quality_ratchet not run in full (Mark shutting down). unmeasured: lint-package-zero, test-suite-warnings-zero, examples-no-open-connections, spelling-words-zero — by hand: the 11 package paths unchanged since 6dfe0c6 (S114's 9/9). Run by hand, 5 pass: renv-lock-no-latest-repository 0, tests-no-saved-expect-condition 0, user-facing-sire-dam-words 0, handoffs-under-archive-budget 88,987 B, changelog-under-archive-budget 96,984 B
+changelog_ref: CHANGELOG.md "2026-12-15 · [ad hoc] S115"
+commit: close-out 2
 ```
 
 ```handoff
