@@ -55,6 +55,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 117 Did
+**Deliverable:** Replace the lapsed NOTE exception on the "Full package check" row of `CLAUDE.md` (R16) (IN PROGRESS)
+**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Update the note rule (Recommended)"
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 116 Did
 **Deliverable:** Phase 17q, the release after CRAN's acceptance. DONE but for the later reading of CRAN's check page;
 the website has not rebuilt (outside outage).
