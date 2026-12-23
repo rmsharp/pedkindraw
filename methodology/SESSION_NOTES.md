@@ -114,6 +114,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 116 Did
+**Deliverable:** Phase 17q, the release after CRAN's acceptance (CRAN plan, "Phase 17q") (IN PROGRESS)
+**Started:** 2026-12-23 15:29 CST
+**Status:** Session claimed. Work beginning. Mark's pick at the orient picker: "CRAN accepted it" (no email pasted yet).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 115 Did
 **Deliverable:** Mark's request, an opinion on how pedkindraw and pedtools (with ribd) could each benefit from the
 other's tools and methods: `docs/research/pedkindraw-pedtools-cross-benefits-2026-12.md`. DONE.

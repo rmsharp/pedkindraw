@@ -29,6 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S116 (in progress) -- Phase 17q, the release after CRAN's acceptance
+- Claimed. Mark: "CRAN accepted it".
+
 ### 2026-12-15 · [ad hoc] S115 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `f42a014..9bd6b40` (claim, the document, close-out 1 and 2): `docs/` and `methodology/` only (both in `.Rbuildignore`; no shipped path changed), every commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check 46218390539 5/5). Close-out 2b (this entry) touches only this file
 - **Commit/PR:** the push of `9bd6b40`; close-out 2b (this entry) · **Session:** S115 · **Model:** Claude Opus 5.5 · **Verified:** `git log origin/master -1` was `9bd6b40`; `gh run list` showed no new run.
