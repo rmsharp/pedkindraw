@@ -18,7 +18,7 @@ issues).*
       function names.
 
 - [ ] **After nprcgenekeepr's switch to pedkindraw: retire the drift and fidelity tools (Phase P1)** (BLOCKED on
-      nprcgenekeepr's N3, after CRAN accepts pedkindraw; Effort S; R98, R101) -- the ports R81 (legend section
+      nprcgenekeepr's N3; CRAN accepted pedkindraw 2026-12-23; Effort S; R98, R101) -- the ports R81 (legend section
       pictures), R94 (`__jog_` prefix) and R95 (legend lines) are no longer made in nprcgenekeepr: R98 keeps its copies
       unchanged until it imports pedkindraw, so every `DIVERGENCE.md` row is marked "at the switch". Then: retire
       `tools/compareWithNprcgenekeepr.R` and `tools/compareResultsWithNprcgenekeepr.R` (with their set-asides
@@ -122,8 +122,8 @@ issues).*
       `.positionMatingUnitForest()`): no line from a parent with no row, every animal with no line in a root, a
       repeated id stopped. A session there ports it (Learning 16's patch) or leaves it to the switch (R98).
 
-- [ ] **N3: nprcgenekeepr imports pedkindraw** (BLOCKED on CRAN accepting pedkindraw; Effort M, 2 sessions, a guess;
-      R98, R100) -- `Imports: pedkindraw`; the 22 shared exports re-exported; its 82 copied definitions and 43 copied
+- [ ] **N3: nprcgenekeepr imports pedkindraw** (READY, an nprcgenekeepr session Mark starts: CRAN accepted pedkindraw
+      2026-12-23; Effort M, 2 sessions, a guess; R98, R100) -- `Imports: pedkindraw`; the 22 shared exports re-exported; its 82 copied definitions and 43 copied
       test files deleted (its 7 internals and `addIdRecords()` kept); NEWS for its users. Then pedkindraw's P1.
 
 ## Waiting on Mark
@@ -352,7 +352,7 @@ issues).*
 
 ## Later
 
-- [ ] **The CI guard test cannot see R-hub's install step** (READY after the release, Effort S; found S101, R173,
+- [ ] **The CI guard test cannot see R-hub's install step** (READY, Effort S; found S101, R173,
       the CRAN plan's dragon 46) -- `tests/testthat/test_ciWorkflows.R`'s `.jobsStartingRenv()` looks for
       `r-lib/actions/setup-r-dependencies` in a workflow's text, and `.github/workflows/rhub.yaml` (S101) reaches
       that action only inside `r-hub/actions/setup-deps`, so the guard flags 0 of its jobs (measured S101 on R-hub's
@@ -361,6 +361,11 @@ issues).*
       test-first, to every action known to call r-lib's (R-hub's `setup-deps` at least). After 17q: `tests/` is in
       the tarball, so a change before then reopens 17n.
 
+- [ ] **Read CRAN's check page for 1.0.0** (READY from about 2026-12-28, Effort S; 17q's last step, S116) --
+      <https://cran.r-project.org/web/checks/check_results_pedkindraw.html>: every flavor and the additional checks,
+      noSuggests among them; record it in the CRAN plan's 17q. On 2026-12-23 it showed 2 flavors, both OK. Check
+      that the README's DOI link resolves too (404 that day). A problem found there is a new item; CRAN takes no
+      submissions until 2027-01-07.
 - [ ] **A test-coverage badge (Codecov)** (READY, Effort S-M, a guess; Mark's pick at S116, "Backlog both") --
       nprcgenekeepr's README shows one. It needs a `test-coverage.yaml` workflow that uploads covr's results and a
       `CODECOV_TOKEN` secret Mark sets; covr took about 13 min here (S101). The badge then goes in `README.Rmd` and its

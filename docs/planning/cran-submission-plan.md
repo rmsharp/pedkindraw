@@ -3,7 +3,8 @@
 **Date:** 2026-11-16 · **Session:** pedkindraw S32 · **Type:** planning session (`methodology/SESSION_RUNNER.md`
 "Planning Sessions"; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). Nothing under `R/`, `tests/`, `man/`,
 `vignettes/`, `inst/` or `DESCRIPTION` changed.
-**Status:** Phase 17a DONE (S33: win-builder R-devel read 398 s, section 2.1; R86). Phase 17b DONE (S34: six
+**Status:** pedkindraw 1.0.0 is on CRAN (published 2026-12-23); 17q is DONE (S116) but for a later reading of CRAN's
+check page. Phase 17a DONE (S33: win-builder R-devel read 398 s, section 2.1; R86). Phase 17b DONE (S34: six
 name rulings and 17c in three sessions, section 2.4; R87-R93). Phase 17c1 DONE (S35: `kinship(id, sire, dam,
 pdepth, ...)` and its `pdepth` check). Phase 17c2 DONE (S36: the pedigree argument is `ped` in four more exports).
 Phase 17c3 DONE (S37: the pedigree first in four exports), so 17c is done. Phase 17d DONE (S38: "Select by id"
@@ -1401,6 +1402,12 @@ session re-runs section 2.4's parse of the calls on its own tree first (the coun
   few days later, read CRAN's check page: every flavor and the additional checks, noSuggests among them.
 - **DONE:** the tag and release exist; the site shows the release; the check page read and recorded.
 - **Surface:** CRAN's check page, the only place its flavors and noSuggests are seen.
+- **S116 (2026-12-23), done but for the later reading:** CRAN published 1.0.0 (Konstanze Lauseker's email to Mark:
+  "on its way to CRAN"). CRAN's source tarball matched `de7d3e5` but for the build's own files and `DESCRIPTION`'s
+  layout and added fields. Tag `v1.0.0` at `de7d3e5` and the GitHub release from NEWS; `1.0.0.9000` and NEWS's
+  development heading; the README gives CRAN first with the badges (D10, Mark: all seven; Codecov and REUSE to the
+  backlog). CRAN's check page at 21:54 CET showed 2 flavors, both OK. **Left:** the check page when every flavor has
+  run, and the DOI link (404 on the day), a backlog item.
 
 ---
 
