@@ -366,13 +366,11 @@ issues).*
       Pedixplorer could not be found. `gh run rerun --failed` on runs 51459366173 (R-CMD-check) and 51459366233
       (pkgdown). Until the website run passes, the site keeps 29 November's README. If the mirror stays down for days,
       point the workflows' Bioconductor mirror at bioconductor.org (a session of its own).
-- [ ] **The check's NOTE exception has lapsed** (DECISION NEEDED, Effort S; S116) -- `CLAUDE.md` "Full package check"
-      allows the incoming NOTE "until the package is on CRAN", which it is. A `.9000` tree's NOTE also reads "Version
-      contains large components" and, near a release, "Days since last update". Mark says which lines are allowed.
 - [ ] **Read CRAN's check page for 1.0.0** (READY from about 2026-12-28, Effort S; 17q's last step, S116) --
       <https://cran.r-project.org/web/checks/check_results_pedkindraw.html>: every flavor and the additional checks,
       noSuggests among them; record it in the CRAN plan's 17q. On 2026-12-23 it showed 2 flavors, both OK. Check
-      that the README's DOI link resolves too (404 that day). A problem found there is a new item; CRAN takes no
+      that the README's DOI link resolves too (404 that day, at S117 too); once it does, take the DOI allowance out of
+      `CLAUDE.md`'s "Full package check" row (plan R184). A problem found there is a new item; CRAN takes no
       submissions until 2027-01-07.
 - [ ] **A test-coverage badge (Codecov)** (READY, Effort S-M, a guess; Mark's pick at S116, "Backlog both") --
       nprcgenekeepr's README shows one. It needs a `test-coverage.yaml` workflow that uploads covr's results and a

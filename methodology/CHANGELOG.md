@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S117 -- the check's NOTE exception replaced (R184)
+- **Change:** `CLAUDE.md`'s "Full package check" row now allows one incoming NOTE limited to the Maintainer line, large version component, days since last update and, until it first resolves, the DOI link's 404; R184 in the standalone plan; the backlog item removed, the check-page item given the DOI removal. No package file.
+- **Commit/PR:** this commit · **Session:** S117 · **Model:** Claude Sonnet 5.6 · **Verified:** `R CMD check --as-cran` at `9988a33`: 1 NOTE, those four items only; DOI 404 by curl; gates 9/9 (results `83c378a15621`).
+
 ### 2026-12-23 · [ad hoc] S117 claim: the lapsed NOTE exception (in progress)
 - **Change:** session claimed; Mark's pick, "Update the note rule (Recommended)".
 - **Commit/PR:** the claim commit · **Session:** S117 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
