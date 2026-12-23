@@ -7,7 +7,20 @@ Rscript tools/makeReadmePicture.R from the chunk labeled "pedigree". -->
 
 <!-- badges: start -->
 
+[![Project Status: Active – The project has reached a stable, usable
+state and is being actively
+developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![lifecycle](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
+[![License:
+MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CRAN
+version](https://www.r-pkg.org/badges/version/pedkindraw)](https://CRAN.R-project.org/package=pedkindraw)
+[![CRAN downloads per
+month](https://cranlogs.r-pkg.org/badges/pedkindraw)](https://CRAN.R-project.org/package=pedkindraw)
+[![CRAN downloads in
+total](https://cranlogs.r-pkg.org/badges/grand-total/pedkindraw)](https://CRAN.R-project.org/package=pedkindraw)
 [![R-CMD-check](https://github.com/rmsharp/pedkindraw/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rmsharp/pedkindraw/actions/workflows/R-CMD-check.yaml)
+[![DOI](https://img.shields.io/badge/doi-10.32614%2FCRAN.package.pedkindraw-green.svg)](https://doi.org/10.32614/CRAN.package.pedkindraw)
 <!-- badges: end -->
 
 pedkindraw draws pedigrees as interactive graphs and computes kinship.
@@ -34,7 +47,13 @@ limits](https://rmsharp.github.io/pedkindraw/articles/speed.html).
 
 ## Installation
 
-Install the development version from GitHub:
+Install pedkindraw from CRAN:
+
+``` r
+install.packages("pedkindraw")
+```
+
+Or install the development version from GitHub:
 
 ``` r
 install.packages("pak")

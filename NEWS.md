@@ -1,3 +1,5 @@
+# pedkindraw 1.0.0.9000 (development version)
+
 # pedkindraw 1.0.0
 
 The first release. About half of its code is in files copied from
