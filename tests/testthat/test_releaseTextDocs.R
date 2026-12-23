@@ -26,24 +26,25 @@
   length(parts) == 4L && as.integer(parts[[4L]]) >= 9000L
 }
 
-## NEWS.md's first section: its first "# " heading and the lines to the next.
-.firstNewsSection <- function() {
+## NEWS.md's sections, newest first: each "# " heading and the lines to the
+## next.
+.newsSections <- function() {
   lines <- strsplit(.docsText("NEWS.md"), "\n", fixed = TRUE)[[1L]]
-  starts <- which(startsWith(lines, "# "))
-  end <- if (length(starts) > 1L) starts[[2L]] - 1L else length(lines)
-  lines[starts[[1L]]:end]
+  lines <- lines[cumsum(startsWith(lines, "# ")) > 0L]
+  unname(split(lines, cumsum(startsWith(lines, "# "))))
 }
 
-## NEWS.md's newest released section: the first whose "# " heading is not a
-## development version's, with the lines to the next heading.
+## NEWS.md's first section.
+.firstNewsSection <- function() .newsSections()[[1L]]
+
+## NEWS.md's newest released section: the first whose heading is not a
+## development version's.
 .releasedNewsSection <- function() {
-  lines <- strsplit(.docsText("NEWS.md"), "\n", fixed = TRUE)[[1L]]
-  starts <- which(startsWith(lines, "# "))
-  released <- which(!endsWith(lines[starts], "(development version)"))
+  released <- Filter(function(section) {
+    !endsWith(section[[1L]], "(development version)")
+  }, .newsSections())
   expect_gt(length(released), 0L)
-  first <- released[[1L]]
-  end <- if (first < length(starts)) starts[[first + 1L]] - 1L else length(lines)
-  lines[starts[[first]]:end]
+  released[[1L]]
 }
 # nolint end
 
