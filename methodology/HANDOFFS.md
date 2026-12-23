@@ -208,8 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S116
 date: 2026-12-23
-status: pending
-active_task: Phase 17q, the release after CRAN's acceptance (Mark: "CRAN accepted it")
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: 17q DONE but for CRAN's check page; 1.0.0 is on CRAN. CI and website red from bioconductor.posit.co's certificate.
+what_was_done: claim 29b9b8d; RED ffda53d; GREEN c52a1f7, 602734c; REFACTOR fe6d455; close-out 7455910 and close-out 2. Tag and release v1.0.0. Detail: SESSION_NOTES.md.
+next_steps: rerun CI and pkgdown once the mirror answers; read CRAN's check page from 2026-12-28; then Mark's pick (N3 ready).
+key_files: docs/planning/cran-submission-plan.md:1405; tests/testthat/test_releaseTextDocs.R:40; methodology/BACKLOG.md:364.
+gotchas: skip-marker pushes rerun nothing; CRAN closed to submissions until 2027-01-07; NOTE exception lapsed (backlog).
+runtime_smoke: 1.0.0.9000 installed in a scratch library and README rendered from it. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results c327fbbfa949 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-23 · [ad hoc] S116"
+commit: close-out 2
 ```
 
 ```handoff

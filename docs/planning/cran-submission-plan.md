@@ -1826,6 +1826,12 @@ pedkindraw's own:
     pedigrees in its tests found 25 of 26 files until `avuncularPed()` was added to the names (26 of 26). Also, a
     ratio from one timing (dragon 59) slipped into the first draft's summary; give the range of readings.
 
+61. **A CI job that cannot find a Bioconductor package: check the mirror's certificate before the code** (S116): after
+    17q's push, the jobs failed at dependency setup with "Can't find package called Pedixplorer". The log's `Repo
+    status` table showed every Bioconductor repository `ok FALSE`, and `openssl s_client` showed
+    `bioconductor.posit.co` serving `*.cloudfront.net`'s certificate. Also: a heading-only development block in NEWS
+    breaks a test that reads NEWS's first section (`test_releaseTextDocs.R`); measure it in a scratch copy first.
+
 ---
 
 ## 10. Out of scope

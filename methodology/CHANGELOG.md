@@ -29,8 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
-### 2026-12-23 · [ad hoc] S116 (in progress) -- Phase 17q, the release after CRAN's acceptance
-- Claimed. Mark: "CRAN accepted it".
+### 2026-12-23 · [ad hoc] S116 -- Phase 17q: pedkindraw 1.0.0 released after CRAN's acceptance
+- **Change:** tag `v1.0.0` at `de7d3e5` pushed and the GitHub release published; `1.0.0.9000` and NEWS's development heading; README with CRAN install first and the badges; two tests changed (TDD); backlog and the CRAN plan (17q record, dragon 61) updated. Pushed `..fe6d455`: CI and pkgdown failed at dependency setup (`bioconductor.posit.co`'s certificate).
+- **Commit/PR:** `29b9b8d`, `ffda53d`, `c52a1f7`, `602734c`, `fe6d455`, `7455910`, close-out 2 · **Session:** S116 · **Model:** Claude Sonnet 5.6 · **Verified:** suite 1,249/0 failed; `R CMD check --as-cran` 1 NOTE; gates 9/9; CRAN tarball matched `de7d3e5`.
 
 ### 2026-12-15 · [ad hoc] S115 push: the session's commits to GitHub, no CI run
 - **Change:** pushed `f42a014..9bd6b40` (claim, the document, close-out 1 and 2): `docs/` and `methodology/` only (both in `.Rbuildignore`; no shipped path changed), every commit carrying the skip marker, so no workflow ran; the package's CI is `6dfe0c6`'s (R-CMD-check 46218390539 5/5). Close-out 2b (this entry) touches only this file
