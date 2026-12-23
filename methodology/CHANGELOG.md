@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S116 push: the close-out to GitHub, no CI run
+- **Change:** pushed `fe6d455..2540f37` (close-out 1 and 2: `docs/` and `methodology/` only), with the skip marker. This entry is close-out 2b
+- **Commit/PR:** the push of `2540f37` · **Session:** S116 · **Model:** Claude Sonnet 5.6 · **Verified:** `git rev-list --left-right --count origin/master...HEAD` read 0 0.
+
 ### 2026-12-23 · [ad hoc] S116 -- Phase 17q: pedkindraw 1.0.0 released after CRAN's acceptance
 - **Change:** tag `v1.0.0` at `de7d3e5` pushed and the GitHub release published; `1.0.0.9000` and NEWS's development heading; README with CRAN install first and the badges; two tests changed (TDD); backlog and the CRAN plan (17q record, dragon 61) updated. Pushed `..fe6d455`: CI and pkgdown failed at dependency setup (`bioconductor.posit.co`'s certificate).
 - **Commit/PR:** `29b9b8d`, `ffda53d`, `c52a1f7`, `602734c`, `fe6d455`, `7455910`, close-out 2 · **Session:** S116 · **Model:** Claude Sonnet 5.6 · **Verified:** suite 1,249/0 failed; `R CMD check --as-cran` 1 NOTE; gates 9/9; CRAN tarball matched `de7d3e5`.
