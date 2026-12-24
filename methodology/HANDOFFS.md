@@ -208,8 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S120
 date: 2026-12-23
-status: pending
-active_task: fix the blank PDF savePedigreeDiagram() can write with no error
+status: complete
+self_score: 9
+predecessor_score: 9
+active_task: the blank-PDF fix is on master with CI green; next is Mark's pick, a 1.0.1 release first among them
+what_was_done: savePedigreeDiagram() waits for the page to load before a .pdf or .png, with two tests and a NEWS entry (claim bcbde8a, RED e1d054d, GREEN 5b357f3, REFACTOR 7ce5285)
+next_steps: orient picker - release 1.0.1 (BACKLOG.md, CRAN closed until 2027-01-07), delete the DOI allowance in CLAUDE.md, CRAN's check page from about 2026-12-28
+key_files: R/savePedigreeDiagram.R:302, R/savePedigreeDiagram.R:325, tests/testthat/test_savePedigreeDiagram.R:800, tests/testthat/helper-savePedigreeDiagram.R:613, methodology/BACKLOG.md
+gotchas: Chrome can fail to start in a test (backlog lists sightings, two today); the blank PDF's cause was reproduced with late data, not observed on CI's Windows job; the new tests start an R process as a web server
+runtime_smoke: the two new tests save real PDF and PNG files through headless Chrome; CI run 51520317521 attempt 2 all 5 jobs passed. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results 56504d7a2487 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-24 · [ad hoc] S120 close-out and push"
+commit: 7ce5285
 ```
 
 ```handoff

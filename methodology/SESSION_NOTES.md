@@ -9,35 +9,36 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** pedkindraw 1.0.0 is on CRAN. S119 fixed the chromote 0.6.0 test failure; CI is green on all 5 jobs
-(run 51499186192, attempt 2). No work in progress.
-**Status:** tree clean but `pedkindraw.Rproj` (Mark's).
-**Priority:** Mark's pick; the blank-PDF defect is the one that reaches users.
+**Task:** S120 fixed the blank or partly drawn PDF/PNG from `savePedigreeDiagram()`. CI is green on all 5 jobs
+(run 51520317521, attempt 2). No work in progress.
+**Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed.
+**Priority:** Mark's pick; whether to release the fix as 1.0.1 is the one that reaches users.
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `896ca88f3`, clean.
 2. **Orient picker:**
-   - the blank PDF (`methodology/BACKLOG.md:239`, DECISION NEEDED, Effort S a guess): `savePedigreeDiagram()` can
-     write a blank PDF with no error. Seen twice on CI's Windows job (1,093 vs 83,451 bytes). The likely cause, not
-     shown, is printing before the page has loaded;
-   - the DOI allowance in `CLAUDE.md:118` can be deleted now (the link returned 200 on 2026-12-23);
-   - CRAN's check page, from about 2026-12-28 (`methodology/BACKLOG.md:366`).
+   - release 1.0.1 (`methodology/BACKLOG.md`, "Release 1.0.1 with the blank-PDF fix"; CRAN closed until
+     2027-01-07, so this session or later can only prepare it);
+   - delete the DOI allowance in `CLAUDE.md`'s "Full package check" row (the link returned 200 on 2026-12-23);
+   - CRAN's check page, from about 2026-12-28 (backlog, "Read CRAN's check page for 1.0.0").
 3. S115's question on the pedtools ideas (K3, KM1 recommended) is still unanswered.
 
 ### Gotchas
-- **A red Windows job may be the blank PDF** (`test_savePedigreeDiagram.R:558`): read the log before blaming a change.
-- **CI installs the newest chromote (0.6.0); `renv.lock` has 0.5.1.** To run under the new one, Learning 22.
-- **chromote 0.6.0 adds `chromote.timeout.connect` and `chromote.timeout.command`**, which override
-  `chromote.timeout`; `.startChrome()` (`R/savePedigreeDiagram.R:380`) raises only the latter. A user who sets the
-  connect one low would get it. Read in NEWS and source, not tried.
-- **Run-to-run:** CI's check takes about 38 min; a local full suite about 12.
-- **CRAN skips the fixed test** (`skip_on_cran()`), and takes no submissions until 2027-01-07.
+- **Chrome can fail to start** in a test, on CI or on this Mac under load ("port not open after 60 seconds", or a
+  launch count one too high at `test_savePedigreeDiagram.R:788`): read the log; the backlog item lists each sighting.
+- **The new tests start an R process as a web server** (`.saveSlowImage()`); it ends after its one answer, or after
+  120 s with no request.
+- **The blank PDF's cause was reproduced here with late data, not observed on CI's Windows job itself.** If that job
+  writes a blank PDF again, the cause is something else.
+- **CI installs the newest chromote (0.6.0); `renv.lock` has 0.5.1** (Learning 22).
+- **CI's check takes about 25-40 min; a local full suite about 12.**
 - **The dashboard script is one version behind** (2.23.0, canonical 2.23.1); synced file, not edited here.
 
 ### Key files
-- `R/savePedigreeDiagram.R:300` (`.renderPicture()`), `:322` (navigate), `:324` (the two frames).
-- `tests/testthat/test_savePedigreeDiagram.R:541` (the test; fails at `:558`).
-- `methodology/BACKLOG.md:239`, `:366`; `CLAUDE.md:118`.
+- `R/savePedigreeDiagram.R:302` (`.renderPicture()`), `:324` (navigate), `:325` (the wait for load).
+- `tests/testthat/test_savePedigreeDiagram.R:800` (the two new tests); `helper-savePedigreeDiagram.R:613`
+  (the server).
+- `methodology/BACKLOG.md`; `CLAUDE.md` (Learning 23).
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -52,10 +53,32 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 120 Did
-**Deliverable:** fix the blank PDF `savePedigreeDiagram()` can write with no error (`methodology/BACKLOG.md:239`) (IN PROGRESS)
-**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix blank pictures (Recommended)".
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` — the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable:** fix the blank PDF `savePedigreeDiagram()` can write with no error. DONE; CI green.
+**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Fix blank pictures (Recommended)";
+PRE-RED→RED "Yes, write the tests"; RED→GREEN "Yes, make the fix"; REFACTOR "Yes, tidy the tests (Recommended)".
+**Commits:** claim `bcbde8a`; RED `e1d054d`; GREEN `5b357f3`; REFACTOR `7ce5285` (pushed); close-out.
+**Done:** `.renderPicture()` waits for the load event before its two frames; two tests with a late-picture server;
+`NEWS.md`.
+**Measured:** data delivered late: a 1,132-byte PDF at 2% (CI's blank was 1,093), partial pictures at 10-99.9%. RED:
+6 expectations failed on the old code, and the file passed with the fix in a scratch copy. Full suite: run 1, 1,251
+tests, 1 error (Chrome's port not open after 60 s); run 2, 17,476 expectations, 0 failed, 0 errors, 0 warnings, 0
+skipped. Lint 0; documentation unchanged; `R CMD check --as-cran` 1 allowed NOTE (no DOI line now). CI run
+51520317521: attempt 1, oldrel-1 `FAIL 1` at `:788`; attempt 2, all 5 passed; pkgdown passed.
+
+#### Session 119 Handoff Evaluation (by Session 120)
+**Score: 9/10.** ROI high.
+- **What helped:** the blank-PDF backlog line, the two key-file lines in `R/savePedigreeDiagram.R`, Learning 22 and
+  the drift numbers, all exact.
+- **What was missing:** that the backlog item named also held three sessions' notes on a different fault (the SVG
+  comparison), which closing it had to separate.
+- **What was wrong:** nothing found.
+
+**Self-assessment: 9/10.**
++ Orient and claim before work; the fault reproduced before any test, and found wider than filed (partial pictures);
+  each test seen to fail and shown satisfiable; a rerun behind each "intermittent" reading.
+- **Slips:** my first draft of the test server held unused checksum code, removed before any run. After REFACTOR
+  only the one test file was rerun locally; CI and the close-out gate run stood in for the rest.
+- **Corrections by Mark:** none.
 
 ### What Session 119 Did
 **Deliverable:** fix the test that failed on CI under chromote 0.6.0. DONE; CI green.

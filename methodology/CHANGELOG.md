@@ -29,6 +29,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-24 · [ad hoc] S120 close-out and push
+- **Change:** backlog: the blank-PDF item removed, its comparison faults kept as their own item, two Chrome start sightings added, a 1.0.1 release item; Learning 23; the handoff for S121. Then `master` pushed with the skip marker (no CI run).
+- **Commit/PR:** the close-out commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** gates, in the receipt.
+
+### 2026-12-24 · [ad hoc] S120 -- reran CI's failed oldrel-1 job
+- **Change:** `gh run rerun 51520317521 --failed` after `test_savePedigreeDiagram.R:788` counted 3 Chrome starts for 2.
+- **Commit/PR:** n/a · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** attempt 2, all 5 jobs success.
+
 ### 2026-12-23 · [ad hoc] S120 REFACTOR -- the late-picture server looks after its own port file; master pushed
 - **Change:** `.saveSlowImage()` writes its port to a new file each call and says so if the server does not start; the helper's header names it; the two tests no longer delete the file. Then `master` pushed, so CI runs on the fix.
 - **Commit/PR:** the REFACTOR commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** `test_savePedigreeDiagram.R`, 39 tests, 247 expectations, 0 failed, 0 errors, 0 warnings, 0 skipped.

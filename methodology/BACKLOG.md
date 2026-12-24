@@ -163,6 +163,11 @@ issues).*
       the fidelity results with nprcgenekeepr (600 of 600) and the `DIVERGENCE.md` rows; it needs a ruling and
       a plan with pictures first.
 
+- [ ] **Release 1.0.1 with the blank-PDF fix** (DECISION NEEDED; found S120) -- 1.0.0 on CRAN can write a blank or
+      partly drawn `.pdf` or `.png` with no error when the picture is slow to load; `master` has the fix
+      (`5b357f3`, in `NEWS.md`). CRAN takes no submissions until 2027-01-07. Choices: a small release then, or
+      wait and release with later changes.
+
 ## Ready, small
 
 - [ ] **The drift tool does not watch copied constants** (READY, Effort S) -- `tools/compareWithNprcgenekeepr.R`
@@ -230,23 +235,20 @@ issues).*
       (`tools/timing/drawOne.R pkd_svg rhesus375`, HEAD's build, an SVG save, so the recording's start) ran 63 s and
       printed no TIMING line, at load about 7; its output was not kept and no `org.chromium.Chromium.*` folder was
       left, so the cause is unread; the other 139 of its 140 timed runs, 83 of them saves, each printed theirs.
+      S120 (2026-12-23): the third at the recording's start, on this Mac, in a full suite:
+      `test_savePedigreeDiagram.R:207`, "port not open after 60 seconds" (15-minute load average about 14); the
+      next full run passed. The same day, CI run 51520317521's oldrel-1 job (attempt 1) failed `:788`: 3 Chrome
+      starts counted where 2 were expected (a retried start is one reading, not shown); its rerun passed.
       S93 added a 60 s start wait (R166): an 11-s-slow stand-in passes, a hung Chrome does not. **Next (Mark's
       pick):** a diagnostic push, as S91's for the Windows hang (`89e28f1`; dragon 35): on the runners, many starts
       of each kind (with and without `--disable-lcd-text`, right after a close and alone), on release and oldrel-1,
       counting hangs and keeping each hung Chrome's stderr (chromote writes it to a temp file); then one fix by
       Mark's pick: one browser per save, a retry of a hung start, or the arguments the count points to.
 
-- [ ] **A PDF or PNG can come out blank: `.renderPicture()` prints after `Page$navigate()` without waiting for
-      the load** (DECISION NEEDED, Effort S, a guess; found S93) -- run 45721768010's Windows job (attempt 1)
-      failed `test_savePedigreeDiagram.R:525`: the first of two PDFs of the four animals was 1,093 bytes, the
-      second 83,451 (a blank page against a drawn one); the rerun passed (PASS 17031), and none of the 80 jobs
-      before failed there. `.renderPicture()` calls `session$Page$navigate()`, then waits two animation frames, then
-      prints or photographs; chromote 0.5.1's own vignette (`commands-and-events.Rmd:67`-`:68`) says navigate and a
-      load wait "will not work 100% of the time" and to use `$go_to()`. Whether that race made this blank page is
-      not shown (one reading). **Seen again, S119** (2026-12-23): run 51499186192's Windows job (attempt 1, under
-      chromote 0.6.0) failed the same test (now `:558`) with the same two sizes, 1,093 and 83,451 bytes; attempt 2
-      passed. So it has happened under 0.5.1 and 0.6.0, and a user can get a blank PDF with no error. Choices: wait for the SVG document's `readyState` "complete" (or `go_to()`) before
-      the two frames, with a test that delays the load; or leave it. Related: picture plan dragon 16. S95, a second
+- [ ] **The test comparing a saved SVG with the live widget fails now and then** (DECISION NEEDED, Effort S, a
+      guess; found S95, S96, S106; its own item since S120, which fixed the blank PDF it was filed under) --
+      not S120's defect: the comparison photographs with `$go_to()`, which waits for the load. Picture plan
+      dragon 16. S95, a second
       Windows-only picture fault, at the SVG's comparison: run 45760561429's Windows job (attempt 1) failed
       `test_savePedigreeDiagram.R:184`, 45.4% of the `matesNoOffspring` legend's ink differing between the saved SVG
       and the live widget (bound 0.5%; the other 13 shapes and the feature pedigree within it); the rerun passed
