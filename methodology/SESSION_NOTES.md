@@ -49,6 +49,14 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 122 Did
+**Deliverable:** can the primate centres' public test data be used here? One findings document in
+`docs/research/`; no data copied into the repository (IN PROGRESS)
+**Started:** 2026-12-24 14:24 CST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Look at test data
+(Recommended)".
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending`
+
 ### What Session 121 Did
 **Deliverable:** prepare the 1.0.1 release; nothing sent to CRAN. DONE.
 **Started:** 2026-12-24 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Prepare 1.0.1 (Recommended)";
