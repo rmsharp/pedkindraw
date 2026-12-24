@@ -361,7 +361,7 @@ issues).*
       test-first, to every action known to call r-lib's (R-hub's `setup-deps` at least). After 17q: `tests/` is in
       the tarball, so a change before then reopens 17n.
 
-- [ ] **Rerun CI and the website build** (READY once `bioconductor.posit.co` answers, Effort S; S116) -- the push of
+- [ ] **Rerun CI and the website build** (READY: the mirror answered at S117's close, 301 to bioconductor.org; Effort S; S116) -- the push of
       `fe6d455` failed at dependency setup: the mirror served a `*.cloudfront.net` certificate (2026-12-23), so
       Pedixplorer could not be found. `gh run rerun --failed` on runs 51459366173 (R-CMD-check) and 51459366233
       (pkgdown). Until the website run passes, the site keeps 29 November's README. If the mirror stays down for days,

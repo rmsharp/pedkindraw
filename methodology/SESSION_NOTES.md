@@ -9,39 +9,37 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** Phase 17 is DONE but for reading CRAN's check page. **pedkindraw 1.0.0 is on CRAN (published 2026-12-23).**
-S116 did 17q: tag and GitHub release `v1.0.0` at `de7d3e5`, `1.0.0.9000`, README with CRAN install and 8 badges.
-**Open: CI and the website build are red from an outside outage** (`bioconductor.posit.co`'s certificate). Local
-checks on the same code pass (full suite 1,249 tests, 0 failed; `R CMD check --as-cran` 1 NOTE; gates 9/9).
-**Status:** no work in progress; the tree is clean but `pedkindraw.Rproj` (Mark's). The tree is no longer frozen.
-**Priority:** HIGH for the CI rerun; then Mark's pick.
+**Task:** pedkindraw 1.0.0 is on CRAN. S117 replaced the check's lapsed NOTE exception (R184). No work in progress.
+**Open: CI and the website build are still red** from 2026-12-23's mirror outage; **the mirror answered again at
+S117's close**, so the rerun is unblocked. CRAN's check page is to be read from about 2026-12-28.
+**Status:** tree clean but `pedkindraw.Rproj` (Mark's).
+**Priority:** HIGH: the CI rerun.
 
 ### What You Must Do
-1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr's log on the copied files
-   since `baef1e12c` (5 commits at S116; nprcgenekeepr at `896ca88f3`, tree clean).
-2. **CI first:** `curl -sI https://bioconductor.posit.co/packages/3.23/bioc/src/contrib/PACKAGES`. If it answers,
-   backlog "Rerun CI and the website build" (`methodology/BACKLOG.md`): `gh run rerun --failed` on 51459366173 and
-   51459366233, then check all 5 jobs and that the site's home page shows `install.packages("pedkindraw")`.
-   `ubuntu-latest (devel)` was still in dependency setup at close; read its result.
-3. **CRAN's check page** (from about 2026-12-28; backlog): every flavor, the additional checks, the DOI link.
-4. **Orient picker:** options are those two, then Mark's pick. **N3 is now READY** (nprcgenekeepr imports pedkindraw;
-   a session Mark starts in nprcgenekeepr, `methodology/BACKLOG.md:125`). S115's backlog question on the pedtools
-   opinion's ideas is still unanswered (K1-K6, KM1-KM5, P1-P6, PM1-PM5; S115 recommended K3 and KM1; the doc's
-   section 6, `:151`). The `CLAUDE.md` NOTE exception needs Mark's ruling (backlog).
+1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `896ca88f3`, clean.
+2. **CI first:** `gh run rerun 51459366173 --failed` and `gh run rerun 51459366233 --failed`
+   (`methodology/BACKLOG.md:364`). Check all 5 jobs and that the site's home page shows
+   `install.packages("pedkindraw")`. The mirror now redirects (301) to bioconductor.org; whether CI's installer
+   follows it is not yet seen.
+3. **CRAN's check page** (from about 2026-12-28; `methodology/BACKLOG.md:369`): every flavor, the additional checks,
+   the DOI link. When the link resolves, delete the DOI allowance in `CLAUDE.md:118` (R184).
+4. **Orient picker:** those two, then Mark's pick. N3 is ready (a session Mark starts in nprcgenekeepr,
+   `methodology/BACKLOG.md:125`). S115's question on the pedtools ideas (K3, KM1 recommended) is still unanswered.
 
 ### Gotchas
-- **CRAN takes no submissions 2026-12-22 to 2027-01-07** (its banner, read from a cached copy).
+- **CRAN takes no submissions 2026-12-22 to 2027-01-07** (its banner, read from a cached copy at S116).
 - **A push whose head commit has the skip marker runs nothing;** a docs push does not rerun the failed jobs.
 - **A release changes `test_package.R`'s rule:** the version must stay above 1.0.0; a 4-part one ends in 9000+.
-- **The drawing and analysis code did not change** in S116; `R/` is as published.
-- **Ledgers (R183):** size gates at 196,608 B; `handoffs` 89,326 B, `changelog` 97,743 B at S116's gate run.
+- **The NOTE rule (R184) is narrow:** any fifth line in the incoming NOTE fails, a new invalid URL included.
+- **The dashboard script is one version behind** (2.23.0, canonical 2.23.1); synced file, not edited here.
+- **Ledgers (R183):** size gates at 196,608 B; `handoffs` 90,367 B, `changelog` 98,992 B at S117's gate run.
 - **Licences:** pedkindraw MIT; pedtools and ribd GPL-3: write ideas from them fresh.
 
 ### Key files
-- `docs/planning/cran-submission-plan.md`: status `:6`; 17q and S116's record near `:1405`; dragon 61 at its end.
-- `tests/testthat/test_releaseTextDocs.R` (`.newsSections()`, the README badge tests); `tests/testthat/test_package.R`.
-- `README.Rmd` badges and Installation (render: install the package to a scratch library, then `rmarkdown::render`).
-- `.github/workflows/pkgdown.yaml`, `R-CMD-check.yaml`; `methodology/BACKLOG.md:364` (check page).
+- `CLAUDE.md:118` (the full check's row); `docs/planning/standalone-pedigree-package-plan.md` (R184, last row of
+  section 2's table).
+- `docs/planning/cran-submission-plan.md:1405` (17q's record).
+- `.github/workflows/pkgdown.yaml`, `R-CMD-check.yaml`; `methodology/BACKLOG.md:364`, `:369`.
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -56,10 +54,26 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 117 Did
-**Deliverable:** Replace the lapsed NOTE exception on the "Full package check" row of `CLAUDE.md` (R16) (IN PROGRESS)
-**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Update the note rule (Recommended)"
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable:** the lapsed NOTE exception replaced (`CLAUDE.md`'s "Full package check" row). DONE.
+**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Update the note rule (Recommended)";
+"Allow it for a while (Recommended)" (the DOI 404).
+**Commits:** claim `9988a33`; work `6bce86d`; close-out.
+**Measured:** `R CMD check --as-cran` at `9988a33`: `Status: 1 NOTE`: Maintainer, large version component, 0 days
+since last update, the DOI 404. Gates 9/9 (results `83c378a15621`). No test or package file changed.
+
+#### Session 116 Handoff Evaluation (by Session 117)
+**Score: 8/10.** ROI high.
+- **What helped:** the ACTIVE TASK block's order, the drift numbers, the mirror's curl command; its "Measured" line
+  named the DOI 404.
+- **What was missing:** that DOI line in the backlog item and in What You Must Do, so the rule's scope was stated short.
+- **What was wrong:** Key files put the check-page item at `methodology/BACKLOG.md:364`; that line was "Rerun CI"
+  (the check page was at `:372`).
+
+**Self-assessment: 8/10.**
++ Orient, claim before work; the full check run before writing the rule, which found the fourth line; R184 recorded.
+- **Slips:** my first picker named three of the NOTE's four lines, from the backlog item and not from a run or S116's
+  Measured line, so Mark was asked twice. Orient did not rerun the tests or the check.
+- **Corrections by Mark:** none.
 
 ### What Session 116 Did
 **Deliverable:** Phase 17q, the release after CRAN's acceptance. DONE but for the later reading of CRAN's check page;

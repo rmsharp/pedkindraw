@@ -208,8 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S117
 date: 2026-12-23
-status: pending
-active_task: replace the lapsed NOTE exception (R16) in CLAUDE.md's "Full package check" row
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: NOTE exception replaced (R184). CI and website still red; the mirror answers again, so the rerun is unblocked.
+what_was_done: claim 9988a33; work 6bce86d; close-out. CLAUDE.md row, R184, backlog, Learning 17.
+next_steps: gh run rerun --failed on 51459366173 and 51459366233; CRAN's check page from 2026-12-28, then drop the DOI allowance; Mark's pick.
+key_files: CLAUDE.md:118; methodology/BACKLOG.md:364; methodology/BACKLOG.md:369; docs/planning/cran-submission-plan.md:1405.
+gotchas: a skip-marker push runs nothing; CRAN closed to submissions until 2027-01-07; any fifth NOTE line fails.
+runtime_smoke: n/a, documents only; R CMD check --as-cran 1 NOTE at 9988a33. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results c5a16db60e13 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-23 · [ad hoc] S117 -- the check's NOTE exception replaced (R184)"
+commit: close-out
 ```
 
 ```handoff
