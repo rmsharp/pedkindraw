@@ -11,7 +11,16 @@ No exported function's name or arguments change.
 
 ## R CMD check results
 
-[TO FILL: local result]
+On this Mac:
+
+    0 errors | 0 warnings | 1 note
+
+    * checking CRAN incoming feasibility ... NOTE
+    Maintainer: 'R. Mark Sharp <rmsharp@me.com>'
+
+    Days since last update: 1
+
+The number of days is as of the check, on 2026-12-24.
 
 ## Check time
 
@@ -25,7 +34,10 @@ files.
 
 ## Test environments
 
-[TO FILL: local]
+* Local, macOS 27.3 (aarch64-apple-darwin23), R 4.6.2: `R CMD check
+  --as-cran`, 1 NOTE (above); the tests it runs
+  `[ FAIL 0 | WARN 0 | SKIP 29 | PASS 2719 ]`. All 113 test files: no
+  failures, warnings or skips.
 
 [TO RUN before the upload, on the tarball to be uploaded: GitHub Actions,
 win-builder (R-devel, R-release, R-oldrelease) and R-hub]
