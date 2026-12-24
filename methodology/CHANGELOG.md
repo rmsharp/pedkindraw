@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-24 · [ad hoc] S121 claim: prepare the 1.0.1 release (in progress)
+- **Change:** session claimed; Mark's pick, "Prepare 1.0.1 (Recommended)".
+- **Commit/PR:** the claim commit · **Session:** S121 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
+
 ### 2026-12-24 · [ad hoc] S120 close-out and push
 - **Change:** backlog: the blank-PDF item removed, its comparison faults kept as their own item, two Chrome start sightings added, a 1.0.1 release item; Learning 23; the handoff for S121. Then `master` pushed with the skip marker (no CI run).
 - **Commit/PR:** the close-out commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** gates, in the receipt.
