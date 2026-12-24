@@ -208,8 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S119
 date: 2026-12-23
-status: pending
-active_task: fix the chromote 0.6.0 test failure on CI
+status: complete
+self_score: 9
+predecessor_score: 9
+active_task: CI is green again; next is Mark's pick, the blank-PDF defect first among them
+what_was_done: the Chrome-refusal test takes chromote 0.5.1's and 0.6.0's error forms (claim 707d971, fix 63f924d, close-out); no package code changed; the Windows rerun passed after one known blank-PDF failure
+next_steps: orient picker - blank PDF (methodology/BACKLOG.md:239, DECISION NEEDED), delete the DOI allowance (CLAUDE.md:118, the link now resolves), CRAN's check page from about 2026-12-28 (methodology/BACKLOG.md:366)
+key_files: R/savePedigreeDiagram.R:300, R/savePedigreeDiagram.R:322, tests/testthat/test_savePedigreeDiagram.R:541, methodology/BACKLOG.md:239, CLAUDE.md:118
+gotchas: a red Windows job may be the blank PDF at test_savePedigreeDiagram.R:558; CI installs chromote 0.6.0 while renv.lock has 0.5.1; 0.6.0's new timeout options override the one .startChrome() raises (read, not tried)
+runtime_smoke: no package code changed; full suite under chromote 0.5.1 and 0.6.0, each 1,249 tests, 0 failed, 0 warnings; CI run 51499186192 attempt 2 all 5 jobs passed. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results fd350410900d · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-23 · [ad hoc] S119 close-out and push"
+commit: 63f924d
 ```
 
 ```handoff

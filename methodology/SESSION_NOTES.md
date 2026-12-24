@@ -9,34 +9,35 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** pedkindraw 1.0.0 is on CRAN. S118 reran the failed CI runs: the website built; the check still fails, on
-one test. No work in progress.
-**Open: CI is red** -- chromote 0.6.0 (CRAN 2026-12-11) changed the wording of a Chrome error that
-`tests/testthat/test_savePedigreeDiagram.R:737` reads. CRAN's check page is to be read from about 2026-12-28.
+**Task:** pedkindraw 1.0.0 is on CRAN. S119 fixed the chromote 0.6.0 test failure; CI is green on all 5 jobs
+(run 51499186192, attempt 2). No work in progress.
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's).
-**Priority:** HIGH: the test.
+**Priority:** Mark's pick; the blank-PDF defect is the one that reaches users.
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `896ca88f3`, clean.
-2. **The test first** (`methodology/BACKLOG.md:364`): install chromote 0.6.0 in a scratch library (not renv's), see
-   the failure, then make the test hold under 0.5.1's `code: <n>\n  message: <text>` and 0.6.0's `message [code]`
-   (class `chromote_error_command`). Fix the comment at `:723` too. TDD gates apply; push and check all 5 jobs.
-3. **CRAN's check page** (from about 2026-12-28; `methodology/BACKLOG.md:373`). When the DOI link resolves, delete
-   the DOI allowance in `CLAUDE.md:118` (R184).
-4. **Orient picker:** those two, then Mark's pick. S115's question on the pedtools ideas (K3, KM1 recommended) is
-   still unanswered.
+2. **Orient picker:**
+   - the blank PDF (`methodology/BACKLOG.md:239`, DECISION NEEDED, Effort S a guess): `savePedigreeDiagram()` can
+     write a blank PDF with no error. Seen twice on CI's Windows job (1,093 vs 83,451 bytes). The likely cause, not
+     shown, is printing before the page has loaded;
+   - the DOI allowance in `CLAUDE.md:118` can be deleted now (the link returned 200 on 2026-12-23);
+   - CRAN's check page, from about 2026-12-28 (`methodology/BACKLOG.md:366`).
+3. S115's question on the pedtools ideas (K3, KM1 recommended) is still unanswered.
 
 ### Gotchas
-- **Local tests pass and will keep passing:** `renv.lock` has chromote 0.5.1; CI installs the latest (Learning 22).
-- **The two assertions after the failing one did not run on CI** (no file left, no temp folder left).
-- **The website is current** (run 51459366233, attempt 2, success); do not rerun it.
-- **CRAN skips that test** (`skip_on_cran()`), and takes no submissions 2026-12-22 to 2027-01-07.
-- **The NOTE rule (R184) is narrow:** any fifth line in the incoming NOTE fails.
+- **A red Windows job may be the blank PDF** (`test_savePedigreeDiagram.R:558`): read the log before blaming a change.
+- **CI installs the newest chromote (0.6.0); `renv.lock` has 0.5.1.** To run under the new one, Learning 22.
+- **chromote 0.6.0 adds `chromote.timeout.connect` and `chromote.timeout.command`**, which override
+  `chromote.timeout`; `.startChrome()` (`R/savePedigreeDiagram.R:380`) raises only the latter. A user who sets the
+  connect one low would get it. Read in NEWS and source, not tried.
+- **Run-to-run:** CI's check takes about 38 min; a local full suite about 12.
+- **CRAN skips the fixed test** (`skip_on_cran()`), and takes no submissions until 2027-01-07.
 - **The dashboard script is one version behind** (2.23.0, canonical 2.23.1); synced file, not edited here.
 
 ### Key files
-- `tests/testthat/test_savePedigreeDiagram.R:723` (comment), `:737` (test); `tests/testthat/helper-savePedigreeDiagram.R:31`.
-- `methodology/BACKLOG.md:364`, `:373`; `CLAUDE.md:118`.
+- `R/savePedigreeDiagram.R:300` (`.renderPicture()`), `:322` (navigate), `:324` (the two frames).
+- `tests/testthat/test_savePedigreeDiagram.R:541` (the test; fails at `:558`).
+- `methodology/BACKLOG.md:239`, `:366`; `CLAUDE.md:118`.
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -51,10 +52,32 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 119 Did
-**Deliverable:** fix the test that fails on CI under chromote 0.6.0 (`tests/testthat/test_savePedigreeDiagram.R:737`) (IN PROGRESS)
-**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix the failing test (Recommended)".
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` — the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable:** fix the test that failed on CI under chromote 0.6.0. DONE; CI green.
+**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Fix the failing test (Recommended)";
+RED→GREEN "Yes, change the test (Recommended)".
+**Commits:** claim `707d971`; fix `63f924d` (pushed); close-out.
+**Done:** `test_savePedigreeDiagram.R`'s error pattern takes 0.5.1's and 0.6.0's forms. No package code changed; no
+REFACTOR (nothing to tidy).
+**Measured:** failure reproduced under 0.6.0 (37 tests, 1 error); both error objects captured; fixed file passes
+under both, and fails under both when a scratch copy swallows Chrome's error; full suite under each version 1,249
+tests, 17,469 expectations, 0 failed, 0 warnings, 0 skipped; lint 0. CI run 51499186192: attempt 1, 4 jobs passed,
+Windows `FAIL 1` at `:558` (the known blank PDF); attempt 2, all 5 passed. pkgdown passed.
+
+#### Session 118 Handoff Evaluation (by Session 119)
+**Score: 9/10.** ROI high.
+- **What helped:** What You Must Do 2 (both error forms, the scratch library, the line numbers), used as written; the
+  drift numbers, exact.
+- **What was missing:** that the Windows job has a known intermittent blank-PDF failure (`BACKLOG.md:239`), which
+  "push and check all 5 jobs" met.
+- **What was wrong:** nothing found (the DOI 404 it reports has since changed).
+
+**Self-assessment: 9/10.**
++ Orient and claim before work; the failure seen first; the other changes in 0.6.0 checked (timeout wording, which
+  `R/savePedigreeDiagram.R:344` reads); the new test shown able to fail; both versions run in full; the Windows
+  failure read and matched to its backlog item before the rerun.
+- **Slips:** my first run of the four file tests outran the shell's time limit and went to the background. The full
+  `R CMD check --as-cran` was not run locally; CI's check stood in.
+- **Corrections by Mark:** none.
 
 ### What Session 118 Did
 **Deliverable:** rerun the two failed GitHub runs on `fe6d455` and check the jobs and the website. DONE; the check

@@ -243,7 +243,9 @@ issues).*
       before failed there. `.renderPicture()` calls `session$Page$navigate()`, then waits two animation frames, then
       prints or photographs; chromote 0.5.1's own vignette (`commands-and-events.Rmd:67`-`:68`) says navigate and a
       load wait "will not work 100% of the time" and to use `$go_to()`. Whether that race made this blank page is
-      not shown (one reading). Choices: wait for the SVG document's `readyState` "complete" (or `go_to()`) before
+      not shown (one reading). **Seen again, S119** (2026-12-23): run 51499186192's Windows job (attempt 1, under
+      chromote 0.6.0) failed the same test (now `:558`) with the same two sizes, 1,093 and 83,451 bytes; attempt 2
+      passed. So it has happened under 0.5.1 and 0.6.0, and a user can get a blank PDF with no error. Choices: wait for the SVG document's `readyState` "complete" (or `go_to()`) before
       the two frames, with a test that delays the load; or leave it. Related: picture plan dragon 16. S95, a second
       Windows-only picture fault, at the SVG's comparison: run 45760561429's Windows job (attempt 1) failed
       `test_savePedigreeDiagram.R:184`, 45.4% of the `matesNoOffspring` legend's ink differing between the saved SVG
@@ -361,20 +363,11 @@ issues).*
       test-first, to every action known to call r-lib's (R-hub's `setup-deps` at least). After 17q: `tests/` is in
       the tarball, so a change before then reopens 17n.
 
-- [ ] **CI fails on one test under chromote 0.6.0** (READY, HIGH, Effort S; found S118) -- all 5 R-CMD-check jobs
-      of run 51459366173, attempt 2: `FAIL 1`, `tests/testthat/test_savePedigreeDiagram.R:737`, "a PDF or a PNG that
-      headless Chrome refuses". chromote 0.6.0 (CRAN 2026-12-11; CI installs the latest, `renv.lock` has 0.5.1) words
-      a Chrome error as `message [code]` in a `chromote_error_command` condition; the test expects 0.5.1's
-      `code: <n>\n  message: <text>`. The function still passed Chrome's error on; the two assertions after the failing
-      one (no file, no temp folder left) did not run. Fix the test to hold under both forms, its comment (`:723`) too;
-      see the failure first with 0.6.0 in a scratch library. CRAN skips the test (`skip_on_cran()`,
-      `tests/testthat/helper-savePedigreeDiagram.R:32`). `tests/` is in the tarball; 1.0.0 is out, so this waits on
-      nothing.
 - [ ] **Read CRAN's check page for 1.0.0** (READY from about 2026-12-28, Effort S; 17q's last step, S116) --
       <https://cran.r-project.org/web/checks/check_results_pedkindraw.html>: every flavor and the additional checks,
       noSuggests among them; record it in the CRAN plan's 17q. On 2026-12-23 it showed 2 flavors, both OK. Check
-      that the README's DOI link resolves too (404 that day, at S117 too); once it does, take the DOI allowance out of
-      `CLAUDE.md`'s "Full package check" row (plan R184). A problem found there is a new item; CRAN takes no
+      that the README's DOI link resolves too (404 that day, at S117 too; **200 on 2026-12-23, S119**); so take the DOI
+      allowance out of `CLAUDE.md`'s "Full package check" row (plan R184), which can be done now. A problem found there is a new item; CRAN takes no
       submissions until 2027-01-07.
 - [ ] **A test-coverage badge (Codecov)** (READY, Effort S-M, a guess; Mark's pick at S116, "Backlog both") --
       nprcgenekeepr's README shows one. It needs a `test-coverage.yaml` workflow that uploads covr's results and a

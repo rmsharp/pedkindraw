@@ -29,6 +29,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S119 close-out and push
+- **Change:** the handoff for S120; the fixed backlog item removed; the blank-PDF item and the CRAN check-page item updated; Learning 22 extended; then `master` pushed with the skip marker (no CI run).
+- **Commit/PR:** the close-out commit · **Session:** S119 · **Model:** Claude Sonnet 5.6 · **Verified:** `git rev-list --left-right --count origin/master...HEAD` after the push, reported in the session.
+
+### 2026-12-23 · [ad hoc] S119 -- reran CI's failed Windows job
+- **Change:** run 51499186192 attempt 1 failed one Windows test (a blank PDF, the known backlog item); the failed job was rerun.
+- **Commit/PR:** n/a (a GitHub action) · **Session:** S119 · **Model:** Claude Sonnet 5.6 · **Verified:** attempt 2, all 5 jobs success.
+
 ### 2026-12-23 · [ad hoc] S119 -- the Chrome-refusal test holds under chromote 0.5.1 and 0.6.0
 - **Change:** `tests/testthat/test_savePedigreeDiagram.R`: the error pattern accepts 0.5.1's `code: <n>` form and 0.6.0's `<text> [<n>]`; comment updated. No package code changed.
 - **Commit/PR:** the fix commit, pushed · **Session:** S119 · **Model:** Claude Sonnet 5.6 · **Verified:** full suite under 0.6.0 and under 0.5.1, each 1,249 tests, 17,469 expectations, 0 failed, 0 warnings, 0 skipped; lint 0 on `R/`; with Chrome's error swallowed in a scratch copy, the test fails under both.
