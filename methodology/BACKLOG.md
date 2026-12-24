@@ -361,11 +361,15 @@ issues).*
       test-first, to every action known to call r-lib's (R-hub's `setup-deps` at least). After 17q: `tests/` is in
       the tarball, so a change before then reopens 17n.
 
-- [ ] **Rerun CI and the website build** (READY: the mirror answered at S117's close, 301 to bioconductor.org; Effort S; S116) -- the push of
-      `fe6d455` failed at dependency setup: the mirror served a `*.cloudfront.net` certificate (2026-12-23), so
-      Pedixplorer could not be found. `gh run rerun --failed` on runs 51459366173 (R-CMD-check) and 51459366233
-      (pkgdown). Until the website run passes, the site keeps 29 November's README. If the mirror stays down for days,
-      point the workflows' Bioconductor mirror at bioconductor.org (a session of its own).
+- [ ] **CI fails on one test under chromote 0.6.0** (READY, HIGH, Effort S; found S118) -- all 5 R-CMD-check jobs
+      of run 51459366173, attempt 2: `FAIL 1`, `tests/testthat/test_savePedigreeDiagram.R:737`, "a PDF or a PNG that
+      headless Chrome refuses". chromote 0.6.0 (CRAN 2026-12-11; CI installs the latest, `renv.lock` has 0.5.1) words
+      a Chrome error as `message [code]` in a `chromote_error_command` condition; the test expects 0.5.1's
+      `code: <n>\n  message: <text>`. The function still passed Chrome's error on; the two assertions after the failing
+      one (no file, no temp folder left) did not run. Fix the test to hold under both forms, its comment (`:723`) too;
+      see the failure first with 0.6.0 in a scratch library. CRAN skips the test (`skip_on_cran()`,
+      `tests/testthat/helper-savePedigreeDiagram.R:32`). `tests/` is in the tarball; 1.0.0 is out, so this waits on
+      nothing.
 - [ ] **Read CRAN's check page for 1.0.0** (READY from about 2026-12-28, Effort S; 17q's last step, S116) --
       <https://cran.r-project.org/web/checks/check_results_pedkindraw.html>: every flavor and the additional checks,
       noSuggests among them; record it in the CRAN plan's 17q. On 2026-12-23 it showed 2 flavors, both OK. Check

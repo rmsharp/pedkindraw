@@ -208,8 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S118
 date: 2026-12-23
-status: pending
-active_task: rerun the failed CI and website runs on fe6d455
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: CI's check is red on one test under chromote 0.6.0; the website is built; CRAN's check page from about 2026-12-28
+what_was_done: reran runs 51459366173 and 51459366233 (claim 7e4b20e, close-out); website passed, all 5 check jobs failed in the check step; traced to chromote 0.6.0's error wording; backlog item and Learning 22
+next_steps: fix tests/testthat/test_savePedigreeDiagram.R:737 to hold under chromote 0.5.1 and 0.6.0, seeing the failure first with 0.6.0 in a scratch library (methodology/BACKLOG.md:364); then CRAN's check page (methodology/BACKLOG.md:373)
+key_files: tests/testthat/test_savePedigreeDiagram.R:737, tests/testthat/helper-savePedigreeDiagram.R:31, methodology/BACKLOG.md:364, CLAUDE.md:118
+gotchas: local tests pass because renv.lock has chromote 0.5.1; the two assertions after the failing one did not run on CI; CRAN skips the test
+runtime_smoke: no package file changed. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results 895915c40fb3 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-23 · [ad hoc] S118 -- CI and website rerun; chromote 0.6.0 breaks one test"
+commit: pending
 ```
 
 ```handoff

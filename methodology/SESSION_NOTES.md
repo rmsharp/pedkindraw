@@ -9,37 +9,34 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** pedkindraw 1.0.0 is on CRAN. S117 replaced the check's lapsed NOTE exception (R184). No work in progress.
-**Open: CI and the website build are still red** from 2026-12-23's mirror outage; **the mirror answered again at
-S117's close**, so the rerun is unblocked. CRAN's check page is to be read from about 2026-12-28.
+**Task:** pedkindraw 1.0.0 is on CRAN. S118 reran the failed CI runs: the website built; the check still fails, on
+one test. No work in progress.
+**Open: CI is red** -- chromote 0.6.0 (CRAN 2026-12-11) changed the wording of a Chrome error that
+`tests/testthat/test_savePedigreeDiagram.R:737` reads. CRAN's check page is to be read from about 2026-12-28.
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's).
-**Priority:** HIGH: the CI rerun.
+**Priority:** HIGH: the test.
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `896ca88f3`, clean.
-2. **CI first:** `gh run rerun 51459366173 --failed` and `gh run rerun 51459366233 --failed`
-   (`methodology/BACKLOG.md:364`). Check all 5 jobs and that the site's home page shows
-   `install.packages("pedkindraw")`. The mirror now redirects (301) to bioconductor.org; whether CI's installer
-   follows it is not yet seen.
-3. **CRAN's check page** (from about 2026-12-28; `methodology/BACKLOG.md:369`): every flavor, the additional checks,
-   the DOI link. When the link resolves, delete the DOI allowance in `CLAUDE.md:118` (R184).
-4. **Orient picker:** those two, then Mark's pick. N3 is ready (a session Mark starts in nprcgenekeepr,
-   `methodology/BACKLOG.md:125`). S115's question on the pedtools ideas (K3, KM1 recommended) is still unanswered.
+2. **The test first** (`methodology/BACKLOG.md:364`): install chromote 0.6.0 in a scratch library (not renv's), see
+   the failure, then make the test hold under 0.5.1's `code: <n>\n  message: <text>` and 0.6.0's `message [code]`
+   (class `chromote_error_command`). Fix the comment at `:723` too. TDD gates apply; push and check all 5 jobs.
+3. **CRAN's check page** (from about 2026-12-28; `methodology/BACKLOG.md:373`). When the DOI link resolves, delete
+   the DOI allowance in `CLAUDE.md:118` (R184).
+4. **Orient picker:** those two, then Mark's pick. S115's question on the pedtools ideas (K3, KM1 recommended) is
+   still unanswered.
 
 ### Gotchas
-- **CRAN takes no submissions 2026-12-22 to 2027-01-07** (its banner, read from a cached copy at S116).
-- **A push whose head commit has the skip marker runs nothing;** a docs push does not rerun the failed jobs.
-- **A release changes `test_package.R`'s rule:** the version must stay above 1.0.0; a 4-part one ends in 9000+.
-- **The NOTE rule (R184) is narrow:** any fifth line in the incoming NOTE fails, a new invalid URL included.
+- **Local tests pass and will keep passing:** `renv.lock` has chromote 0.5.1; CI installs the latest (Learning 22).
+- **The two assertions after the failing one did not run on CI** (no file left, no temp folder left).
+- **The website is current** (run 51459366233, attempt 2, success); do not rerun it.
+- **CRAN skips that test** (`skip_on_cran()`), and takes no submissions 2026-12-22 to 2027-01-07.
+- **The NOTE rule (R184) is narrow:** any fifth line in the incoming NOTE fails.
 - **The dashboard script is one version behind** (2.23.0, canonical 2.23.1); synced file, not edited here.
-- **Ledgers (R183):** size gates at 196,608 B; `handoffs` 90,367 B, `changelog` 98,992 B at S117's gate run.
-- **Licences:** pedkindraw MIT; pedtools and ribd GPL-3: write ideas from them fresh.
 
 ### Key files
-- `CLAUDE.md:118` (the full check's row); `docs/planning/standalone-pedigree-package-plan.md` (R184, last row of
-  section 2's table).
-- `docs/planning/cran-submission-plan.md:1405` (17q's record).
-- `.github/workflows/pkgdown.yaml`, `R-CMD-check.yaml`; `methodology/BACKLOG.md:364`, `:369`.
+- `tests/testthat/test_savePedigreeDiagram.R:723` (comment), `:737` (test); `tests/testthat/helper-savePedigreeDiagram.R:31`.
+- `methodology/BACKLOG.md:364`, `:373`; `CLAUDE.md:118`.
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -54,10 +51,29 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 118 Did
-**Deliverable:** rerun the two failed GitHub runs on `fe6d455` (R-CMD-check 51459366173, pkgdown 51459366233) and check the jobs and the website (IN PROGRESS)
+**Deliverable:** rerun the two failed GitHub runs on `fe6d455` and check the jobs and the website. DONE; the check
+run failed again, for a new reason.
 **Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Rerun them (Recommended)".
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` — the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Commits:** claim `7e4b20e`; close-out.
+**Measured:** pkgdown 51459366233 attempt 2 success; the home page shows `install.packages`. R-CMD-check
+51459366173 attempt 2: dependencies installed in all 5 jobs (the mirror is back); all 5 failed in the check step;
+`FAIL 1` on the Windows and ubuntu-devel logs read (PASS 17,133 and 17,134), `test_savePedigreeDiagram.R:737`.
+chromote 0.5.1 in the 29 November run, 0.6.0 now. No test or package file changed.
+
+#### Session 117 Handoff Evaluation (by Session 118)
+**Score: 9/10.** ROI high.
+- **What helped:** the two `gh run rerun` commands, used as written; backlog `:364`; the drift numbers, exact; the
+  honest "whether CI's installer follows it is not yet seen".
+- **What was missing:** that CI takes the newest packages, so a rerun weeks after the last green run could meet a
+  newer dependency.
+- **What was wrong:** nothing found.
+
+**Self-assessment: 8/10.**
++ Orient and claim before work; the failure traced to a release and its date, the old and new versions read from both
+  runs' logs; CRAN's exposure and the website checked; the fix left for its own session.
+- **Slips:** my first watcher's `--jq` was malformed, so it exited 1 and the results had to be read again. I did not
+  open every one of the 5 logs' test summaries. The failure was not reproduced locally.
+- **Corrections by Mark:** none (Mark said once that he had not heard from me in a while, during Orient).
 
 ### What Session 117 Did
 **Deliverable:** the lapsed NOTE exception replaced (`CLAUDE.md`'s "Full package check" row). DONE.

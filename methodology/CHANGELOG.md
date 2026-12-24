@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S118 -- CI and website rerun; chromote 0.6.0 breaks one test
+- **Change:** `gh run rerun --failed` on 51459366173 and 51459366233; the website built, the check failed in all 5 jobs on a test that reads chromote 0.5.1's error wording. Backlog: the rerun item replaced by the test's; Learning 22; the handoff for S119. Then `master` pushed with the skip marker (no CI run).
+- **Commit/PR:** the close-out commit · **Session:** S118 · **Model:** Claude Sonnet 5.6 · **Verified:** run results and logs by `gh run view`; gates 9/9 (results `895915c40fb3`).
+
 ### 2026-12-23 · [ad hoc] S118 claim: rerun the failed CI and website runs (in progress)
 - **Change:** session claimed; Mark's pick, "Rerun them (Recommended)".
 - **Commit/PR:** the claim commit · **Session:** S118 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
