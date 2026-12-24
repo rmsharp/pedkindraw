@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S120 RED -- tests for a PDF or PNG printed before the page has loaded
+- **Change:** two tests in `test_savePedigreeDiagram.R` and a late-picture web server in its helper: a saved PDF and PNG must hold a picture that arrives 3 s late, and a page still loading at the time limit must stop with no file.
+- **Commit/PR:** the RED commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** 6 new expectations fail on today's code, the file's other tests pass; the whole file passes in a scratch copy with a wait for the load event.
+
 ### 2026-12-23 · [ad hoc] S120 claim: fix the blank PDF (in progress)
 - **Change:** session claimed; Mark's pick, "Fix blank pictures (Recommended)".
 - **Commit/PR:** the claim commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.

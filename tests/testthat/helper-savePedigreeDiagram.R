@@ -603,3 +603,48 @@
     running & !grepl("supervisor", name, fixed = TRUE)
   ]
 }
+
+## A web server on this computer, in an R process of its own, that answers one
+## request with a red 50 x 50 PNG after `delay` seconds, so that a page holding
+## it is still loading for that long (pedkindraw S120, backlog item "A PDF or
+## PNG can come out blank"). Returns the picture's address. The process ends
+## after its answer, or after 120 seconds with no request.
+.saveSlowImage <- function(dir, delay) {
+  script <- file.path(dir, "server.R")
+  ready <- file.path(dir, "port")
+  writeLines(c(
+    "args <- commandArgs(trailingOnly = TRUE)",
+    "picture <- tempfile(fileext = '.png')",
+    "grDevices::png(picture, width = 50, height = 50)",
+    "graphics::par(mar = c(0, 0, 0, 0), bg = 'red')",
+    "graphics::plot.new()",
+    "invisible(grDevices::dev.off())",
+    "png <- readBin(picture, 'raw', file.size(picture))",
+    "for (port in sample(20000:60000, 20L)) {",
+    "  server <- tryCatch(serverSocket(port), error = function(e) NULL)",
+    "  if (!is.null(server)) break",
+    "}",
+    "writeLines(as.character(port), paste0(args[[1L]], '.part'))",
+    "invisible(file.rename(paste0(args[[1L]], '.part'), args[[1L]]))",
+    "con <- socketAccept(server, blocking = TRUE, open = 'a+b', timeout = 120)",
+    "while (length(line <- readLines(con, n = 1L)) && nzchar(line)) NULL",
+    "Sys.sleep(as.numeric(args[[2L]]))",
+    "head <- paste0('HTTP/1.1 200 OK\\r\\nContent-Type: image/png\\r\\n',",
+    "               'Content-Length: ', length(png), '\\r\\n',",
+    "               'Cache-Control: no-store\\r\\nConnection: close\\r\\n\\r\\n')",
+    "try(writeBin(c(charToRaw(head), png), con), silent = TRUE)",
+    "close(con)"
+  ), script)
+  system2(file.path(R.home("bin"), "Rscript"),
+          c("--vanilla", shQuote(script), shQuote(ready), delay),
+          wait = FALSE, stdout = FALSE, stderr = FALSE)
+  for (i in 1:600) {
+    if (file.exists(ready)) break
+    Sys.sleep(0.05)
+  }
+  sprintf("http://127.0.0.1:%s/slow.png", readLines(ready))
+}
+
+.saveImageTag <- function(address) {
+  sprintf('<image href="%s" x="20" y="20" width="100" height="100"/>', address)
+}

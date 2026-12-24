@@ -789,3 +789,57 @@ test_that("a Chrome that takes 11 seconds to open its port is waited for: the
   expect_identical(getOption("chromote.timeout"), 10)
   expect_length(setdiff(.saveRunningChildren(), before), 0L)
 })
+
+## pedkindraw S120 (backlog item "A PDF or PNG can come out blank"): Chrome's
+## navigate returns before the page has loaded, and two animation frames can
+## pass while it is still loading, so the print or photograph holds only what
+## had arrived: CI's Windows job got a blank PDF of 1,093 bytes (S93, S119).
+## Here the page holds a picture that arrives 3 seconds late. Measured without
+## the wait (macOS, Chrome 157): a PDF of 1,073 bytes with no picture, and a
+## PNG after 1.1 s with no picture.
+test_that("a PDF and a PNG wait for the page to load: a picture that arrives
+           late is in them", {
+  .skipUnlessBrowser()
+  skip_if_not_installed("mockery")
+  dir <- .saveTmp()
+  widget <- .saveFourWidget()
+  for (ending in c("pdf", "png")) {
+    mockery::stub(savePedigreeDiagram, ".recordDiagramSvg",
+                  .saveStubRecording(.saveImageTag(.saveSlowImage(dir, 3))))
+    file <- file.path(dir, paste0("late.", ending))
+    savePedigreeDiagram(widget, file)
+    unlink(file.path(dir, "port"))
+    bytes <- readBin(file, "raw", file.size(file))
+    if (ending == "pdf") {
+      expect_gt(length(grepRaw("/Subtype /Image", bytes, fixed = TRUE,
+                               all = TRUE)), 0L)
+    } else {
+      ## The same page without the picture, photographed the same way.
+      mockery::stub(savePedigreeDiagram, ".recordDiagramSvg",
+                    .saveStubRecording())
+      blank <- file.path(dir, "blank.png")
+      savePedigreeDiagram(widget, blank)
+      expect_false(identical(bytes,
+                             readBin(blank, "raw", file.size(blank))))
+    }
+  }
+})
+
+test_that("a PDF or a PNG of a page that does not finish loading in time stops,
+           and writes no file", {
+  .skipUnlessBrowser()
+  skip_if_not_installed("mockery")
+  withr::local_options(list(pedkindraw.saveTimeout = 8))
+  dir <- .saveTmp()
+  widget <- .saveFourWidget()
+  for (name in c("x.pdf", "x.png")) {
+    mockery::stub(savePedigreeDiagram, ".recordDiagramSvg",
+                  .saveStubRecording(.saveImageTag(.saveSlowImage(dir, 30))))
+    file <- file.path(dir, name)
+    expect_error(savePedigreeDiagram(widget, file),
+                 "did not finish drawing within 8 seconds")
+    expect_false(file.exists(file))
+    unlink(file.path(dir, "port"))
+  }
+  expect_length(list.files(tempdir(), pattern = "^pedkindraw-save-"), 0L)
+})
