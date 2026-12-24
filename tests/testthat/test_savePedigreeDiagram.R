@@ -724,10 +724,12 @@ test_that("a PDF or a PNG that headless Chrome refuses stops with Chrome's
   ## the function passes Chrome's own error on (R/savePedigreeDiagram.R, the
   ## last stop of .renderPicture()). Measured: "paper width is zero or negative"
   ## and "Cannot take screenshot with 0 width." (Chrome 157 on macOS), each in
-  ## chromote's form for an error Chrome answers, "code: <n>\n  message: <text>"
-  ## (chromote 0.5.1, Chromote$send_command()); the test reads that form, not
-  ## Chrome's words, which change between versions. Without the stop, the
-  ## function still stops, later, with jsonlite's "is.raw(input) is not TRUE".
+  ## chromote's form for an error Chrome answers (Chromote$send_command()):
+  ## "code: <n>\n  message: <text>" in chromote 0.5.1, "<text> [<n>]" in 0.6.0
+  ## (pedkindraw S119; renv.lock has 0.5.1, CI installs the newest). The test
+  ## reads either form, not Chrome's words, which change between versions.
+  ## Without the stop, the function still stops, later, with jsonlite's
+  ## "is.raw(input) is not TRUE".
   mockery::stub(savePedigreeDiagram, ".recordDiagramSvg",
                 .saveStubRecording(w = 0, h = 0))
   widget <- .saveFourWidget()
@@ -735,7 +737,7 @@ test_that("a PDF or a PNG that headless Chrome refuses stops with Chrome's
   for (name in c("x.pdf", "x.png")) {
     file <- file.path(dir, name)
     expect_error(savePedigreeDiagram(widget, file),
-                 "^code: -32[0-9]+\n  message: ")
+                 "^code: -32[0-9]+\n  message: | \\[-32[0-9]+\\]")
     expect_false(file.exists(file))
   }
   expect_length(list.files(tempdir(), pattern = "^pedkindraw-save-"), 0L)

@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S119 -- the Chrome-refusal test holds under chromote 0.5.1 and 0.6.0
+- **Change:** `tests/testthat/test_savePedigreeDiagram.R`: the error pattern accepts 0.5.1's `code: <n>` form and 0.6.0's `<text> [<n>]`; comment updated. No package code changed.
+- **Commit/PR:** the fix commit, pushed · **Session:** S119 · **Model:** Claude Sonnet 5.6 · **Verified:** full suite under 0.6.0 and under 0.5.1, each 1,249 tests, 17,469 expectations, 0 failed, 0 warnings, 0 skipped; lint 0 on `R/`; with Chrome's error swallowed in a scratch copy, the test fails under both.
+
 ### 2026-12-23 · [ad hoc] S119 claim: fix the chromote 0.6.0 test failure (in progress)
 - **Change:** session claimed; Mark's pick, "Fix the failing test (Recommended)".
 - **Commit/PR:** the claim commit · **Session:** S119 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
