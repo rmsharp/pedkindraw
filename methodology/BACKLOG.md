@@ -174,14 +174,12 @@ issues).*
 
 ## Ready, small
 
-- [ ] **Can the primate centres' public test data be used here?** (READY, Effort M, a guess; **Mark's pick for the
-      next session**, sent during S121: "see if we can use these test data sets") -- SNPRC, ONPRC and WNPRC keep
-      small test data sets in public repositories: <https://github.com/labkey/snprcEHRModules>,
-      <https://github.com/LabKey/onprcEHRModules>, <https://github.com/LabKey/wnprc-modules> (Mark's description;
-      not yet opened). To find out: which files hold pedigree data (id, sire, dam, sex, birth, death), each
-      repository's and file's licence and whether it allows a copy in a CRAN package, whether the ids are made up or
-      real animals', what pedkindraw's checker and drawing do with them, and what they would add beside the data
-      already in `inst/extdata` and the fixtures.
+- [ ] **A test that checks ONPRC's family** (READY, Effort S; S122, Mark's pick, "Add the test (Recommended)") -- type
+      the 14 animals that `LabKey/onprcEHRModules` (`5cfeec2`) builds in
+      `onprc_ehr/test/src/org/labkey/test/tests/onprc_ehr/AbstractGenericONPRC_EHRTest.java:130` into a pedkindraw test
+      and check the ten kinship and inbreeding values of `ONPRC_EHRTest.java:1319-1345`, with a comment naming the
+      files, commit, Apache 2.0 licence and LabKey Corporation. Copy no file; nothing goes into the package's data.
+      The family and values: `docs/research/pedkindraw-primate-centre-test-data-2026-12.md`.
 
 - [ ] **The drift tool does not watch copied constants** (READY, Effort S) -- `tools/compareWithNprcgenekeepr.R`
       compares only functions assigned at the top level, so `R/sexCodes.R` (a named character vector, R25) is

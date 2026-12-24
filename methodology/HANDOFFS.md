@@ -208,9 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S122
 date: 2026-12-24
-status: pending
-active_task: can the primate centres' public test data be used here? Findings in docs/research/
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: primate centres' public test data assessed; no next task picked; 1.0.1 prepared, not uploaded
+what_was_done: findings document (753fdb9), no data copied; backlog item replaced by the ONPRC family test (Mark's pick)
+next_steps: orient picker among the ONPRC family test, the DOI allowance in CLAUDE.md, the pedtools ideas question; CRAN check page from 2026-12-28; upload 1.0.1 from 2027-01-07
+key_files: docs/research/pedkindraw-primate-centre-test-data-2026-12.md:1; methodology/BACKLOG.md:177; R/checkPedigree.R:16
+gotchas: scratch clones may be gone; ONPRC's four unrecorded parents come from parentage rows; nprcgenekeepr's S1201 covers the same data
+runtime_smoke: docs-only; quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results c41dcb33f1a2 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "S122 close-out and push"
+commit: 753fdb9
 ```
 
 ```handoff

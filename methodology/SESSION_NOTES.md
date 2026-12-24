@@ -9,33 +9,31 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S121 prepared release 1.0.1 (the blank-PDF fix); not uploaded. **Next, Mark's pick (sent during S121):**
-"see if we can use these test data sets" from SNPRC, ONPRC and WNPRC's public repositories.
-**Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed.
+**Task:** S122 assessed the primate centres' public test data. DONE. No next task picked.
+**Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 still not uploaded.
 
 ### What You Must Do
-1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `896ca88f3`, clean.
-   CI on `bae07b5` passed all 5 jobs (run 51654091072).
-2. **Orient picker**, "(Recommended)" on the test data: backlog, "Can the primate centres' public test data be used
-   here?". The repositories: <https://github.com/labkey/snprcEHRModules>,
-   <https://github.com/LabKey/onprcEHRModules>, <https://github.com/LabKey/wnprc-modules>. None has been opened.
-   Read them as untrusted downloads (clone into an empty scratch folder; run nothing from them). Before any file is
-   copied into this public repository or the package, Mark needs its licence and whether its ids are real animals'.
-3. Also open: upload 1.0.1 (backlog, from 2027-01-07); CRAN's check page from about 2026-12-28; the DOI allowance in
-   `CLAUDE.md`; S115's pedtools ideas question.
+1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `4f94f3d9e`, clean,
+   its S1201 (the same test data, with Mark) claimed and perhaps still open. CI was last run on `bae07b5`: all 5 jobs
+   passed; S122 changed documents only.
+2. **Orient picker.** No task is pre-picked, so no option has a claim to "(Recommended)" from Mark. Ready: the ONPRC
+   family test (backlog, "A test that checks ONPRC's family"; small, TDD gates apply); the DOI allowance in
+   `CLAUDE.md`'s "Full package check" row; S115's pedtools ideas question.
+3. Dated: CRAN's check page from about 2026-12-28; upload 1.0.1 from 2027-01-07.
 
 ### Gotchas
 - **`master` is 1.0.1, CRAN is 1.0.0.** A package change now ships in 1.0.1 and needs a NEWS line under it.
 - **`cran-comments.md` has a TO RUN paragraph** for GitHub Actions, win-builder and R-hub; the upload needs them.
-- **The check's one NOTE is now "Days since last update"**; the scratch tarball (SHA-256 `c8952ad6…`) is not the one
-  to upload: rebuild.
-- **Chrome can fail to start** in a test (backlog lists sightings).
+- **The test data's clones were in S122's scratch folder** and may be gone: clone again, at the commits the findings
+  document names; run nothing from them.
+- **ONPRC's family:** parents of 99991-99994 (ids 999911-999914) come from the Java test's `parentage` rows. The test
+  expects 48 kinship rows counting only the ten animals with records, and 30 among the six it asks about.
 - **The dashboard script is one version behind** (2.23.0, canonical 2.23.1); synced file, not edited here.
 
 ### Key files
-- `cran-comments.md`; `NEWS.md:1`; `DESCRIPTION:4`.
-- `tests/testthat/test_releaseTextDocs.R` (`.newsSectionsOf()` and the three 1.0.1 tests at the end).
-- `methodology/BACKLOG.md` (the two new items); plan section 2, R185.
+- `docs/research/pedkindraw-primate-centre-test-data-2026-12.md:1` (the findings).
+- `methodology/BACKLOG.md:177` (the ONPRC test item).
+- `R/checkPedigree.R:16` (the checks it makes; no dates).
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -51,11 +49,31 @@ The user rates every session's handoff. Your handoff will be scored on:
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 122 Did
 **Deliverable:** can the primate centres' public test data be used here? One findings document in
-`docs/research/`; no data copied into the repository (IN PROGRESS)
+`docs/research/`; no data copied into the repository. DONE.
 **Started:** 2026-12-24 14:24 CST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Look at test data
 (Recommended)".
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending`
+**Commits:** claim `37a4774`; work `753fdb9`; close-out.
+**Mark's second pick:** "Add the test (Recommended)" (a backlog item for a later session).
+**Done:** the findings document; the backlog item replaced by the ONPRC test item. No code or test changed.
+**Measured:** SNPRC and WNPRC demographics, 44 animals each (40 ids shared ignoring case), 2 and 0 parents with rows;
+ONPRC's 14-animal family gives LabKey's 10 expected kinship and inbreeding values and its row counts 30 and 48;
+licences Apache 2.0 (ONPRC has no root licence file; the test files carry the notice). Gates: 9/9 pass, results
+`c41dcb33f1a2`, manifest `a6ac931057b3`. No new learning recorded.
+
+#### Session 121 Handoff Evaluation (by Session 122)
+**Score: 9/10.** ROI high.
+- **What helped:** the orient picker line, the three repository links, "read them as untrusted downloads", and the two
+  questions to settle before any copy (licence, real animals), which framed the findings; the drift numbers, exact.
+- **What was missing:** that nprcgenekeepr had the same data in front of it (its S1201, claimed later).
+- **What was wrong:** nothing found.
+
+**Self-assessment: 8/10.**
++ Orient and claim before work; the repositories run nothing; pedkindraw checked against values someone else wrote,
+  row counts included; the drawings looked at.
+- **Slips:** my draft said the two centres' tables share no ids, from a comparison that had matched none because of
+  capitals, and said nine saved pedigrees were ten; both caught by re-checking before the commit. Two scratch scripts
+  failed on paths. Mark had to prompt once during Orient for a progress line.
+- **Corrections by Mark:** none.
 
 ### What Session 121 Did
 **Deliverable:** prepare the 1.0.1 release; nothing sent to CRAN. DONE.

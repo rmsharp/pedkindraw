@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-24 · [ad hoc] S122 close-out and push
+- **Change:** backlog (the assessment item out, the ONPRC family test in), the handoff; then `master` pushed with the skip marker.
+- **Commit/PR:** the close-out commit · **Session:** S122 · **Model:** Claude Sonnet 5.6 · **Verified:** gates 9/9, in the receipt.
+
 ### 2026-12-24 · [BL-centre-test-data] S122 -- the primate centres' public test data, assessed
 - **Change:** `docs/research/pedkindraw-primate-centre-test-data-2026-12.md`; no data copied into the repository.
 - **Commit/PR:** the work commit · **Session:** S122 · **Model:** Claude Sonnet 5.6 · **Verified:** ONPRC's ten expected kinship and inbreeding values reproduced.
