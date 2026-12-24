@@ -36,6 +36,14 @@
   unname(split(lines, cumsum(startsWith(lines, "# "))))
 }
 
+## The NEWS.md section or sections whose heading is a version's, as a release
+## writes it: none when NEWS has no such release.
+.newsSectionsOf <- function(version) {
+  Filter(function(section) {
+    identical(section[[1L]], paste("# pedkindraw", version))
+  }, .newsSections())
+}
+
 ## NEWS.md's first section.
 .firstNewsSection <- function() .newsSections()[[1L]]
 
@@ -82,9 +90,7 @@ test_that("a release's NEWS and README do not say it is not on CRAN", {
 ## read by its heading: a later release need not have a Documentation section.
 test_that("1.0.0's NEWS Documentation section names the README, the vignettes
   and the website", {
-  first <- Filter(function(section) {
-    identical(section[[1L]], "# pedkindraw 1.0.0")
-  }, .newsSections())
+  first <- .newsSectionsOf("1.0.0")
   expect_length(first, 1L)
   section <- .docsSection(paste(first[[1L]], collapse = "\n"),
                           "Documentation")
@@ -141,9 +147,7 @@ test_that("the version is 1.0.1 or later", {
 })
 
 test_that("NEWS.md's 1.0.1 section names the blank saved picture's fix", {
-  patch <- Filter(function(section) {
-    identical(section[[1L]], "# pedkindraw 1.0.1")
-  }, .newsSections())
+  patch <- .newsSectionsOf("1.0.1")
   expect_length(patch, 1L)
   .docsSay(.docsFlat(paste(unlist(patch), collapse = "\n")),
            c("savePedigreeDiagram()", ".pdf", ".png", "blank"), "NEWS.md")
