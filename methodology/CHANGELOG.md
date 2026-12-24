@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-24 · [BL-centre-test-data] S122 -- the primate centres' public test data, assessed
+- **Change:** `docs/research/pedkindraw-primate-centre-test-data-2026-12.md`; no data copied into the repository.
+- **Commit/PR:** the work commit · **Session:** S122 · **Model:** Claude Sonnet 5.6 · **Verified:** ONPRC's ten expected kinship and inbreeding values reproduced.
+
 ### 2026-12-24 · [ad hoc] S122 claim: the primate centres' public test data (in progress)
 - **Change:** session claimed; Mark's pick, "Look at test data (Recommended)".
 - **Commit/PR:** the claim commit · **Session:** S122 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
