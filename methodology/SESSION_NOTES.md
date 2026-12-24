@@ -50,6 +50,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 119 Did
+**Deliverable:** fix the test that fails on CI under chromote 0.6.0 (`tests/testthat/test_savePedigreeDiagram.R:737`) (IN PROGRESS)
+**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix the failing test (Recommended)".
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` — the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 118 Did
 **Deliverable:** rerun the two failed GitHub runs on `fe6d455` and check the jobs and the website. DONE; the check
 run failed again, for a new reason.

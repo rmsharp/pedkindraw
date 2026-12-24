@@ -206,6 +206,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 <!-- Receipts go below, newest on top. Delete the seed-sentinel line above when you add the first one. -->
 
 ```handoff
+session: S119
+date: 2026-12-23
+status: pending
+active_task: fix the chromote 0.6.0 test failure on CI
+```
+
+```handoff
 session: S118
 date: 2026-12-23
 status: complete
