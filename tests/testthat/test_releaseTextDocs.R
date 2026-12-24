@@ -8,7 +8,9 @@
 ## README and NEWS of the release it holds, so neither may say the package is
 ## not on CRAN. Since CRAN published 1.0.0 (2026-12-23; plan Phase 17q,
 ## pedkindraw S116) the README offers CRAN's copy first and shows the badges
-## Mark picked (the plan's D10). The documents are read from the source tree with
+## Mark picked (the plan's D10). 1.0.1 (pedkindraw S121) is the first release
+## after it: the fix for a blank saved picture, its notes to CRAN those of an
+## update. The documents are read from the source tree with
 ## helper-docs.R's helpers, and the tests skip without it (R CMD check runs
 ## them from a folder with no DESCRIPTION, NEWS.md or README).
 
@@ -76,9 +78,15 @@ test_that("a release's NEWS and README do not say it is not on CRAN", {
 ## The README has an item of its own, one whose first words are "the README"
 ## after NEWS's "New: " or none: the US spelling item names the README among
 ## the documents it covers ("The help pages, vignettes, README and NEWS").
-test_that("NEWS's Documentation section names the README, the vignettes and
-  the website", {
-  section <- .docsSection(paste(.releasedNewsSection(), collapse = "\n"),
+## The documentation was written for the first release, so its NEWS section is
+## read by its heading: a later release need not have a Documentation section.
+test_that("1.0.0's NEWS Documentation section names the README, the vignettes
+  and the website", {
+  first <- Filter(function(section) {
+    identical(section[[1L]], "# pedkindraw 1.0.0")
+  }, .newsSections())
+  expect_length(first, 1L)
+  section <- .docsSection(paste(first[[1L]], collapse = "\n"),
                           "Documentation")
   items <- grep("^\\* ", strsplit(section, "\n", fixed = TRUE)[[1L]],
                 value = TRUE)
@@ -126,4 +134,27 @@ test_that("the README shows the eight badges, each with its link", {
                readme)
     }
   }
+})
+
+test_that("the version is 1.0.1 or later", {
+  expect_true(package_version(.releaseVersion()) >= "1.0.1")
+})
+
+test_that("NEWS.md's 1.0.1 section names the blank saved picture's fix", {
+  patch <- Filter(function(section) {
+    identical(section[[1L]], "# pedkindraw 1.0.1")
+  }, .newsSections())
+  expect_length(patch, 1L)
+  .docsSay(.docsFlat(paste(unlist(patch), collapse = "\n")),
+           c("savePedigreeDiagram()", ".pdf", ".png", "blank"), "NEWS.md")
+})
+
+## The notes pasted into CRAN's upload form: CRAN holds 1.0.0, so no later
+## release is new to it.
+test_that("cran-comments.md is about the newest release, an update", {
+  version <- sub("^# pedkindraw ", "", .releasedNewsSection()[[1L]])
+  comments <- .docsFlat(.docsText("cran-comments.md"))
+  .docsSay(comments, version, "cran-comments.md")
+  expect_false(grepl("new (submission|package)", comments, ignore.case = TRUE),
+               label = "cran-comments.md calls the package new")
 })
