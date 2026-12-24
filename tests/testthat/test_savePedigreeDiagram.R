@@ -808,7 +808,6 @@ test_that("a PDF and a PNG wait for the page to load: a picture that arrives
                   .saveStubRecording(.saveImageTag(.saveSlowImage(dir, 3))))
     file <- file.path(dir, paste0("late.", ending))
     savePedigreeDiagram(widget, file)
-    unlink(file.path(dir, "port"))
     bytes <- readBin(file, "raw", file.size(file))
     if (ending == "pdf") {
       expect_gt(length(grepRaw("/Subtype /Image", bytes, fixed = TRUE,
@@ -839,7 +838,6 @@ test_that("a PDF or a PNG of a page that does not finish loading in time stops,
     expect_error(savePedigreeDiagram(widget, file),
                  "did not finish drawing within 8 seconds")
     expect_false(file.exists(file))
-    unlink(file.path(dir, "port"))
   }
   expect_length(list.files(tempdir(), pattern = "^pedkindraw-save-"), 0L)
 })

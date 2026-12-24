@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S120 REFACTOR -- the late-picture server looks after its own port file; master pushed
+- **Change:** `.saveSlowImage()` writes its port to a new file each call and says so if the server does not start; the helper's header names it; the two tests no longer delete the file. Then `master` pushed, so CI runs on the fix.
+- **Commit/PR:** the REFACTOR commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** `test_savePedigreeDiagram.R`, 39 tests, 247 expectations, 0 failed, 0 errors, 0 warnings, 0 skipped.
+
 ### 2026-12-23 · [ad hoc] S120 GREEN -- savePedigreeDiagram() waits for the page to load before a PDF or PNG
 - **Change:** `.renderPicture()` waits for the load event, then its two animation frames; its comment and `NEWS.md` say so.
 - **Commit/PR:** the GREEN commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** full suite, 1,251 tests, 0 failed, 0 errors, 0 warnings (the first run had 1 error, Chrome's port not open after 60 s at the recording's start; it did not recur); lint 0; documentation unchanged; `R CMD check --as-cran` 1 allowed NOTE.

@@ -11,7 +11,8 @@
 ## in headless Chrome as docs/planning/picture-files-plan.md section 11's
 ## measures ran it; (pedkindraw S93) a stand-in Chrome whose port opens late;
 ## and (pedkindraw S105) the reader of a browser's processes for the tests of
-## .closeChrome().
+## .closeChrome(); and (pedkindraw S120) a web server that delivers a picture
+## late, for the tests of a PDF's or PNG's wait for the page to load.
 ##
 ## The comparison (section 11, "Method"): the live widget is photographed over
 ## the box of its two canvases, its select box, button and labels hidden; the
@@ -611,7 +612,8 @@
 ## after its answer, or after 120 seconds with no request.
 .saveSlowImage <- function(dir, delay) {
   script <- file.path(dir, "server.R")
-  ready <- file.path(dir, "port")
+  ## The server writes its port here; a name of its own for each call.
+  ready <- tempfile("port-", tmpdir = dir)
   writeLines(c(
     "args <- commandArgs(trailingOnly = TRUE)",
     "picture <- tempfile(fileext = '.png')",
@@ -641,6 +643,9 @@
   for (i in 1:600) {
     if (file.exists(ready)) break
     Sys.sleep(0.05)
+  }
+  if (!file.exists(ready)) {
+    stop(".saveSlowImage(): the web server did not start within 30 seconds.")
   }
   sprintf("http://127.0.0.1:%s/slow.png", readLines(ready))
 }
