@@ -131,6 +131,7 @@ session each unless marked. They follow the copy slices.
   gate, the cross-platform runs, Mark's submission, and the steps after acceptance.
   **pedkindraw 1.0.0 is on CRAN (2026-12-23).** 17q is done (S116: tag and GitHub release `v1.0.0`, the development
   version, the README's CRAN install and badges); CRAN's check page is still to be read in full.
+  1.0.1, the blank-PDF fix, is prepared on `master` and not uploaded (S121, R185; CRAN reopens 2027-01-07).
 - **nprcgenekeepr uses pedkindraw (decided S41, R98-R101):** in sessions Mark starts there, nprcgenekeepr fixes two
   faults found in S41 (N1: its kinship simulation's stale generations, its `smallPed` dataset's generations), names
   its calls to the four functions whose argument order pedkindraw changed (N2), and after CRAN accepts pedkindraw

@@ -29,6 +29,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-24 · [ad hoc] S121 close-out and push
+- **Change:** ruling R185, backlog (the upload item; Mark's next task, the primate centres' test data), roadmap, the handoff; then `master` pushed with the skip marker.
+- **Commit/PR:** the close-out commit · **Session:** S121 · **Model:** Claude Sonnet 5.6 · **Verified:** the gate run in the receipt.
+
+### 2026-12-24 · [BL-release-1.0.1] S121 -- release 1.0.1 prepared, not uploaded; `master` pushed
+- **Change:** version 1.0.1, NEWS's heading, `cran-comments.md` as an update, three release tests and one repointed; `master` pushed through `bae07b5` without the skip marker (CI runs).
+- **Commit/PR:** `79a265e`, `9f00b89`, `bae07b5` and the commits between · **Session:** S121 · **Model:** Claude Sonnet 5.6 · **Verified:** `R CMD check --as-cran` 1 NOTE; full suite 0 failed; fidelity 600/600.
+
 ### 2026-12-24 · [ad hoc] S121 claim: prepare the 1.0.1 release (in progress)
 - **Change:** session claimed; Mark's pick, "Prepare 1.0.1 (Recommended)".
 - **Commit/PR:** the claim commit · **Session:** S121 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.

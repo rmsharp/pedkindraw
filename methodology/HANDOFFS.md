@@ -208,8 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S121
 date: 2026-12-24
-status: pending
-active_task: prepare the 1.0.1 release (the blank-PDF fix); nothing sent to CRAN
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: 1.0.1 prepared on master, not uploaded; next is Mark's pick, the primate centres' public test data
+what_was_done: version 1.0.1, NEWS, cran-comments as an update, three release tests (claim f70c2e2, RED 79a265e, GREEN 9f00b89, REFACTOR bae07b5)
+next_steps: orient picker - the three LabKey repositories' test data (BACKLOG.md, "Can the primate centres' public test data be used here?"); 1.0.1 upload from 2027-01-07; CRAN's check page from about 2026-12-28
+key_files: cran-comments.md:1, NEWS.md:1, DESCRIPTION:4, tests/testthat/test_releaseTextDocs.R:41, tests/testthat/test_releaseTextDocs.R:145, methodology/BACKLOG.md:172
+gotchas: master is 1.0.1 and CRAN 1.0.0; cran-comments.md has a TO RUN paragraph; rebuild the tarball before upload; licence and real-animal ids before copying any centre's data
+runtime_smoke: 1.0.1 tarball built and checked (1 NOTE); CI run 51654091072 on bae07b5, all 5 jobs passed, pkgdown passed. quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results ae3a3a5c1c83 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "2026-12-24 · [ad hoc] S121 close-out and push"
+commit: bae07b5
 ```
 
 ```handoff

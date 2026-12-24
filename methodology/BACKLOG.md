@@ -163,10 +163,14 @@ issues).*
       the fidelity results with nprcgenekeepr (600 of 600) and the `DIVERGENCE.md` rows; it needs a ruling and
       a plan with pictures first.
 
-- [ ] **Release 1.0.1 with the blank-PDF fix** (DECISION NEEDED; found S120) -- 1.0.0 on CRAN can write a blank or
-      partly drawn `.pdf` or `.png` with no error when the picture is slow to load; `master` has the fix
-      (`5b357f3`, in `NEWS.md`). CRAN takes no submissions until 2027-01-07. Choices: a small release then, or
-      wait and release with later changes.
+- [ ] **Upload 1.0.1 to CRAN** (DECISION NEEDED, from 2027-01-07; prepared S121, R185) -- 1.0.0 on CRAN can write
+      a blank or partly drawn `.pdf` or `.png` with no error. `master` is at 1.0.1 with NEWS and `cran-comments.md`;
+      the local check read 1 NOTE (days since last update). **Left:** read CRAN's check page for 1.0.0 (item below);
+      rebuild the tarball from the commit to be uploaded; GitHub Actions, win-builder (three) and R-hub on it
+      (`docs/planning/cran-submission-runbook.md` names the 1.0.0 file: change the name); fill `cran-comments.md`'s
+      TO RUN lines; Mark uploads; after acceptance tag `v1.0.1`, the GitHub release, `1.0.1.9000` and NEWS's
+      development heading (as 17q). Until then any package change on `master` ships in 1.0.1, so it needs a NEWS line
+      under that heading. The website says 1.0.1 while CRAN gives 1.0.0.
 
 ## Ready, small
 

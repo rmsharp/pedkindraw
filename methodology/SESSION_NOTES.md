@@ -9,36 +9,33 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S120 fixed the blank or partly drawn PDF/PNG from `savePedigreeDiagram()`. CI is green on all 5 jobs
-(run 51520317521, attempt 2). No work in progress.
+**Task:** S121 prepared release 1.0.1 (the blank-PDF fix); not uploaded. **Next, Mark's pick (sent during S121):**
+"see if we can use these test data sets" from SNPRC, ONPRC and WNPRC's public repositories.
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed.
-**Priority:** Mark's pick; whether to release the fix as 1.0.1 is the one that reaches users.
 
 ### What You Must Do
 1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `896ca88f3`, clean.
-2. **Orient picker:**
-   - release 1.0.1 (`methodology/BACKLOG.md`, "Release 1.0.1 with the blank-PDF fix"; CRAN closed until
-     2027-01-07, so this session or later can only prepare it);
-   - delete the DOI allowance in `CLAUDE.md`'s "Full package check" row (the link returned 200 on 2026-12-23);
-   - CRAN's check page, from about 2026-12-28 (backlog, "Read CRAN's check page for 1.0.0").
-3. S115's question on the pedtools ideas (K3, KM1 recommended) is still unanswered.
+   CI on `bae07b5` passed all 5 jobs (run 51654091072).
+2. **Orient picker**, "(Recommended)" on the test data: backlog, "Can the primate centres' public test data be used
+   here?". The repositories: <https://github.com/labkey/snprcEHRModules>,
+   <https://github.com/LabKey/onprcEHRModules>, <https://github.com/LabKey/wnprc-modules>. None has been opened.
+   Read them as untrusted downloads (clone into an empty scratch folder; run nothing from them). Before any file is
+   copied into this public repository or the package, Mark needs its licence and whether its ids are real animals'.
+3. Also open: upload 1.0.1 (backlog, from 2027-01-07); CRAN's check page from about 2026-12-28; the DOI allowance in
+   `CLAUDE.md`; S115's pedtools ideas question.
 
 ### Gotchas
-- **Chrome can fail to start** in a test, on CI or on this Mac under load ("port not open after 60 seconds", or a
-  launch count one too high at `test_savePedigreeDiagram.R:788`): read the log; the backlog item lists each sighting.
-- **The new tests start an R process as a web server** (`.saveSlowImage()`); it ends after its one answer, or after
-  120 s with no request.
-- **The blank PDF's cause was reproduced here with late data, not observed on CI's Windows job itself.** If that job
-  writes a blank PDF again, the cause is something else.
-- **CI installs the newest chromote (0.6.0); `renv.lock` has 0.5.1** (Learning 22).
-- **CI's check takes about 25-40 min; a local full suite about 12.**
+- **`master` is 1.0.1, CRAN is 1.0.0.** A package change now ships in 1.0.1 and needs a NEWS line under it.
+- **`cran-comments.md` has a TO RUN paragraph** for GitHub Actions, win-builder and R-hub; the upload needs them.
+- **The check's one NOTE is now "Days since last update"**; the scratch tarball (SHA-256 `c8952ad6…`) is not the one
+  to upload: rebuild.
+- **Chrome can fail to start** in a test (backlog lists sightings).
 - **The dashboard script is one version behind** (2.23.0, canonical 2.23.1); synced file, not edited here.
 
 ### Key files
-- `R/savePedigreeDiagram.R:302` (`.renderPicture()`), `:324` (navigate), `:325` (the wait for load).
-- `tests/testthat/test_savePedigreeDiagram.R:800` (the two new tests); `helper-savePedigreeDiagram.R:613`
-  (the server).
-- `methodology/BACKLOG.md`; `CLAUDE.md` (Learning 23).
+- `cran-comments.md`; `NEWS.md:1`; `DESCRIPTION:4`.
+- `tests/testthat/test_releaseTextDocs.R` (`.newsSectionsOf()` and the three 1.0.1 tests at the end).
+- `methodology/BACKLOG.md` (the two new items); plan section 2, R185.
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -53,10 +50,33 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 121 Did
-**Deliverable:** prepare the 1.0.1 release (the blank-PDF fix); nothing sent to CRAN (IN PROGRESS)
-**Started:** 2026-12-24 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Prepare 1.0.1 (Recommended)".
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` — the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable:** prepare the 1.0.1 release; nothing sent to CRAN. DONE.
+**Started:** 2026-12-24 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Prepare 1.0.1 (Recommended)";
+PRE-RED→RED "Yes, write the tests"; RED→GREEN "Yes, prepare 1.0.1"; REFACTOR "Yes, tidy the test".
+**Commits:** claim `f70c2e2`; RED `79a265e`; backlog note and GREEN, then `9f00b89`; REFACTOR `bae07b5` (pushed);
+close-out.
+**Done:** version 1.0.1, NEWS's heading, `cran-comments.md` as an update; three tests, one repointed at 1.0.0's NEWS
+section; no package code changed.
+**Measured:** `R CMD check --as-cran` 1 NOTE (days since last update: 1), its tests `FAIL 0 | WARN 0 | SKIP 29 |
+PASS 2719`; full suite 113 files, 1,254 tests, 17,484 expectations, 0 failed, errors, skipped or warnings; lint 0;
+spelling 0; documentation unchanged; drift 91 / 23 / 0; fidelity 600 of 600, kinship difference 0; CRAN lists no
+reverse dependency. Saving PDF and PNG, 1.0.0 against 1.0.1 (rhesus375 and 300 animals, 1 warm-up and 5 runs each):
+medians within 2.1%, inside the runs' spread. Not run: the depends-only check, coverage (no R code changed),
+win-builder, R-hub.
+CI run 51654091072: all 5 jobs passed; pkgdown passed. Gates 9/9 (results `ae3a3a5c1c83`). No new learning recorded.
+
+#### Session 120 Handoff Evaluation (by Session 121)
+**Score: 9/10.** ROI high.
+- **What helped:** the orient picker list, the backlog item with CRAN's reopening date and fix commit, the drift
+  numbers, all exact.
+- **What was missing:** nothing that cost time beyond measuring which test a version bump breaks.
+- **What was wrong:** nothing found.
+
+**Self-assessment: 8/10.**
++ Orient and claim before work; the bump tried in a scratch copy before RED; tests seen to fail; save times measured.
+- **Slips:** my first scratch run failed on renv's bootstrap and was rerun with `--vanilla`; Mark had to prompt once
+  during Orient for a progress line.
+- **Corrections by Mark:** none.
 
 ### What Session 120 Did
 **Deliverable:** fix the blank PDF `savePedigreeDiagram()` can write with no error. DONE; CI green.
