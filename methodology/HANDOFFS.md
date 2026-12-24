@@ -206,6 +206,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 <!-- Receipts go below, newest on top. Delete the seed-sentinel line above when you add the first one. -->
 
 ```handoff
+session: S120
+date: 2026-12-23
+status: pending
+active_task: fix the blank PDF savePedigreeDiagram() can write with no error
+```
+
+```handoff
 session: S119
 date: 2026-12-23
 status: complete

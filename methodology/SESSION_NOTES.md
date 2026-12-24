@@ -51,6 +51,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 120 Did
+**Deliverable:** fix the blank PDF `savePedigreeDiagram()` can write with no error (`methodology/BACKLOG.md:239`) (IN PROGRESS)
+**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix blank pictures (Recommended)".
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` — the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 119 Did
 **Deliverable:** fix the test that failed on CI under chromote 0.6.0. DONE; CI green.
 **Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Fix the failing test (Recommended)";

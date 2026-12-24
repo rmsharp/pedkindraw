@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S120 claim: fix the blank PDF (in progress)
+- **Change:** session claimed; Mark's pick, "Fix blank pictures (Recommended)".
+- **Commit/PR:** the claim commit · **Session:** S120 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
+
 ### 2026-12-23 · [ad hoc] S119 close-out and push
 - **Change:** the handoff for S120; the fixed backlog item removed; the blank-PDF item and the CRAN check-page item updated; Learning 22 extended; then `master` pushed with the skip marker (no CI run).
 - **Commit/PR:** the close-out commit · **Session:** S119 · **Model:** Claude Sonnet 5.6 · **Verified:** `git rev-list --left-right --count origin/master...HEAD` after the push, reported in the session.
