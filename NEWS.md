@@ -1,5 +1,10 @@
 # pedkindraw 1.0.0.9000 (development version)
 
+* `savePedigreeDiagram()` waits for the picture to load before it writes a
+  `.pdf` or `.png` file. In 1.0.0 it could, without an error, write a blank
+  file or one with part of the drawing missing when the computer was slow to
+  load it.
+
 # pedkindraw 1.0.0
 
 The first release. About half of its code is in files copied from

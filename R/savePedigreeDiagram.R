@@ -279,9 +279,11 @@ savePedigreeDiagram <- function(diagram, file, width = NULL, height = NULL,
 #'
 #' Writes \code{recorded$svg} to a folder of its own, opens it in a headless
 #' Chrome of its own (started with LCD text off, so that a PNG's text has no
-#' colored edges on Linux and Windows), waits until the page is painted (two
-#' animation frames: a print right after the load event can come out without
-#' the shapes and ids), and writes the page: \code{Page.printToPDF} with the
+#' colored edges on Linux and Windows), waits until the page has loaded
+#' (\code{Page.navigate} answers before that, and a print then holds only what
+#' has arrived: pedkindraw S120) and is painted (two animation frames: a print
+#' right after the load event can come out without the shapes and ids), and
+#' writes the page: \code{Page.printToPDF} with the
 #' paper the page's size and no margins, or \code{Page.captureScreenshot}
 #' clipped to the page at \code{dpi / 96} times its size. The browser and the
 #' folder are gone on every way out, and the file is written only when the
@@ -321,8 +323,11 @@ savePedigreeDiagram <- function(diagram, file, width = NULL, height = NULL,
   answer <- tryCatch({
     session$Page$navigate(paste0("file://", picture), timeout_ = left())
     session$Runtime$evaluate(
-      paste0("new Promise(function (done) { requestAnimationFrame(",
-             "function () { requestAnimationFrame(done); }); })"),
+      paste0("new Promise(function (done) { function paint() { ",
+             "requestAnimationFrame(function () { ",
+             "requestAnimationFrame(done); }); } ",
+             "if (document.readyState === 'complete') { paint(); } ",
+             "else { window.addEventListener('load', paint); } })"),
       awaitPromise = TRUE, timeout_ = left()
     )
     if (identical(ending, "pdf")) {
