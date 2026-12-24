@@ -1,6 +1,6 @@
 # Changelog
 
-## pedkindraw 1.0.0.9000 (development version)
+## pedkindraw 1.0.1
 
 - [`savePedigreeDiagram()`](https://rmsharp.github.io/pedkindraw/reference/savePedigreeDiagram.md)
   waits for the picture to load before it writes a `.pdf` or `.png`
