@@ -2,6 +2,12 @@
 
 ## pedkindraw 1.0.0.9000 (development version)
 
+- [`savePedigreeDiagram()`](https://rmsharp.github.io/pedkindraw/reference/savePedigreeDiagram.md)
+  waits for the picture to load before it writes a `.pdf` or `.png`
+  file. In 1.0.0 it could, without an error, write a blank file or one
+  with part of the drawing missing when the computer was slow to load
+  it.
+
 ## pedkindraw 1.0.0
 
 CRAN release: 2026-12-23
