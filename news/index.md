@@ -4,6 +4,8 @@
 
 ## pedkindraw 1.0.0
 
+CRAN release: 2026-12-23
+
 The first release. About half of its code is in files copied from
 nprcgenekeepr at nprcgenekeepr’s commit `baef1e12c`
 ([`drawPedigreeDiagram()`](https://rmsharp.github.io/pedkindraw/reference/drawPedigreeDiagram.md)’s
