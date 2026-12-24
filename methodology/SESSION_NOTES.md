@@ -53,6 +53,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 118 Did
+**Deliverable:** rerun the two failed GitHub runs on `fe6d455` (R-CMD-check 51459366173, pkgdown 51459366233) and check the jobs and the website (IN PROGRESS)
+**Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Rerun them (Recommended)".
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` — the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 117 Did
 **Deliverable:** the lapsed NOTE exception replaced (`CLAUDE.md`'s "Full package check" row). DONE.
 **Started:** 2026-12-23 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Update the note rule (Recommended)";

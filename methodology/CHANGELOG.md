@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-23 · [ad hoc] S118 claim: rerun the failed CI and website runs (in progress)
+- **Change:** session claimed; Mark's pick, "Rerun them (Recommended)".
+- **Commit/PR:** the claim commit · **Session:** S118 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
+
 ### 2026-12-23 · [ad hoc] S117 close-out and push
 - **Change:** the handoff for S118, Learning 17 extended, the CI-rerun backlog item marked ready; then `master` pushed to GitHub with the skip marker (no CI run).
 - **Commit/PR:** the close-out commit · **Session:** S117 · **Model:** Claude Sonnet 5.6 · **Verified:** `git rev-list --left-right --count origin/master...HEAD` after the push, reported in the session.
