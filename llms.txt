@@ -24,7 +24,14 @@ limits](https://rmsharp.github.io/pedkindraw/articles/speed.html).
 
 ## Installation
 
-Install the development version from GitHub:
+Install pedkindraw from CRAN:
+
+``` r
+
+install.packages("pedkindraw")
+```
+
+Or install the development version from GitHub:
 
 ``` r
 
