@@ -170,6 +170,15 @@ issues).*
 
 ## Ready, small
 
+- [ ] **Can the primate centres' public test data be used here?** (READY, Effort M, a guess; **Mark's pick for the
+      next session**, sent during S121: "see if we can use these test data sets") -- SNPRC, ONPRC and WNPRC keep
+      small test data sets in public repositories: <https://github.com/labkey/snprcEHRModules>,
+      <https://github.com/LabKey/onprcEHRModules>, <https://github.com/LabKey/wnprc-modules> (Mark's description;
+      not yet opened). To find out: which files hold pedigree data (id, sire, dam, sex, birth, death), each
+      repository's and file's licence and whether it allows a copy in a CRAN package, whether the ids are made up or
+      real animals', what pedkindraw's checker and drawing do with them, and what they would add beside the data
+      already in `inst/extdata` and the fixtures.
+
 - [ ] **The drift tool does not watch copied constants** (READY, Effort S) -- `tools/compareWithNprcgenekeepr.R`
       compares only functions assigned at the top level, so `R/sexCodes.R` (a named character vector, R25) is
       copied but unwatched: it reports "21 copied functions in 21 files" with 22 copied files (S7). The results
