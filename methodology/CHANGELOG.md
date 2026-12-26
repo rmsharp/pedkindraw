@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-25 · [BL-onprc-family-test] S123 RED -- a test that checks ONPRC's family
+- **Change:** `tests/testthat/test_kinshipOnprcFamily.R`: the 14 animals and ten expected values of LabKey's test files (`5cfeec2`, Apache 2.0, credited). No package code; no file copied.
+- **Commit/PR:** the test commit · **Session:** S123 · **Model:** Claude Sonnet 5.6 · **Verified:** passes on the code; fails on two deliberately broken copies of `kinship()`.
+
 ### 2026-12-25 · [ad hoc] S123 claim: a test that checks ONPRC's family (in progress)
 - **Change:** session claimed; Mark's pick, "Add the ONPRC family test".
 - **Commit/PR:** the claim commit · **Session:** S123 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
