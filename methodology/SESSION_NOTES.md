@@ -47,6 +47,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 123 Did
+**Deliverable:** a test that checks ONPRC's family (backlog, "A test that checks ONPRC's family") (IN PROGRESS)
+**Started:** 2026-12-25 21:29 CST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Add the ONPRC family test".
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 122 Did
 **Deliverable:** can the primate centres' public test data be used here? One findings document in
 `docs/research/`; no data copied into the repository. DONE.
