@@ -174,13 +174,6 @@ issues).*
 
 ## Ready, small
 
-- [ ] **A test that checks ONPRC's family** (READY, Effort S; S122, Mark's pick, "Add the test (Recommended)") -- type
-      the 14 animals that `LabKey/onprcEHRModules` (`5cfeec2`) builds in
-      `onprc_ehr/test/src/org/labkey/test/tests/onprc_ehr/AbstractGenericONPRC_EHRTest.java:130` into a pedkindraw test
-      and check the ten kinship and inbreeding values of `ONPRC_EHRTest.java:1319-1345`, with a comment naming the
-      files, commit, Apache 2.0 licence and LabKey Corporation. Copy no file; nothing goes into the package's data.
-      The family and values: `docs/research/pedkindraw-primate-centre-test-data-2026-12.md`.
-
 - [ ] **The drift tool does not watch copied constants** (READY, Effort S) -- `tools/compareWithNprcgenekeepr.R`
       compares only functions assigned at the top level, so `R/sexCodes.R` (a named character vector, R25) is
       copied but unwatched: it reports "21 copied functions in 21 files" with 22 copied files (S7). The results

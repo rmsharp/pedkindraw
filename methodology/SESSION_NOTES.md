@@ -9,31 +9,32 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S122 assessed the primate centres' public test data. DONE. No next task picked.
+**Task:** S123 added the ONPRC family test. DONE; CI green. No next task picked.
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 still not uploaded.
 
 ### What You Must Do
-1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `4f94f3d9e`, clean,
-   its S1201 (the same test data, with Mark) claimed and perhaps still open. CI was last run on `bae07b5`: all 5 jobs
-   passed; S122 changed documents only.
-2. **Orient picker.** No task is pre-picked, so no option has a claim to "(Recommended)" from Mark. Ready: the ONPRC
-   family test (backlog, "A test that checks ONPRC's family"; small, TDD gates apply); the DOI allowance in
-   `CLAUDE.md`'s "Full package check" row; S115's pedtools ideas question.
+1. Orient; drift tool (expect **91 functions, 23 differ, 0 without a row**); nprcgenekeepr was `52d2f4463`, clean: its
+   S1202 planned its switch to pedkindraw (`docs/planning/pedkindraw-switch-plan.md` there). CI was last run on
+   `3a32e08`: all 5 jobs and pkgdown passed.
+2. **Orient picker.** No task is pre-picked, so no option has a claim to "(Recommended)" from Mark. Offered to Mark
+   in S123 and not taken: the DOI allowance in `CLAUDE.md`'s "Full package check" row; S115's pedtools ideas; the
+   backlog's N3 item, which does not yet point to nprcgenekeepr's switch plan.
 3. Dated: CRAN's check page from about 2026-12-28; upload 1.0.1 from 2027-01-07.
 
 ### Gotchas
-- **`master` is 1.0.1, CRAN is 1.0.0.** A package change now ships in 1.0.1 and needs a NEWS line under it.
-- **`cran-comments.md` has a TO RUN paragraph** for GitHub Actions, win-builder and R-hub; the upload needs them.
-- **The test data's clones were in S122's scratch folder** and may be gone: clone again, at the commits the findings
-  document names; run nothing from them.
-- **ONPRC's family:** parents of 99991-99994 (ids 999911-999914) come from the Java test's `parentage` rows. The test
-  expects 48 kinship rows counting only the ten animals with records, and 30 among the six it asks about.
+- **`master` is 1.0.1, CRAN is 1.0.0.** A package change now ships in 1.0.1 and needs a NEWS line under it. The new
+  test changes nothing a user sees, so it has none.
+- **`cran-comments.md:39` says 113 test files and PASS 2719**; there are 114 files now. Refill from the upload's check.
+- **`cran-comments.md:42` has a TO RUN paragraph** for GitHub Actions, win-builder and R-hub; the upload needs them.
+- **`gh` lost its connection once** during a `gh run watch`, which then exited 1 with the run still going. Read the
+  run's status before calling CI red.
+- **A stale `.quality-gates-results.json` sits at the root** (4 gates, November); the live one is in `methodology/`.
 - **The dashboard script is one version behind** (2.23.0, canonical 2.23.1); synced file, not edited here.
 
 ### Key files
-- `docs/research/pedkindraw-primate-centre-test-data-2026-12.md:1` (the findings).
-- `methodology/BACKLOG.md:177` (the ONPRC test item).
-- `R/checkPedigree.R:16` (the checks it makes; no dates).
+- `tests/testthat/test_kinshipOnprcFamily.R:1` (the new test and its credit).
+- `methodology/BACKLOG.md:166` (upload 1.0.1).
+- `R/kinship.R:127` (`kinship()`).
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -48,10 +49,29 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 123 Did
-**Deliverable:** a test that checks ONPRC's family (backlog, "A test that checks ONPRC's family") (IN PROGRESS)
-**Started:** 2026-12-25 21:29 CST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Add the ONPRC family test".
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable:** a test that checks ONPRC's family. DONE; CI green.
+**Started:** 2026-12-25 21:29 CST · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Add the ONPRC family test";
+PRE-RED→RED "Yes, write the test". No GREEN or REFACTOR: no package code, nothing to tidy.
+**Commits:** claim `dc57520`; test `a1587ae`; verification `3a32e08` (pushed); close-out.
+**Done:** `tests/testthat/test_kinshipOnprcFamily.R`; the backlog item removed; Learning 24.
+**Measured:** the new file 6 expectations, passing; on two broken copies of `kinship()` 2 and 5 failed. Full suite
+114 files, 1,256 tests, 17,490 expectations, 0 failed, errors, warnings or skipped; `R CMD check --as-cran` 1 allowed
+NOTE (days since last update: 2); documentation unchanged; gates 9/9 (results `67ec21b1eb28`). CI run 51895092428:
+all 5 jobs passed; pkgdown passed. Not run: coverage (no R code changed).
+
+#### Session 122 Handoff Evaluation (by Session 123)
+**Score: 9/10.** ROI high.
+- **What helped:** the picker list, the backlog item's file and line references, the gotcha that the four unrecorded
+  parents come from `parentage` rows, the findings document's values; all as described where checked.
+- **What was missing:** the 14 animals' sires, dams and sexes are in no file here, so the Java had to be fetched again.
+- **What was wrong:** nothing found.
+
+**Self-assessment: 8/10.**
++ Orient and claim before work; the family read from its source; the test shown to fail on broken code; CI run on the
+  new test before close-out.
+- **Slips:** during Orient I first tallied the stale root gate results (4 gates) before finding the live file; one
+  commit command ended in exit 1 from a trailing `git config` of an unset key, after the commit had landed.
+- **Corrections by Mark:** none.
 
 ### What Session 122 Did
 **Deliverable:** can the primate centres' public test data be used here? One findings document in

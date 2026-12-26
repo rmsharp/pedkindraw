@@ -208,9 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S123
 date: 2026-12-25
-status: pending
-active_task: a test that checks ONPRC's family
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: ONPRC family test added, CI green; no next task picked; 1.0.1 prepared, not uploaded
+what_was_done: tests/testthat/test_kinshipOnprcFamily.R (a1587ae), seen to fail on broken copies of kinship(); no package code
+next_steps: orient picker among the DOI allowance in CLAUDE.md, the pedtools ideas question, the N3 backlog note; CRAN check page from 2026-12-28; upload 1.0.1 from 2027-01-07
+key_files: tests/testthat/test_kinshipOnprcFamily.R:1; methodology/BACKLOG.md:166; R/kinship.R:127
+gotchas: cran-comments.md:39 test counts predate the new file; gh can drop mid-watch; the root .quality-gates-results.json is stale
+runtime_smoke: tests only; CI run 51895092428 all 5 jobs passed; quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results 67ec21b1eb28 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "S123 close-out and push"
+commit: a1587ae
 ```
 
 ```handoff

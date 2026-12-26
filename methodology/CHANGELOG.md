@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-25 · [ad hoc] S123 close-out and push
+- **Change:** backlog (the ONPRC family test out), Learning 24, the handoff; then `master` pushed with the skip marker.
+- **Commit/PR:** the close-out commit · **Session:** S123 · **Model:** Claude Sonnet 5.6 · **Verified:** CI run 51895092428, all 5 jobs passed; gates 9/9, in the receipt.
+
 ### 2026-12-25 · [BL-onprc-family-test] S123 -- the ONPRC family test verified locally, pushed for CI
 - **Change:** this entry; `master` pushed so that CI runs the new test on Linux, macOS and Windows.
 - **Commit/PR:** the verification commit · **Session:** S123 · **Model:** Claude Sonnet 5.6 · **Verified:** suite 1,256 tests, 0 failed, errors, warnings or skipped; `R CMD check --as-cran` 1 allowed NOTE; gates 9/9 (results `67ec21b1eb28`).
