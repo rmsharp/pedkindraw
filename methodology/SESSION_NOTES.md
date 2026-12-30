@@ -48,6 +48,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 124 Did
+**Deliverable:** stop pedkindraw loading Matrix when it loads (nprcgenekeepr's backlog item; drop the class import) (IN PROGRESS)
+**Started:** 2026-12-30 10:24 EST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Stop loading Matrix".
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 123 Did
 **Deliverable:** a test that checks ONPRC's family. DONE; CI green.
 **Started:** 2026-12-25 21:29 CST · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Add the ONPRC family test";

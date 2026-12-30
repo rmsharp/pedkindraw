@@ -206,6 +206,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 <!-- Receipts go below, newest on top. Delete the seed-sentinel line above when you add the first one. -->
 
 ```handoff
+session: S124
+date: 2026-12-30
+status: pending
+active_task: stop pedkindraw loading Matrix when it loads (in progress)
+```
+
+```handoff
 session: S123
 date: 2026-12-25
 status: complete

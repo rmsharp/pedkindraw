@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S124 claim: stop pedkindraw loading Matrix (in progress)
+- **Change:** session claimed; Mark's pick, "Stop loading Matrix" (asked for by nprcgenekeepr's backlog).
+- **Commit/PR:** the claim commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
+
 ### 2026-12-25 · [ad hoc] S123 close-out and push
 - **Change:** backlog (the ONPRC family test out), Learning 24, the handoff; then `master` pushed with the skip marker.
 - **Commit/PR:** the close-out commit · **Session:** S123 · **Model:** Claude Sonnet 5.6 · **Verified:** CI run 51895092428, all 5 jobs passed; gates 9/9, in the receipt.
