@@ -208,8 +208,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S124
 date: 2026-12-30
-status: pending
-active_task: stop pedkindraw loading Matrix when it loads (in progress)
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: pedkindraw no longer loads Matrix (R186), CI green; no next task picked; 1.0.1 on master, not uploaded
+what_was_done: @importClassesFrom removed and two load tests added (RED d67b468, GREEN 4a3e29e); NEWS; R186 replaces R27
+next_steps: orient picker among the twins-table fix, the empty-drawing save, retiring the drift and fidelity tools, recording the CRAN check; upload 1.0.1 from 2027-01-07
+key_files: tests/testthat/test_packageLoadLight.R:13; R/kinship.R:246; methodology/BACKLOG.md:45
+gotchas: the drift tool reads 86 of 91 differ since nprcgenekeepr's switch; a push can start no CI (Learning 26); cran-comments.md test counts are stale
+runtime_smoke: findUnrelated, ibdMatrix and a saved sparse matrix run in fresh R; CI run 52796629293 all 5 jobs passed; quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results 0c2129e8fba5 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "S124 close-out and push"
+commit: 4a3e29e
 ```
 
 ```handoff

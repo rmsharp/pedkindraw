@@ -17,8 +17,9 @@ issues).*
       N3). The P1 item below already describes every row as so marked. One commit; the drift tool reads only the
       function names.
 
-- [ ] **After nprcgenekeepr's switch to pedkindraw: retire the drift and fidelity tools (Phase P1)** (BLOCKED on
-      nprcgenekeepr's N3; CRAN accepted pedkindraw 2026-12-23; Effort S; R98, R101) -- the ports R81 (legend section
+- [ ] **After nprcgenekeepr's switch to pedkindraw: retire the drift and fidelity tools (Phase P1)** (READY:
+      nprcgenekeepr switched, its S1203-S1204, seen S124; the drift tool now reads 86 of 91 differing, 63 without a
+      row, because the copies are gone there; Effort S; R98, R101) -- the ports R81 (legend section
       pictures), R94 (`__jog_` prefix) and R95 (legend lines) are no longer made in nprcgenekeepr: R98 keeps its copies
       unchanged until it imports pedkindraw, so every `DIVERGENCE.md` row is marked "at the switch". Then: retire
       `tools/compareWithNprcgenekeepr.R` and `tools/compareResultsWithNprcgenekeepr.R` (with their set-asides
@@ -122,10 +123,6 @@ issues).*
       `.positionMatingUnitForest()`): no line from a parent with no row, every animal with no line in a root, a
       repeated id stopped. A session there ports it (Learning 16's patch) or leaves it to the switch (R98).
 
-- [ ] **N3: nprcgenekeepr imports pedkindraw** (READY, an nprcgenekeepr session Mark starts: CRAN accepted pedkindraw
-      2026-12-23; Effort M, 2 sessions, a guess; R98, R100) -- `Imports: pedkindraw`; the 22 shared exports re-exported; its 82 copied definitions and 43 copied
-      test files deleted (its 7 internals and `addIdRecords()` kept); NEWS for its users. Then pedkindraw's P1.
-
 ## Waiting on Mark
 
 - [ ] **The dashboard does not see `methodology/BACKLOG.md`** (DECISION NEEDED, Effort S) -- the synced
@@ -169,7 +166,9 @@ issues).*
       rebuild the tarball from the commit to be uploaded; GitHub Actions, win-builder (three) and R-hub on it
       (`docs/planning/cran-submission-runbook.md` names the 1.0.0 file: change the name); fill `cran-comments.md`'s
       TO RUN lines; Mark uploads; after acceptance tag `v1.0.1`, the GitHub release, `1.0.1.9000` and NEWS's
-      development heading (as 17q). Until then any package change on `master` ships in 1.0.1, so it needs a NEWS line
+      development heading (as 17q). S124 (R186) added: pedkindraw no longer
+      loads Matrix when it loads, which nprcgenekeepr is waiting for (its backlog "Stop pedkindraw loading Matrix").
+      Until then any package change on `master` ships in 1.0.1, so it needs a NEWS line
       under that heading. The website says 1.0.1 while CRAN gives 1.0.0.
 
 ## Ready, small

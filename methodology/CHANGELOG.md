@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S124 close-out and push
+- **Change:** backlog (the nprcgenekeepr switch item out, done there; the drift-tool item now READY; 1.0.1's item), roadmap, Learnings 25 and 26, the handoff, session notes before S122 cut; then `master` pushed with the skip marker.
+- **Commit/PR:** the close-out commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** CI run 52796629293, all 5 jobs passed; gates in the receipt.
+
 ### 2026-12-30 · [ad hoc] S124 -- CI started: the earlier push changed only ignored paths
 - **Change:** the local check's test counts added to plan R186; pushed, since a push changing only `methodology/` starts no `R CMD check`.
 - **Commit/PR:** the plan commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** read from CI at close-out.
