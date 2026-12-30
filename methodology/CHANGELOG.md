@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S124 RED -- loading pedkindraw must not load Matrix
+- **Change:** `tests/testthat/test_packageLoadLight.R`, two tests, each in a fresh R. No package code.
+- **Commit/PR:** the test commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** test 1 fails on the code, test 2 fails on a deliberately broken copy.
+
 ### 2026-12-30 · [ad hoc] S124 claim: stop pedkindraw loading Matrix (in progress)
 - **Change:** session claimed; Mark's pick, "Stop loading Matrix" (asked for by nprcgenekeepr's backlog).
 - **Commit/PR:** the claim commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** n/a.
