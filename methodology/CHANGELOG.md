@@ -29,6 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S125 claim: fix the two twins-table errors (in progress)
+- Mark's orient pick. Session notes and receipt stubs written.
+
 ### 2026-12-30 · [ad hoc] S124 close-out and push
 - **Change:** backlog (the nprcgenekeepr switch item out, done there; the drift-tool item now READY; 1.0.1's item), roadmap, Learnings 25 and 26, the handoff, session notes before S122 cut; then `master` pushed with the skip marker.
 - **Commit/PR:** the close-out commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** CI run 52796629293, all 5 jobs passed; gates in the receipt.

@@ -50,6 +50,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 125 Did
+**Deliverable:** fix the two twins-table errors (a table with no rows stops the layout; an empty `id2` or `code` gets R's own words) (IN PROGRESS)
+**Started:** 2026-12-30 17:30 EST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix twins-table errors".
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 124 Did
 **Deliverable:** stop pedkindraw loading Matrix when it loads (nprcgenekeepr's backlog item). DONE; CI green.
 **Started:** 2026-12-30 10:24 EST · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Stop loading Matrix";
