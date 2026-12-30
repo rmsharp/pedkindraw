@@ -9,34 +9,32 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S124 stopped pedkindraw loading Matrix (R186). DONE; CI green. No next task picked.
+**Task:** S125 fixed the two twins-table faults. DONE; CI green on all 5 jobs. No next task picked.
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 still not uploaded.
 
 ### What You Must Do
-1. Orient. nprcgenekeepr has switched to pedkindraw, so the drift tool now reads **86 of 91 differ, 63 without a
-   row** (the copies are gone there; not a fault). CI last ran on `fc8809f`: all 5 jobs and pkgdown passed.
-2. **Orient picker.** Mark asked in S124 what can go into 1.0.1 and picked nothing from the answer, so no option is
-   "(Recommended)" by him. Offered: the twins table with no rows or an empty cell (`methodology/BACKLOG.md:45`) and
-   saving a drawing with no animals (`:64`), which I suggested; `CHROMOTE_CHROME` naming no file; the drawing
-   vignette's cut-off paragraph; the legend in a narrow drawing. Also open: retire the drift and fidelity tools
-   (`:20`, now READY); record the CRAN check page (read S124: 12 of 12 flavors OK; DOI not rechecked).
-3. **1.0.1 can be uploaded from 2027-01-07** (CRAN's notice: closed 2026-12-22 to 2027-01-07). CRAN's policy
-   suggests 1-2 months between updates and 1.0.0 was published 2026-12-23: `cran-comments.md` should say why.
+1. Orient. The drift tool reads **86 of 91 differ, 62 without a row** (nprcgenekeepr's copies are gone; not a fault).
+   CI last ran on `aceed47`: all 5 jobs and pkgdown passed.
+2. **Orient picker.** Mark has not picked a next task, so no option is "(Recommended)" by him. Open and small
+   (`methodology/BACKLOG.md`): saving a drawing with no animals (`:55`); `CHROMOTE_CHROME` naming no file (`:46`);
+   the drawing vignette's cut-off paragraph (`:40`); the legend in a narrow drawing (`:30`); retire the drift and
+   fidelity tools (`:20`); record the CRAN check page (`:361`).
+3. **1.0.1 can be uploaded from 2027-01-07** (`:153`). `cran-comments.md` should say why so soon after 1.0.0
+   (published 2026-12-23).
 
 ### Gotchas
 - **A package change now ships in 1.0.1** and needs a NEWS line. Stop changes a day or two before the upload.
-- **The twins fix changes copied code;** `DIVERGENCE.md` and the drift rule were written for the time before the
-  switch, so decide what a change needs now (the P1 item).
-- **A push can start no CI** (Learning 26).
-- **`cran-comments.md` test counts are stale** (115 files now; `R CMD check` tests PASS 2727, SKIP 29). Its TO RUN
+- **`cran-comments.md` test counts are stale:** now 116 files; `R CMD check` tests PASS 2743, SKIP 29. Its TO RUN
   paragraph still needs GitHub Actions, win-builder and R-hub on the final tarball.
+- **The quality gates count the suite's warnings, not its failures:** run the suite for pass/fail as well.
+- **A push can start no CI** (Learning 26).
 - **A stale `.quality-gates-results.json` sits at the root;** the live one is in `methodology/`.
-- **Older session notes were cut at S124** (over the 400-line ceiling); `git show 8463063:methodology/SESSION_NOTES.md`.
+- **nprcgenekeepr is moving** (its S1206, a LabKey test server); it waits for 1.0.1 before its next release.
 
 ### Key files
-- `tests/testthat/test_packageLoadLight.R:13` (the temporary install), `:56` and `:61` (the two tests).
-- `R/kinship.R:246` (where Matrix's classes are reached).
-- `docs/planning/standalone-pedigree-package-plan.md:371` (R186).
+- `R/checkTwinRelations.R:66` (the empty-cell check).
+- `R/makePedigreeDiagramData.R:343` and `:2810` (a table with no rows is no table).
+- `tests/testthat/test_twinRelationsEmpty.R:29` (the six tests).
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -51,10 +49,28 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 125 Did
-**Deliverable:** fix the two twins-table errors (a table with no rows stops the layout; an empty `id2` or `code` gets R's own words) (IN PROGRESS)
-**Started:** 2026-12-30 17:30 EST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix twins-table errors".
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable:** fix the two twins-table faults. DONE; CI green.
+**Started:** 2026-12-30 17:30 EST · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Fix twins-table errors";
+PRE-RED→RED "Yes, proceed to RED"; RED→GREEN "Yes, proceed to GREEN". No REFACTOR: nothing to tidy.
+**Commits:** claim; RED; GREEN `d503c43`; DIVERGENCE rows; header rewrap; verification `aceed47` (pushed); close-out.
+**Done:** a twins table with no rows draws as none (both line styles, and the diagram data); `checkTwinRelations()`
+names the rows with a missing or blank cell; 6 tests; NEWS; help; `DIVERGENCE.md` rows; a stale app comment.
+**Measured:** suite 116 files, 1,264 tests, 17,508 expectations, 0 failed, errors, warnings or skipped;
+`R CMD check --as-cran` Status OK (PASS 2743, SKIP 29); gates 9/9 (results `7d3550aba71a`, run before the one-comment
+change; lint rerun after it); CI run 52860043518 all 5 jobs passed; pkgdown passed. Not run: coverage, the fidelity
+tool (nprcgenekeepr's copies are gone).
+
+#### Session 124 Handoff Evaluation (by Session 125)
+**Score: 9/10.** ROI high.
+- **What helped:** the picker list with backlog line numbers; the gotcha that the fix changes copied code.
+- **What was missing:** that the app carried a comment saying the layout stops on an empty table.
+- **What was wrong:** nothing found in the handoff (the backlog item overstated the empty-`code` message).
+
+**Self-assessment: 8/10.**
++ Both faults and the related inputs reproduced before the picker, which corrected the backlog's account; tests seen
+  failing; full suite run because the gates do not count failures.
+- **Slips:** my header line broke lint; a long stretch of Orient with no progress line until Mark asked.
+- **Corrections by Mark:** none.
 
 ### What Session 124 Did
 **Deliverable:** stop pedkindraw loading Matrix when it loads (nprcgenekeepr's backlog item). DONE; CI green.

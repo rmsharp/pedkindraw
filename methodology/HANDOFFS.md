@@ -208,11 +208,21 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S125
 date: 2026-12-30
-status: pending
-active_task: fix the two twins-table errors (no rows; an empty id2 or code) -- in progress
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: the two twins-table faults fixed, CI green; no next task picked; 1.0.1 on master, not uploaded
+what_was_done: a twins table with no rows draws as none; checkTwinRelations() names rows with empty cells (GREEN d503c43); 6 tests, NEWS, help, DIVERGENCE rows
+next_steps: orient picker among the empty-drawing save, CHROMOTE_CHROME, the vignette cut-off paragraph, the narrow legend, retiring the drift tools, recording the CRAN check; upload 1.0.1 from 2027-01-07
+key_files: R/checkTwinRelations.R:66; R/makePedigreeDiagramData.R:343; tests/testthat/test_twinRelationsEmpty.R:29
+gotchas: cran-comments.md test counts are stale (116 files, PASS 2743, SKIP 29); the gates count test warnings, not failures; a push can start no CI (Learning 26)
+runtime_smoke: full suite 0 failed; R CMD check --as-cran Status OK; CI run 52860043518 all 5 jobs passed; quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results 7d3550aba71a · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "S125 close-out and push"
+commit: d503c43
 ```
+
+Self 8/10: faults measured before the picker and tests seen failing; one lint slip and a long silent Orient. No new
+learning recorded.
 
 ```handoff
 session: S124

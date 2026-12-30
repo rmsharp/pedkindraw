@@ -29,6 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S125 close-out and push
+- CI run 52860043518 on `aceed47`: all 5 jobs passed; pkgdown passed. Handoff written; `master` pushed.
+
 ### 2026-12-30 · [ad hoc] S125 -- the twins-table fix verified locally, pushed for CI
 - Suite 116 files, 1,264 tests, 0 failed, errors, warnings or skipped; `R CMD check --as-cran` Status OK
   (PASS 2743, SKIP 29); gates 9/9. A stale comment in `R/pedigreeApp.R` removed; the backlog item removed.
