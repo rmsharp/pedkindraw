@@ -29,6 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S125 GREEN -- the two twins-table faults fixed
+- `d503c43`: a table with no rows draws as none; an empty cell stops with its row numbers. NEWS, `DIVERGENCE.md` rows.
+
 ### 2026-12-30 · [ad hoc] S125 RED -- twins tables with no rows or empty cells
 - `tests/testthat/test_twinRelationsEmpty.R`: 6 tests, all failing on the current code.
 
