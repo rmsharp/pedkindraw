@@ -29,6 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S125 RED -- twins tables with no rows or empty cells
+- `tests/testthat/test_twinRelationsEmpty.R`: 6 tests, all failing on the current code.
+
 ### 2026-12-30 · [ad hoc] S125 claim: fix the two twins-table errors (in progress)
 - Mark's orient pick. Session notes and receipt stubs written.
 
