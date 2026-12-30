@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S124 -- the Matrix change verified locally, pushed for CI
+- **Change:** this entry; `master` pushed so that CI runs on Linux, macOS and Windows.
+- **Commit/PR:** the verification commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** `R CMD check --as-cran` on `4a3e29e`, Status OK, 2,727 tests passing, 29 skipped; gates 9/9 (results `f7e0e1b6bac9`); each Matrix user run in a fresh R.
+
 ### 2026-12-30 · [ad hoc] S124 GREEN -- pedkindraw no longer loads Matrix when it loads
 - **Change:** `R/kinship.R`'s `@importClassesFrom` line out, `NAMESPACE` regenerated; a NEWS line under 1.0.1; plan R186 (replaces R27), the contract, `CLAUDE.md`'s imports line.
 - **Commit/PR:** the GREEN commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** suite 115 files, 1,258 tests, 0 failed, errors, warnings or skipped; lint 0.
