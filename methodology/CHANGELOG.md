@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S124 GREEN -- pedkindraw no longer loads Matrix when it loads
+- **Change:** `R/kinship.R`'s `@importClassesFrom` line out, `NAMESPACE` regenerated; a NEWS line under 1.0.1; plan R186 (replaces R27), the contract, `CLAUDE.md`'s imports line.
+- **Commit/PR:** the GREEN commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** suite 115 files, 1,258 tests, 0 failed, errors, warnings or skipped; lint 0.
+
 ### 2026-12-30 · [ad hoc] S124 RED -- loading pedkindraw must not load Matrix
 - **Change:** `tests/testthat/test_packageLoadLight.R`, two tests, each in a fresh R. No package code.
 - **Commit/PR:** the test commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** test 1 fails on the code, test 2 fails on a deliberately broken copy.

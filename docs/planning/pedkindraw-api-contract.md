@@ -272,7 +272,7 @@ section 7 names (`docs/planning/pedigree-app-plan.md`): what is drawn, saving.
 | Component | Depends on | Depended on by | Note |
 |---|---|---|---|
 | Pedigree basics (Phase 6) | `data.table` (only `addIdRecords()`, Phase 6b) | everything | `data.table` adds 1 package; kept so the copied functions return what nprcgenekeepr's do (a later replacement is a recorded divergence) |
-| Kinship and twins (Phase 7) | `Matrix`, `methods` (`kinship()`), `stats` (`checkTwinRelations()`) | layout, `findUnrelated()` | Matrix declared by `importClassesFrom(Matrix, ddiMatrix, dgCMatrix)` as well (plan R27, pedkindraw S8) |
+| Kinship and twins (Phase 7) | `Matrix`, `methods` (`kinship()`), `stats` (`checkTwinRelations()`) | layout, `findUnrelated()` | Matrix is in `Imports` and no import names it, so it loads when first needed (plan R186, pedkindraw S124) |
 | Layout engine (Phase 8) | `quadprog`, `Matrix`, `utils` | renderer | `quadprog::solve.QP.compact()` and `utils::head()`, both arrived pedkindraw S9; Matrix through `kinship()` |
 | Renderer (Phase 9) | `visNetwork` | users | `chromote` in Suggests for browser tests |
 | Converters (Phase 14) | kinship2, Pedixplorer (Suggests) | users | |

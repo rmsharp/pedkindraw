@@ -11,11 +11,9 @@
 ## longer points to an nprcgenekeepr planning document (the source's lines
 ## 40-42); the example types its own pedigree (the values of
 ## nprcgenekeepr's lacy1989Ped) instead of loading nprcgenekeepr (lines
-## 73-78); and one roxygen line is added before @export,
-## @importClassesFrom Matrix ddiMatrix dgCMatrix (Mark's pick, S8):
-## kinship() builds those two classes through asNamespace("Matrix"),
-## which R CMD check does not count as a use, so Imports: Matrix alone
-## would give the NOTE "Namespace in Imports field not imported from".
+## 73-78). No import names Matrix's two sparse classes (plan R186): kinship()
+## reaches them through asNamespace("Matrix"), so Matrix loads when a sparse
+## matrix is first asked for.
 
 #' Generate a kinship matrix
 #'
@@ -103,7 +101,6 @@
 #' Package for Pedigree Data." \emph{Human Heredity}, 78(2), 91-93, and its
 #' supplementary material (Table S2): the X chromosome.
 #'
-#' @importClassesFrom Matrix ddiMatrix dgCMatrix
 #' @export
 #' @examples
 #' ## Seven animals: C and D are full siblings, and so are F and G, D's

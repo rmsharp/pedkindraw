@@ -1,5 +1,8 @@
 # pedkindraw 1.0.1
 
+* Loading pedkindraw no longer loads the Matrix package, so it loads faster.
+  `kinship(sparse = TRUE)` and the other functions that use Matrix load it
+  when they need it, and give the same results.
 * `savePedigreeDiagram()` waits for the picture to load before it writes a
   `.pdf` or `.png` file. In 1.0.0 it could, without an error, write a blank
   file or one with part of the drawing missing when the computer was slow to
