@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-30 · [ad hoc] S124 -- CI started: the earlier push changed only ignored paths
+- **Change:** the local check's test counts added to plan R186; pushed, since a push changing only `methodology/` starts no `R CMD check`.
+- **Commit/PR:** the plan commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** read from CI at close-out.
+
 ### 2026-12-30 · [ad hoc] S124 -- the Matrix change verified locally, pushed for CI
 - **Change:** this entry; `master` pushed so that CI runs on Linux, macOS and Windows.
 - **Commit/PR:** the verification commit · **Session:** S124 · **Model:** Claude Sonnet 5.6 · **Verified:** `R CMD check --as-cran` on `4a3e29e`, Status OK, 2,727 tests passing, 29 skipped; gates 9/9 (results `f7e0e1b6bac9`); each Matrix user run in a fresh R.
