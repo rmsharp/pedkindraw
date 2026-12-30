@@ -33,6 +33,10 @@ character.
 
 ## Details
 
+Every row needs all three cells: a missing or blank `id1`, `id2` or
+`code` stops, naming the rows by number. A table with no rows declares
+no twins and is accepted.
+
 `code` adopts kinship2's own literal twin-code labels: `"MZ twin"`,
 `"DZ twin"`, `"UZ twin"`. kinship2's own fourth, non-twin `"spouse"`
 code is out of scope here.

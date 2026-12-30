@@ -88,7 +88,10 @@ and <code>id2</code> coerced to character.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><code>code</code> adopts kinship2's own literal twin-code labels:
+    <p>Every row needs all three cells: a missing or blank <code>id1</code>,
+<code>id2</code> or <code>code</code> stops, naming the rows by number. A table
+with no rows declares no twins and is accepted.</p>
+<p><code>code</code> adopts kinship2's own literal twin-code labels:
 <code>"MZ twin"</code>, <code>"DZ twin"</code>, <code>"UZ twin"</code>. kinship2's own
 fourth, non-twin <code>"spouse"</code> code is out of scope here.</p>
 <p>Validation reproduces kinship2's own <code>relation</code> acceptance rules,

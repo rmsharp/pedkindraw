@@ -2,6 +2,15 @@
 
 ## pedkindraw 1.0.1
 
+- A twin table with no rows no longer stops
+  [`makePedigreeMatingLayout()`](https://rmsharp.github.io/pedkindraw/reference/makePedigreeMatingLayout.md)
+  or
+  [`makePedigreeDiagramData()`](https://rmsharp.github.io/pedkindraw/reference/makePedigreeDiagramData.md):
+  the drawing is the one made without a table.
+- [`checkTwinRelations()`](https://rmsharp.github.io/pedkindraw/reference/checkTwinRelations.md)
+  now stops on a missing or blank `id1`, `id2` or `code` with a message
+  that names the rows. Before, the message was R’s own or named an empty
+  id or code.
 - Loading pedkindraw no longer loads the Matrix package, so it loads
   faster. `kinship(sparse = TRUE)` and the other functions that use
   Matrix load it when they need it, and give the same results.
