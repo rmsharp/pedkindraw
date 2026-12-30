@@ -2,10 +2,10 @@
 ## This file is part of pedkindraw
 ## Copied from nprcgenekeepr R/checkTwinRelations.R at nprcgenekeepr
 ## commit baef1e12c. Changes: S125 stops on a missing or blank cell, naming
-## its rows (and says so in the help); nprcgenekeepr's stopped there with
-## R's own words or a message about an empty name. Two passages of the description drop their links to
-## nprcgenekeepr's checkKinshipOverrides() and
-## markerObservedHeterozygosity(), which pedkindraw does not have (the
+## its rows (and says so in the help); nprcgenekeepr's stopped there with R's
+## own words or a message about an empty name. Two passages of the
+## description drop their links to nprcgenekeepr's checkKinshipOverrides()
+## and markerObservedHeterozygosity(), which pedkindraw does not have (the
 ## source's lines 11-13 and 15-20).
 
 #' Validate a twin/zygosity relations table
