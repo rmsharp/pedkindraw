@@ -28,6 +28,10 @@ It \code{stop()}s on structural or domain errors and returns the
 (id-coerced) table when the input is acceptable.
 }
 \details{
+Every row needs all three cells: a missing or blank \code{id1},
+\code{id2} or \code{code} stops, naming the rows by number. A table
+with no rows declares no twins and is accepted.
+
 \code{code} adopts kinship2's own literal twin-code labels:
 \code{"MZ twin"}, \code{"DZ twin"}, \code{"UZ twin"}. kinship2's own
 fourth, non-twin \code{"spouse"} code is out of scope here.

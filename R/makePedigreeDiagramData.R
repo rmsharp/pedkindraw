@@ -129,7 +129,9 @@
 ## orders animals at one x by the x they had before the S666 shift, where it
 ## ordered them by id, and takes each run's tie key as its argument, tieX;
 ## its comment and .solveJointQP()'s note on the tie-break say so (a
-## DIVERGENCE.md row).
+## DIVERGENCE.md row). S125: makePedigreeDiagramData() and
+## makePedigreeMatingLayout() treat a twinRelations table with no rows as no
+## table, where they stopped (DIVERGENCE.md rows).
 ## Its comments name nprcgenekeepr's documents, sessions and app.
 
 #' Convert a pedigree data frame into visNetwork-ready diagram data
@@ -337,7 +339,8 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL,
   # Issue #137 (D1, D6, D7): twinRelations is an OPTIONAL sidecar data.frame
   # -- absent (NULL, default) => zero change to edges above (backward-compat
   # contract, same as #133/#136's own optional-column precedents).
-  if (!is.null(twinRelations)) {
+  # pedkindraw S125: a table with no rows draws as no table does.
+  if (!is.null(twinRelations) && nrow(twinRelations) > 0L) {
     edges$dashes <- rep(FALSE, nrow(edges))
     edges$label <- rep(NA_character_, nrow(edges))
     edges$color <- rep(NA_character_, nrow(edges))
@@ -2803,7 +2806,8 @@ makePedigreeMatingLayout <- function(ped, edgeStyle = c("rectilinear",
   # precedents). A connector's from/to are twinRelations$id1/id2 literally
   # (D7) -- both already-real individual ids, needing no duplicate-node
   # lookup (see .buildTwinConnectorEdges()'s own roxygen for why).
-  hasTwinRelations <- !is.null(twinRelations)
+  # pedkindraw S125: a table with no rows draws as no table does.
+  hasTwinRelations <- !is.null(twinRelations) && nrow(twinRelations) > 0L
   if (hasTwinRelations) {
     childEdgesOut$label <- rep(NA_character_, nrow(childEdgesOut))
     mateEdges$label <- rep(NA_character_, nrow(mateEdges))

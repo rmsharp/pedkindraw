@@ -1,8 +1,9 @@
 ## Copyright(c) 2017-2026 R. Mark Sharp
 ## This file is part of pedkindraw
 ## Copied from nprcgenekeepr R/checkTwinRelations.R at nprcgenekeepr
-## commit baef1e12c. Changes: help text only; the function's code is
-## unchanged. Two passages of the description drop their links to
+## commit baef1e12c. Changes: S125 stops on a missing or blank cell, naming
+## its rows (and says so in the help); nprcgenekeepr's stopped there with
+## R's own words or a message about an empty name. Two passages of the description drop their links to
 ## nprcgenekeepr's checkKinshipOverrides() and
 ## markerObservedHeterozygosity(), which pedkindraw does not have (the
 ## source's lines 11-13 and 15-20).
@@ -16,6 +17,10 @@
 #' pedigree data frame cannot represent directly.
 #' It \code{stop()}s on structural or domain errors and returns the
 #' (id-coerced) table when the input is acceptable.
+#'
+#' Every row needs all three cells: a missing or blank \code{id1},
+#' \code{id2} or \code{code} stops, naming the rows by number. A table
+#' with no rows declares no twins and is accepted.
 #'
 #' \code{code} adopts kinship2's own literal twin-code labels:
 #' \code{"MZ twin"}, \code{"DZ twin"}, \code{"UZ twin"}. kinship2's own
@@ -57,6 +62,15 @@ checkTwinRelations <- function(ped, twinRelations) {
   }
   twinRelations$id1 <- as.character(twinRelations$id1)
   twinRelations$id2 <- as.character(twinRelations$id2)
+
+  isEmpty <- function(x) is.na(x) | !nzchar(trimws(x))
+  emptyRows <- which(isEmpty(twinRelations$id1) |
+                       isEmpty(twinRelations$id2) |
+                       isEmpty(as.character(twinRelations$code)))
+  if (length(emptyRows) > 0L) {
+    stop("Twin relations have an empty id1, id2 or code in row(s): ",
+      toString(emptyRows), ".")
+  }
 
   if (any(twinRelations$id1 == twinRelations$id2)) {
     stop("Twin relations must be off-diagonal: id1 and id2 must differ.")
