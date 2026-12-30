@@ -43,16 +43,6 @@ issues).*
       check of the legend's label and the fills, as that section's other checks do. Mark asked in S52 whether the
       tutorials say how conditions are drawn.
 
-- [ ] **A twins table with no rows stops the layout, and an empty cell gets R's own words** (READY, Effort S; found
-      S76, G17c; copied code, the same in nprcgenekeepr at `3e06730c5`) -- `makePedigreeMatingLayout(ped,
-      twinRelations = <a data frame with id1, id2 and code and no rows>)` stops in `.buildTwinConnectorEdges()`
-      (`R/makePedigreeDiagramData.R`, "arguments imply differing number of rows: 0, 1"), though
-      `checkTwinRelations()` passes such a table; and `checkTwinRelations()` on a table with an empty `id2` or `code`
-      stops with "missing value where TRUE/FALSE needed" (`docs/planning/pedigree-app-plan.md` section 13.2). The app
-      guards both (it passes no table when no pair is drawn, and names an empty cell itself), so this reaches only a
-      script. A fix changes two copied functions: the drift rule (plan section 5) needs the same change in
-      nprcgenekeepr or a `DIVERGENCE.md` row each; a test of each first.
-
 - [ ] **`savePedigreeDiagram()` takes a `CHROMOTE_CHROME` that names no file for a Chrome found** (READY, Effort S;
       found S77, G17d; pedkindraw's own code) -- `chromote::find_chrome()` (chromote 0.5.1) returns
       `CHROMOTE_CHROME` as it is, without looking for the file, so `savePedigreeDiagram()`'s check

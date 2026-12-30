@@ -584,8 +584,7 @@
 #'
 #' @param twins the pairs, or \code{NULL}.
 #' @param ids the animals drawn.
-#' @return The pairs, or \code{NULL} when none is (the layout stops on a
-#'   twins table with no rows, plan section 13.2).
+#' @return The pairs, or \code{NULL} when none is.
 #' @noRd
 .appTwinsInView <- function(twins, ids) {
   if (is.null(twins)) {
