@@ -150,7 +150,7 @@ issues).*
       the fidelity results with nprcgenekeepr (600 of 600) and the `DIVERGENCE.md` rows; it needs a ruling and
       a plan with pictures first.
 
-- [ ] **Upload 1.0.1 to CRAN** (DECISION NEEDED, from 2027-01-07; prepared S121, R185) -- 1.0.0 on CRAN can write
+- [ ] **Upload 1.0.1 to CRAN** (READY: get it ready, Mark 2026-12-31; upload 2027-01-08; prepared S121, R185) -- 1.0.0 on CRAN can write
       a blank or partly drawn `.pdf` or `.png` with no error. `master` is at 1.0.1 with NEWS and `cran-comments.md`;
       the local check read 1 NOTE (days since last update). **Left:** read CRAN's check page for 1.0.0 (item below);
       rebuild the tarball from the commit to be uploaded; GitHub Actions, win-builder (three) and R-hub on it

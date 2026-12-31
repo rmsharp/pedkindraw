@@ -9,18 +9,19 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S125 fixed the two twins-table faults. DONE; CI green on all 5 jobs. No next task picked.
+**Task:** S125 fixed the two twins-table faults. DONE; CI green. **Next (Mark, 2026-12-31): get 1.0.1 ready for the
+January 8 upload.**
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 still not uploaded.
 
 ### What You Must Do
 1. Orient. The drift tool reads **86 of 91 differ, 62 without a row** (nprcgenekeepr's copies are gone; not a fault).
    CI last ran on `aceed47`: all 5 jobs and pkgdown passed.
-2. **Orient picker.** Mark has not picked a next task, so no option is "(Recommended)" by him. Open and small
-   (`methodology/BACKLOG.md`): saving a drawing with no animals (`:55`); `CHROMOTE_CHROME` naming no file (`:46`);
-   the drawing vignette's cut-off paragraph (`:40`); the legend in a narrow drawing (`:30`); retire the drift and
-   fidelity tools (`:20`); record the CRAN check page (`:361`).
-3. **1.0.1 can be uploaded from 2027-01-07** (`:153`). `cran-comments.md` should say why so soon after 1.0.0
-   (published 2026-12-23).
+2. **Orient picker.** Mark said after S125's close-out: "next session will get 1.0.1 ready for the January 8 upload",
+   so that is the "(Recommended)" option. The work is in `methodology/BACKLOG.md` "Upload 1.0.1 to CRAN": read CRAN's
+   check page for 1.0.0, rebuild the tarball from the commit to be uploaded, run GitHub Actions, win-builder (three)
+   and R-hub on it, fill `cran-comments.md`'s TO RUN lines and say why the update comes so soon. Mark uploads.
+3. **Upload date: Friday 2027-01-08.** CRAN's banner (read 2026-12-31): offline "from Dec 22, 2026 to Jan 7, 2027",
+   not saying whether the 7th is included. 1.0.0 was published 2026-12-23.
 
 ### Gotchas
 - **A package change now ships in 1.0.1** and needs a NEWS line. Stop changes a day or two before the upload.
