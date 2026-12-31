@@ -136,6 +136,26 @@ test_that("savePedigreeDiagram() stops when Chrome is not found", {
   expect_false(file.exists(file))
 })
 
+test_that("savePedigreeDiagram() stops at once on a drawing with no animals,
+           before it looks for Chrome, and writes nothing (S126)", {
+  skip_if_not_installed("mockery")
+  skip_if_not_installed("chromote")
+  mockery::stub(savePedigreeDiagram, "chromote::find_chrome", NULL)
+  dir <- .saveTmp()
+  for (ped in list(.saveNoOneDrawn(1L), .saveNoOneDrawn(3L))) {
+    widget <- .saveMuffled(drawPedigreeDiagram(makePedigreeMatingLayout(ped)))
+    for (name in c("x.svg", "x.pdf", "x.png")) {
+      expect_error(
+        savePedigreeDiagram(widget, file.path(dir, name)),
+        paste0("savePedigreeDiagram(): the drawing has no animals, so there ",
+               "is nothing to save."),
+        fixed = TRUE
+      )
+    }
+  }
+  expect_length(list.files(dir), 0L)
+})
+
 test_that("with width left out, the page is the widget's own width when that
            is a number of pixels, as the height is, and 10 inches otherwise
            (S97)", {

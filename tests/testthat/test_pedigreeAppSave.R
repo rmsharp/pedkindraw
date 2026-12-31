@@ -123,6 +123,24 @@ test_that("a drawing brings the SVG, PDF and PNG buttons, and the animals the
   })
 })
 
+test_that("a drawing with no animals brings the reason in place of the
+           picture buttons, and the CSV file is still saved (S126)", {
+  skip_if_not_installed("shiny")
+  ped <- .saveNoOneDrawn(3L)[c("id", "sire", "dam", "sex")]
+  .appTestServer(.pedigreeAppServer(ped, pictureProblem = ""), {
+    .setAppColumns(session)
+    expect_match(output$saves$html,
+                 "The drawing has no animals, so there is nothing to save.",
+                 fixed = TRUE)
+    for (id in c("saveSvg", "savePdf", "savePng")) {
+      expect_no_match(output$saves$html, sprintf("id=\"%s\"", id),
+                      fixed = TRUE)
+    }
+    saved <- output$saveCsv
+    expect_identical(.appSaveRead(saved)$id, c("A", "B", "C"))
+  })
+})
+
 test_that("without Chrome the picture buttons are shown with the reason and
            no download behind them, and the CSV file is still saved (R152)", {
   skip_if_not_installed("shiny")

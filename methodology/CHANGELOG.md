@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-31 · [ad hoc] S126 RED -- saving a drawing with no animals
+- Two tests: the save stops at once with a reason; the app shows it instead of its picture buttons. Both fail on
+  today's code (1 error, 4 failed expectations). No package code.
+
 ### 2026-12-31 · [ad hoc] S126 claim: fix saving a drawing with no animals (in progress)
 - Mark's orient pick. Session notes and receipt stubs written.
 

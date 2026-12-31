@@ -46,6 +46,17 @@
   )
 }
 
+## `n` animals with no parents, mates or offspring: the layout leaves every one
+## of them out, so its drawing has no animals (S126).
+.saveNoOneDrawn <- function(n) {
+  ped <- data.frame(
+    id = LETTERS[seq_len(n)], sire = NA_character_, dam = NA_character_,
+    sex = rep_len(c("M", "F"), n), stringsAsFactors = FALSE
+  )
+  ped$gen <- findGeneration(ped$id, ped$sire, ped$dam)
+  ped
+}
+
 ## The help example of drawPedigreeDiagram(): four animals, the sire deceased,
 ## one daughter affected. The widget is 960 px wide, its picture 960 x 491 px.
 .saveFourLayout <- function() {
