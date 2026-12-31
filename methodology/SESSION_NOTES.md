@@ -49,6 +49,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 126 Did
+**Deliverable:** fix saving a drawing with no animals (it waits out the time limit, then fails) (IN PROGRESS)
+**Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix the empty-drawing save"
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 125 Did
 **Deliverable:** fix the two twins-table faults. DONE; CI green.
 **Started:** 2026-12-30 17:30 EST · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Fix twins-table errors";

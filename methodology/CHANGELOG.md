@@ -29,6 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-31 · [ad hoc] S126 claim: fix saving a drawing with no animals (in progress)
+- Mark's orient pick. Session notes and receipt stubs written.
+
 ### 2026-12-31 · [ad hoc] After S125: Mark's next task recorded
 - Mark: the next session gets 1.0.1 ready for the January 8 upload. CRAN's banner read: offline 2026-12-22 to
   2027-01-07. Handoff notes, receipt and backlog item updated; pushed.
