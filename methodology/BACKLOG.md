@@ -52,15 +52,6 @@ issues).*
       path. A fix: the same test in `savePedigreeDiagram()`, its message unchanged; RED first (mockery's stub of
       `chromote::find_chrome` returning a path with no file, as `test_pedigreeAppSave.R` does).
 
-- [ ] **Saving a drawing with no animals waits out the time limit, then says it did not finish** (READY, Effort S, a
-      guess; found S105; pedkindraw's own code, a shipped file) -- a pedigree whose animals all have no parents,
-      mates or offspring gives a layout of 0 nodes and 0 edges (`makePedigreeMatingLayout()` leaves them out, with
-      its message), and `savePedigreeDiagram()` of its drawing waits the whole limit, then stops with "did not finish
-      drawing within 60 seconds" (measured S105 alone, the limit set to 10: 10.3 s for an SVG and for a PNG; three
-      unrelated animals). The wait (`.waitUntilDrawn()`, `R/savePedigreeDiagram.R`) needs both canvases drawn,
-      which an empty network apparently never does (not traced). A fix, by Mark's pick: stop at once with a message
-      that there is nothing to draw, or save an empty page; RED first. nprcgenekeepr has no such function.
-
 - [ ] **A converted Pedixplorer object's `avail` is not drawn as genotyped** (NEEDS DECISION, Effort S; found S54, G13,
       R134) -- `asPedFrame()` returns Pedixplorer's `avail` under that name (`R/asPedFrame.R:315`), and
       `makePedigreeMatingLayout()` reads only `genotyped` (Mark's pick over `avail`, which would change 10 of
@@ -274,7 +265,8 @@ issues).*
       read one process still running after the save in 3 of 17 runs of the file on macOS 27.2, Chrome 158: 3 of 8
       from the working tree (2 before S105's GREEN 1, 1 after), 0 of 8 on `git archive` copies (4 at `bf26fa6`, 4
       with S105's RED tests), 0 of 3 with the check instrumented to name the process, 0 of 4 full suites. Not the
-      start hang above (the save finished). Next: the check's names printed on CI too, or a short wait before
+      start hang above (the save finished). S126: the neighbouring test, the recording's browser (`:792`), read one
+      process left in 1 full suite; the file then passed 3 runs of 3. Next: the check's names printed on CI too, or a short wait before
       reading, then a picker; the process is not yet named.
 
 - [ ] **Measure a browser close that waits for Chrome's answer** (READY, Effort S; found S105, Mark's pick "Record

@@ -1225,6 +1225,11 @@
       if (!ready() || is.null(drawing()$widget)) {
         return(NULL)
       }
+      if (nrow(drawing()$widget$x$nodes) == 0L) {
+        return(shiny::tags$p(
+          "The drawing has no animals, so there is nothing to save."
+        ))
+      }
       shiny::tagList(
         shiny::tags$span("Save the drawing:"),
         shiny::downloadButton("saveSvg", "SVG"),

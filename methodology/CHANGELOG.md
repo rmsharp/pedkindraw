@@ -29,6 +29,11 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-31 · [ad hoc] S126 GREEN -- a drawing with no animals is not saved; pushed for CI
+- `savePedigreeDiagram()` stops at once; `pedigreeApp` shows the reason instead of picture buttons; NEWS, help;
+  the backlog item removed. Suite 116 files, 1,266 tests, 1 failure (the recorded intermittent Chrome-process
+  check; the file then passed 3 of 3), lint 0, `R CMD check --as-cran` Status OK, gates 9/9. App seen in Chrome.
+
 ### 2026-12-31 · [ad hoc] S126 RED -- saving a drawing with no animals
 - Two tests: the save stops at once with a reason; the app shows it instead of its picture buttons. Both fail on
   today's code (1 error, 4 failed expectations). No package code.

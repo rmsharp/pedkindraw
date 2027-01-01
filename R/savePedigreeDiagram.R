@@ -47,6 +47,9 @@
 #' kept), closes it, and stops if the drawing is not done within 60 seconds
 #' (\code{options(pedkindraw.saveTimeout = seconds)} changes that).
 #'
+#' A drawing with no animals, as when no animal of the pedigree has a parent,
+#' a mate or an offspring, has nothing to save: the function stops at once.
+#'
 #' @param diagram the widget \code{\link{drawPedigreeDiagram}} returns.
 #' @param file the file to write, one file name. Its ending, in any case,
 #'   chooses the kind of file: \code{.svg}, \code{.pdf} or \code{.png}. The
@@ -114,6 +117,11 @@ savePedigreeDiagram <- function(diagram, file, width = NULL, height = NULL,
   .checkDpi(dpi)
   if (!dir.exists(dirname(file))) {
     stop("savePedigreeDiagram(): the folder of 'file' does not exist.")
+  }
+  # No animals: the network would draw nothing, and the wait would not end.
+  if (isTRUE(nrow(diagram$x$nodes) == 0L)) {
+    stop("savePedigreeDiagram(): the drawing has no animals, so there is ",
+         "nothing to save.")
   }
   if (!requireNamespace("chromote", quietly = TRUE)) {
     stop("savePedigreeDiagram() needs the 'chromote' package; install it ",

@@ -63,6 +63,9 @@ The function starts its own headless Chrome for each call (two for a
 (\pkg{chromote}'s own wait is 10; a larger \code{chromote.timeout} option is
 kept), closes it, and stops if the drawing is not done within 60 seconds
 (\code{options(pedkindraw.saveTimeout = seconds)} changes that).
+
+A drawing with no animals, as when no animal of the pedigree has a parent,
+a mate or an offspring, has nothing to save: the function stops at once.
 }
 \section{Requirements}{
 
