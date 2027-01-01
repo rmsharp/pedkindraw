@@ -50,6 +50,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 127 Did
+**Deliverable:** retire the nprcgenekeepr drift and fidelity tools (BACKLOG Phase P1). (IN PROGRESS)
+**Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Retire the comparison tools".
+**Status:** Session claimed. Work beginning. The 1.0.1 upload (2027-01-08) is still not started.
+**Ledger:** `CHANGELOG: pending` — the claim commit's entry says (in progress); Phase 3F records the rest.
+
 ### What Session 126 Did
 **Deliverable:** fix saving a drawing with no animals. DONE; CI green.
 **Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Fix the empty-drawing save"; "Stop at

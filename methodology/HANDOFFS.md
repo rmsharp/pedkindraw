@@ -206,6 +206,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 <!-- Receipts go below, newest on top. Delete the seed-sentinel line above when you add the first one. -->
 
 ```handoff
+session: S127
+date: 2026-12-31
+status: pending
+active_task: retire the nprcgenekeepr drift and fidelity tools (BACKLOG Phase P1)
+```
+
+```handoff
 session: S126
 date: 2026-12-31
 status: complete

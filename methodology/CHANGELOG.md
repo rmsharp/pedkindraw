@@ -29,6 +29,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-31 · [ad hoc] S127 claim: retire the drift and fidelity tools (in progress)
+- Mark's orient pick (Phase P1), over the 1.0.1 upload work. Session notes and receipt stubs written.
+
 ### 2026-12-31 · [ad hoc] S126 close-out and push
 - CI run 53061154986 on `3c943df`: all 5 jobs passed; pkgdown passed. Handoff written; S122's notes cut;
   `master` pushed.
