@@ -33,6 +33,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 - `tools/compareWithNprcgenekeepr.R` and `tools/compareResultsWithNprcgenekeepr.R` removed (R187); two comments
   that named them changed. `tools/renvFreeEnv.R` stays: `tools/makeComputedTestFixtures.R` uses it.
 
+### 2026-12-31 · [ad hoc] S127 -- DIVERGENCE.md closed; README and NEWS say nprcgenekeepr uses pedkindraw
+- The table is replaced by a closing note (the old one: `git show 53dec66:DIVERGENCE.md`). README and NEWS say
+  nprcgenekeepr's development version uses pedkindraw; CRAN's nprcgenekeepr 3.0.0 does not.
+
 ### 2026-12-31 · [ad hoc] S127 claim: retire the drift and fidelity tools (in progress)
 - Mark's orient pick (Phase P1), over the 1.0.1 upload work. Session notes and receipt stubs written.
 

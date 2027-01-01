@@ -1,5 +1,8 @@
 # pedkindraw 1.0.1
 
+* nprcgenekeepr's development version now uses pedkindraw for its Pedigree
+  Diagram and the pedigree functions the two packages shared. `DIVERGENCE.md`,
+  which recorded where the two copies differed, is closed.
 * `savePedigreeDiagram()` of a drawing with no animals now stops at once and
   says there is nothing to save. Before, it waited out its time limit, 60
   seconds by default, and said the drawing did not finish. `pedigreeApp()`
