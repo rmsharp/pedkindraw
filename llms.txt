@@ -282,10 +282,9 @@ x$twinRelations
 
 pedkindraw began as a copy of the pedigree code of nprcgenekeepr, a
 package of genetic tools for colony management, at its commit
-`baef1e12c`; nprcgenekeepr was not changed. Each copied file names its
-source and that commit, and
-[DIVERGENCE.md](https://github.com/rmsharp/pedkindraw/blob/master/DIVERGENCE.md)
-says where and why pedkindraw’s copy now differs.
+`baef1e12c`. Each copied file names its source and that commit.
+nprcgenekeepr’s development version now uses pedkindraw in place of its
+own copy of that code; its release on CRAN, 3.0.0, still has its own.
 [`checkPedigree()`](https://rmsharp.github.io/pedkindraw/reference/checkPedigree.md),
 [`findUnrelated()`](https://rmsharp.github.io/pedkindraw/reference/findUnrelated.md),
 [`familyCheck()`](https://rmsharp.github.io/pedkindraw/reference/familyCheck.md),
