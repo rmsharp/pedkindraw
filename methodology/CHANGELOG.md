@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2027-01-01 · [ad hoc] S128 close-out
+- Handoff and receipt written; S123's and S124's session notes removed (kept in git). Gates 8/9, the timed-out suite
+  run by hand: 1,266 tests, 0 failed.
+
 ### 2027-01-01 · [ad hoc] S128 -- the backlog's items for nprcgenekeepr tidied
 - Five removed as no longer applying: nprcgenekeepr (HEAD `437beddc1`) now takes these functions from pedkindraw
   (>= 1.0.0) or has removed the files. The timing-label item dropped (Mark's pick). The vacuous-test item rewritten

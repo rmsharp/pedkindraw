@@ -208,9 +208,19 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S128
 date: 2027-01-01
-status: pending
-active_task: tidy the BACKLOG items about problems to report to nprcgenekeepr
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: backlog items for nprcgenekeepr tidied; 1.0.1 on master, not uploaded
+what_was_done: five moot items and one dropped item removed, the vacuous-test item rewritten (ef2bf97)
+next_steps: get 1.0.1 ready for the 2027-01-08 upload: the steps at methodology/BACKLOG.md:107
+key_files: methodology/BACKLOG.md:107; methodology/BACKLOG.md:269; docs/planning/cran-submission-runbook.md:33; NEWS.md:3
+gotchas: cran-comments.md counts stale (116 files, PASS 2750, SKIP 29); the suite gate times out on a busy Mac; a push of methodology files starts no CI
+runtime_smoke: n/a — docs-only; quality_ratchet: 8/9 pass · 0 fail · 1 unmeasured · results f12ee64dc4f1 · manifest a6ac931057b3; unmeasured: test-suite-warnings-zero — by hand: 1,266 tests, 0 warnings, 0 failed
+changelog_ref: CHANGELOG.md "S128 close-out"
+commit: ef2bf97
 ```
+S128: a documents-only tidy. +: removals checked at their sources; -: a miscount, two silent stretches.
 
 ```handoff
 session: S127

@@ -9,40 +9,36 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S127 retired the two nprcgenekeepr comparison tools (P1). DONE; CI green. **Next (Mark, 2026-12-31): get
-1.0.1 ready for the January 8 upload** (S126 and S127 each took another item at their orient picker; not started).
+**Task:** S128 tidied the backlog's items for nprcgenekeepr. DONE. **Next (Mark, 2026-12-31): get 1.0.1 ready for
+the Friday 2027-01-08 upload** (not started; S126-S128 each took another item at their orient picker).
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 not uploaded.
 
 ### What You Must Do
-1. Orient. CI last ran on `2ad4d3a`: all 5 jobs and pkgdown passed. **No drift tool to run any more** (R187); the
-   Orient check of nprcgenekeepr's copied files (R101) ended with it.
-2. **Orient picker**, "(Recommended)" on the upload work, in `methodology/BACKLOG.md:123` "Upload 1.0.1 to CRAN":
-   read CRAN's check page for 1.0.0 (and its reverse dependencies), rebuild the tarball from the commit to be
+1. Orient. Package code last ran on CI at `2ad4d3a` (all 5 jobs and pkgdown passed); only `methodology/` changed since.
+2. **Orient picker**, "(Recommended)" on the upload work, `methodology/BACKLOG.md:107` "Upload 1.0.1 to CRAN":
+   read CRAN's check page for 1.0.0 and its reverse dependencies (`:269`), rebuild the tarball from the commit to be
    uploaded, run GitHub Actions, win-builder (three) and R-hub on it, fill `cran-comments.md`'s TO RUN lines and say
    why the update comes so soon. Mark uploads.
-3. **Upload date: Friday 2027-01-08.** CRAN's banner (read by S126): offline "from Dec 22, 2026 to Jan 7, 2027".
-   Nobody has checked whether win-builder answers during that break.
+3. CRAN's banner (read by S126): offline "from Dec 22, 2026 to Jan 7, 2027". Nobody has checked whether win-builder
+   answers during that break.
 
 ### Gotchas
-- **A package change now ships in 1.0.1** and needs a NEWS line. Stop changes a day or two before the upload. S127
-  added one NEWS line (nprcgenekeepr's development version uses pedkindraw) and rewrote a README section.
-- **`cran-comments.md` test counts are stale:** now 116 files; `R CMD check` tests PASS 2750, SKIP 29.
-- **`R CMD check --as-cran` can stop on a CRAN download timeout** in "CRAN incoming feasibility" (S127, once);
-  the rerun, with `R_DEFAULT_INTERNET_TIMEOUT=600`, passed.
+- **A package change now ships in 1.0.1** and needs a NEWS line. Stop changes a day or two before the upload.
+- **`cran-comments.md` test counts are stale:** 116 files; `R CMD check` tests PASS 2750, SKIP 29 (S127).
+- **`R CMD check --as-cran` can stop on a CRAN download timeout** (S127, once); the rerun with
+  `R_DEFAULT_INTERNET_TIMEOUT=600` passed.
+- **The suite gate can time out (1200 s) on a busy Mac:** S128 read it "unmeasured" with load 35-49; by hand the
+  suite took 13 minutes and passed. Check `uptime` before running the gates.
 - **An intermittent test:** the slow-Chrome "no process left running" check (`methodology/BACKLOG.md`, the item
-  naming `test_savePedigreeDiagram.R`); it passed in S127.
+  naming `test_savePedigreeDiagram.R`); it passed in S128.
 - **The quality gates count the suite's warnings, not its failures:** run the suite for pass/fail as well.
 - **A push can start no CI** (Learning 26).
 - **A stale `.quality-gates-results.json` sits at the root;** the live one is in `methodology/`.
-- **Backlog items that may be moot, not groomed:** the "Tell nprcgenekeepr" and "Report a vacuous test" items
-  (`BACKLOG.md:76`, `:253-:290`) are about copies nprcgenekeepr has removed. Check each against its current source.
+- **nprcgenekeepr's `BACKLOG.md` cites this repository's backlog by line** (`:166` for the upload); the line moved.
 
 ### Key files
-- `cran-comments.md` and `docs/planning/cran-submission-runbook.md:33` (the reverse-dependency note sits above).
-- `NEWS.md:3` (S127's line).
-- `DIVERGENCE.md` (closing note; old table: `git show 53dec66:DIVERGENCE.md`).
-- `docs/planning/standalone-pedigree-package-plan.md` section 2, R187.
-- `tools/renvFreeEnv.R` (kept; `tools/makeComputedTestFixtures.R:78` sources it).
+- `methodology/BACKLOG.md:107` (upload), `:269` (CRAN's check page), `:237` (the test that checks nothing).
+- `cran-comments.md`; `docs/planning/cran-submission-runbook.md:33`; `NEWS.md:3`.
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -57,10 +53,32 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 128 Did
-**Deliverable:** tidy the BACKLOG items about problems to report to nprcgenekeepr (IN PROGRESS)
-**Started:** 2027-01-01 · **Mark's pick:** "Tidy old to-do items"
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable:** tidy the backlog's items about problems to report to nprcgenekeepr. DONE.
+**Started:** 2027-01-01 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Tidy old to-do items"; "Drop it" (the
+timing-label item). Documents only: no package code or test.
+**Commits:** claim `a8b9abd`; tidy `ef2bf97`; close-out.
+**Done:** five items removed as no longer applying (layout stops; help on a re-routed mate line; founder couples'
+tie; browser close; edition-3 conversion); the timing-label item dropped; the vacuous-test item rewritten as
+pedkindraw's own fix; the emptied section removed. Kept: the `test_isAddedRecord.R:12` header comment item (a shipped
+file, not a report to nprcgenekeepr).
+**Checked:** nprcgenekeepr at `437beddc1` takes the functions from pedkindraw (>= 1.0.0); the layout and test fixes
+are in `v1.0.0`, and the two layout inputs were run on it; nprcgenekeepr no longer tracks the other affected files,
+except `test_isAddedRecord.R`, which has the guard.
+**Measured:** quality_ratchet 8/9, 0 fail, 1 unmeasured (results `f12ee64dc4f1`); the unmeasured suite by hand: 116
+files, 1,266 tests, 17,520 expectations, 0 failed, errors, warnings or skipped. Not run: `R CMD check`, coverage, CI
+(no package file changed). No learning added.
+
+#### Session 127 Handoff Evaluation (by Session 128)
+**Score: 9/10.** ROI high.
+- **What helped:** it named the possibly moot items with their lines and said to check each against current source.
+- **What was missing:** that the timing-label item, further down, was another of them.
+- **What was wrong:** nothing found.
+
+**Self-assessment: 8/10.**
++ Each removal checked in nprcgenekeepr's current files or `v1.0.0`; the one judgment item put to Mark; the suite run
+  by hand when its gate timed out.
+- **Slips:** said four items no longer applied when it was five; two silent stretches Mark had to ask about.
+- **Corrections by Mark:** none.
 
 ### What Session 127 Did
 **Deliverable:** retire the nprcgenekeepr drift and fidelity tools (BACKLOG Phase P1). DONE; CI green.
@@ -138,54 +156,4 @@ tool (nprcgenekeepr's copies are gone).
 + Both faults and the related inputs reproduced before the picker, which corrected the backlog's account; tests seen
   failing; full suite run because the gates do not count failures.
 - **Slips:** my header line broke lint; a long stretch of Orient with no progress line until Mark asked.
-- **Corrections by Mark:** none.
-
-### What Session 124 Did
-**Deliverable:** stop pedkindraw loading Matrix when it loads (nprcgenekeepr's backlog item). DONE; CI green.
-**Started:** 2026-12-30 10:24 EST · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Stop loading Matrix";
-PRE-RED→RED "Yes, write the tests"; RED→GREEN "Yes, make the change". No REFACTOR: one line removed, nothing to tidy.
-**Commits:** claim `6f410d8`; RED `d67b468`; GREEN `4a3e29e`; verification `8463063`, `fc8809f` (pushed); close-out.
-**Done:** `@importClassesFrom` removed (`Imports: Matrix` stays); two tests; NEWS; R186 replaces R27; Learnings 25, 26.
-**Measured:** 5 fresh R starts, installed package: load 0.42-0.44 s before, 0.035-0.037 s after; a garbage
-collection about 62 ms, then about 9. Suite 115 files, 1,258 tests, 17,492 expectations, 0 failed, errors, warnings
-or skipped; lint 0; `R CMD check --as-cran` Status OK (tests FAIL 0, SKIP 29, PASS 2727). `findUnrelated()`,
-`ibdMatrix()` and a saved sparse matrix each worked in a fresh R. CI run 52796629293: all 5 jobs passed; pkgdown
-passed. Not run: coverage (no R code added), the fidelity tool (nprcgenekeepr's copies are gone).
-
-#### Session 123 Handoff Evaluation (by Session 124)
-**Score: 9/10.** ROI high.
-- **What helped:** the picker list, the 1.0.1 gotcha, the key files.
-- **What was missing:** that nprcgenekeepr's switch might run beside us and change what the drift tool reads.
-- **What was wrong:** the expected drift numbers were out of date by Orient (nprcgenekeepr had moved).
-
-**Self-assessment: 8/10.**
-+ The effect measured before the picker; the second test shown to fail on broken code; CRAN's closure read from
-  CRAN itself.
-- **Slips:** two pushes started no CI and Mark had to ask why nothing was running; the first version of the test
-  could never pass; two smoke calls to `findUnrelated()` had wrong arguments.
-- **Corrections by Mark:** none; one question ("What is running?") that exposed the CI slip.
-
-### What Session 123 Did
-**Deliverable:** a test that checks ONPRC's family. DONE; CI green.
-**Started:** 2026-12-25 21:29 CST · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Add the ONPRC family test";
-PRE-RED→RED "Yes, write the test". No GREEN or REFACTOR: no package code, nothing to tidy.
-**Commits:** claim `dc57520`; test `a1587ae`; verification `3a32e08` (pushed); close-out.
-**Done:** `tests/testthat/test_kinshipOnprcFamily.R`; the backlog item removed; Learning 24.
-**Measured:** the new file 6 expectations, passing; on two broken copies of `kinship()` 2 and 5 failed. Full suite
-114 files, 1,256 tests, 17,490 expectations, 0 failed, errors, warnings or skipped; `R CMD check --as-cran` 1 allowed
-NOTE (days since last update: 2); documentation unchanged; gates 9/9 (results `67ec21b1eb28`). CI run 51895092428:
-all 5 jobs passed; pkgdown passed. Not run: coverage (no R code changed).
-
-#### Session 122 Handoff Evaluation (by Session 123)
-**Score: 9/10.** ROI high.
-- **What helped:** the picker list, the backlog item's file and line references, the gotcha that the four unrecorded
-  parents come from `parentage` rows, the findings document's values; all as described where checked.
-- **What was missing:** the 14 animals' sires, dams and sexes are in no file here, so the Java had to be fetched again.
-- **What was wrong:** nothing found.
-
-**Self-assessment: 8/10.**
-+ Orient and claim before work; the family read from its source; the test shown to fail on broken code; CI run on the
-  new test before close-out.
-- **Slips:** during Orient I first tallied the stale root gate results (4 gates) before finding the live file; one
-  commit command ended in exit 1 from a trailing `git config` of an unset key, after the commit had landed.
 - **Corrections by Mark:** none.
