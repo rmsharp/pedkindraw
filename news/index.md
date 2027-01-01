@@ -2,6 +2,11 @@
 
 ## pedkindraw 1.0.1
 
+- [`savePedigreeDiagram()`](https://rmsharp.github.io/pedkindraw/reference/savePedigreeDiagram.md)
+  of a drawing with no animals now stops at once and says there is
+  nothing to save. Before, it waited out its time limit, 60 seconds by
+  default, and said the drawing did not finish. `pedigreeApp()` says the
+  same in place of its buttons for saving the picture.
 - A twin table with no rows no longer stops
   [`makePedigreeMatingLayout()`](https://rmsharp.github.io/pedkindraw/reference/makePedigreeMatingLayout.md)
   or

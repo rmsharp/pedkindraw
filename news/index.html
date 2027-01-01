@@ -40,7 +40,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.1" id="pedkindraw-101">pedkindraw 1.0.1<a class="anchor" aria-label="anchor" href="#pedkindraw-101"></a></h2>
-<ul><li>A twin table with no rows no longer stops <code><a href="../reference/makePedigreeMatingLayout.html">makePedigreeMatingLayout()</a></code> or <code><a href="../reference/makePedigreeDiagramData.html">makePedigreeDiagramData()</a></code>: the drawing is the one made without a table.</li>
+<ul><li>
+<code><a href="../reference/savePedigreeDiagram.html">savePedigreeDiagram()</a></code> of a drawing with no animals now stops at once and says there is nothing to save. Before, it waited out its time limit, 60 seconds by default, and said the drawing did not finish. <code>pedigreeApp()</code> says the same in place of its buttons for saving the picture.</li>
+<li>A twin table with no rows no longer stops <code><a href="../reference/makePedigreeMatingLayout.html">makePedigreeMatingLayout()</a></code> or <code><a href="../reference/makePedigreeDiagramData.html">makePedigreeDiagramData()</a></code>: the drawing is the one made without a table.</li>
 <li>
 <code><a href="../reference/checkTwinRelations.html">checkTwinRelations()</a></code> now stops on a missing or blank <code>id1</code>, <code>id2</code> or <code>code</code> with a message that names the rows. Before, the message was R’s own or named an empty id or code.</li>
 <li>Loading pedkindraw no longer loads the Matrix package, so it loads faster. <code>kinship(sparse = TRUE)</code> and the other functions that use Matrix load it when they need it, and give the same results.</li>

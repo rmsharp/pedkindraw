@@ -77,6 +77,10 @@ own wait is 10; a larger `chromote.timeout` option is kept), closes it,
 and stops if the drawing is not done within 60 seconds
 (`options(pedkindraw.saveTimeout = seconds)` changes that).
 
+A drawing with no animals, as when no animal of the pedigree has a
+parent, a mate or an offspring, has nothing to save: the function stops
+at once.
+
 ## Requirements
 
 The chromote package, and Google Chrome or Chromium on the computer (set
