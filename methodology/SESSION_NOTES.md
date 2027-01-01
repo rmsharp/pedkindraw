@@ -9,34 +9,40 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S126 made saving a drawing with no animals stop at once. DONE; CI green. **Next (Mark, 2026-12-31): get
-1.0.1 ready for the January 8 upload** (S126 took another item at its orient picker; the upload work is not started).
+**Task:** S127 retired the two nprcgenekeepr comparison tools (P1). DONE; CI green. **Next (Mark, 2026-12-31): get
+1.0.1 ready for the January 8 upload** (S126 and S127 each took another item at their orient picker; not started).
 **Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 not uploaded.
 
 ### What You Must Do
-1. Orient. CI last ran on `3c943df`: all 5 jobs and pkgdown passed. The drift tool was not run in S126; S125 read
-   86 of 91 differing (nprcgenekeepr's copies are gone; not a fault).
-2. **Orient picker**, "(Recommended)" on the upload work, in `methodology/BACKLOG.md` "Upload 1.0.1 to CRAN": read
-   CRAN's check page for 1.0.0, rebuild the tarball from the commit to be uploaded, run GitHub Actions, win-builder
-   (three) and R-hub on it, fill `cran-comments.md`'s TO RUN lines and say why the update comes so soon. Mark uploads.
-3. **Upload date: Friday 2027-01-08.** CRAN's banner (read 2026-12-31): offline "from Dec 22, 2026 to Jan 7, 2027".
-   I have not checked whether win-builder answers during that break.
+1. Orient. CI last ran on `2ad4d3a`: all 5 jobs and pkgdown passed. **No drift tool to run any more** (R187); the
+   Orient check of nprcgenekeepr's copied files (R101) ended with it.
+2. **Orient picker**, "(Recommended)" on the upload work, in `methodology/BACKLOG.md:123` "Upload 1.0.1 to CRAN":
+   read CRAN's check page for 1.0.0 (and its reverse dependencies), rebuild the tarball from the commit to be
+   uploaded, run GitHub Actions, win-builder (three) and R-hub on it, fill `cran-comments.md`'s TO RUN lines and say
+   why the update comes so soon. Mark uploads.
+3. **Upload date: Friday 2027-01-08.** CRAN's banner (read by S126): offline "from Dec 22, 2026 to Jan 7, 2027".
+   Nobody has checked whether win-builder answers during that break.
 
 ### Gotchas
-- **A package change now ships in 1.0.1** and needs a NEWS line. Stop changes a day or two before the upload.
+- **A package change now ships in 1.0.1** and needs a NEWS line. Stop changes a day or two before the upload. S127
+  added one NEWS line (nprcgenekeepr's development version uses pedkindraw) and rewrote a README section.
 - **`cran-comments.md` test counts are stale:** now 116 files; `R CMD check` tests PASS 2750, SKIP 29.
-- **An intermittent test:** the slow-Chrome "no process left running" check failed once in S126's full suite, then
-  passed 3 of 3 (`methodology/BACKLOG.md`, the item naming `test_savePedigreeDiagram.R`).
+- **`R CMD check --as-cran` can stop on a CRAN download timeout** in "CRAN incoming feasibility" (S127, once);
+  the rerun, with `R_DEFAULT_INTERNET_TIMEOUT=600`, passed.
+- **An intermittent test:** the slow-Chrome "no process left running" check (`methodology/BACKLOG.md`, the item
+  naming `test_savePedigreeDiagram.R`); it passed in S127.
 - **The quality gates count the suite's warnings, not its failures:** run the suite for pass/fail as well.
 - **A push can start no CI** (Learning 26).
 - **A stale `.quality-gates-results.json` sits at the root;** the live one is in `methodology/`.
-- **nprcgenekeepr is moving** (S1206 closed); it waits for 1.0.1 before its next release.
+- **Backlog items that may be moot, not groomed:** the "Tell nprcgenekeepr" and "Report a vacuous test" items
+  (`BACKLOG.md:76`, `:253-:290`) are about copies nprcgenekeepr has removed. Check each against its current source.
 
 ### Key files
-- `R/savePedigreeDiagram.R:121` (the no-animals check).
-- `R/pedigreeApp.R:1224` (`output$saves`).
-- `tests/testthat/test_savePedigreeDiagram.R:139` (the new test).
-- `cran-comments.md` and `docs/planning/cran-submission-runbook.md` (the upload).
+- `cran-comments.md` and `docs/planning/cran-submission-runbook.md:33` (the reverse-dependency note sits above).
+- `NEWS.md:3` (S127's line).
+- `DIVERGENCE.md` (closing note; old table: `git show 53dec66:DIVERGENCE.md`).
+- `docs/planning/standalone-pedigree-package-plan.md` section 2, R187.
+- `tools/renvFreeEnv.R` (kept; `tools/makeComputedTestFixtures.R:78` sources it).
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -51,10 +57,30 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 127 Did
-**Deliverable:** retire the nprcgenekeepr drift and fidelity tools (BACKLOG Phase P1). (IN PROGRESS)
-**Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Retire the comparison tools".
-**Status:** Session claimed. Work beginning. The 1.0.1 upload (2027-01-08) is still not started.
-**Ledger:** `CHANGELOG: pending` — the claim commit's entry says (in progress); Phase 3F records the rest.
+**Deliverable:** retire the nprcgenekeepr drift and fidelity tools (BACKLOG Phase P1). DONE; CI green.
+**Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Retire the comparison tools"; "Retire
+now, shorten list". No TDD phases beyond PRE-RED: developer tools and documents, no package code or new test.
+**Commits:** claim `dbd72af`; tools `610afe2`; DIVERGENCE/README/NEWS `04f7ee0`; plans `a20c2ea`; backlog `2ad4d3a`
+(pushed); close-out.
+**Done:** both tools deleted; `DIVERGENCE.md` closed; README and NEWS say nprcgenekeepr's development version uses
+pedkindraw; R187; `CLAUDE.md`, both plans, the runbook, roadmap and backlog updated.
+**Measured:** suite 116 files, 1,266 tests, 17,520 expectations, 0 failed, errors, warnings or skipped; lint 0;
+documentation unchanged; gates 9/9 (results `9a4c8ef41e78`); `R CMD check --as-cran` Status OK (PASS 2750, SKIP 29);
+CI run 53076579698 all 5 jobs, pkgdown passed. CRAN has nprcgenekeepr 3.0.0. Not run: coverage (no R code changed).
+
+#### Session 126 Handoff Evaluation (by Session 127)
+**Score: 9/10.** ROI high.
+- **What helped:** the upload steps, the no-CI and gate-count gotchas.
+- **What was missing:** that P1's plan (gaps plan 5.3) needs N3 on CRAN first, though the backlog said READY (not
+  that session's item).
+- **What was wrong:** nothing found.
+
+**Self-assessment: 8/10.**
++ The whole reference list searched before editing; the plan's unmet condition put to Mark; nprcgenekeepr's switch
+  and CRAN version checked at their sources; full checks and CI before close-out.
+- **Slips:** the edit script stopped partway on match text I had not read from the file; a long silent stretch at
+  Orient.
+- **Corrections by Mark:** none.
 
 ### What Session 126 Did
 **Deliverable:** fix saving a drawing with no animals. DONE; CI green.

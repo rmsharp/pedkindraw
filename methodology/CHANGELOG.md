@@ -41,6 +41,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 - R187 recorded; the drift rule marked ended; P1 marked done; the release runbook and `CLAUDE.md` name the
   reverse-dependency check.
 
+### 2026-12-31 · [ad hoc] S127 close-out and push
+- CI run 53076579698 on `2ad4d3a`: all 5 jobs passed; pkgdown passed. Handoff written; `master` pushed.
+
 ### 2026-12-31 · [ad hoc] S127 -- backlog and roadmap; verified locally, pushed for CI
 - Removed: the P1 item, "Reword DIVERGENCE.md's older rows" and "The drift tool does not watch copied constants"
   (both moot without the tools). Suite 116 files, 1,266 tests, 0 failed; lint 0; gates 9/9; documentation

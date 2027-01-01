@@ -208,9 +208,21 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S127
 date: 2026-12-31
-status: pending
-active_task: retire the nprcgenekeepr drift and fidelity tools (BACKLOG Phase P1)
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: retired the nprcgenekeepr drift and fidelity tools (P1), CI green; 1.0.1 on master, not uploaded
+what_was_done: both tools deleted, DIVERGENCE.md closed, README and NEWS updated, R187, plans and backlog (610afe2..2ad4d3a)
+next_steps: get 1.0.1 ready for the 2027-01-08 upload: the steps in BACKLOG.md "Upload 1.0.1 to CRAN"
+key_files: cran-comments.md; docs/planning/cran-submission-runbook.md; NEWS.md:3; DIVERGENCE.md; tools/renvFreeEnv.R
+gotchas: cran-comments.md counts stale (116 files, PASS 2750, SKIP 29); R CMD check stopped once on a CRAN download timeout; some "Tell nprcgenekeepr" backlog items may be moot
+runtime_smoke: none needed (no runtime change); CI run 53076579698 all 5 jobs passed; quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results 9a4c8ef41e78 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "S127 close-out and push"
+commit: 2ad4d3a
 ```
+
+Self 8/10: references searched first and the plan's unmet condition put to Mark; an edit script stopped partway.
+No new learning recorded.
 
 ```handoff
 session: S126
