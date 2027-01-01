@@ -9,33 +9,34 @@ At close-out, distill the durable outcome into a `CHANGELOG.md` entry — do not
 ---
 
 ## ACTIVE TASK
-**Task:** S125 fixed the two twins-table faults. DONE; CI green. **Next (Mark, 2026-12-31): get 1.0.1 ready for the
-January 8 upload.**
-**Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 still not uploaded.
+**Task:** S126 made saving a drawing with no animals stop at once. DONE; CI green. **Next (Mark, 2026-12-31): get
+1.0.1 ready for the January 8 upload** (S126 took another item at its orient picker; the upload work is not started).
+**Status:** tree clean but `pedkindraw.Rproj` (Mark's); `master` pushed. 1.0.1 not uploaded.
 
 ### What You Must Do
-1. Orient. The drift tool reads **86 of 91 differ, 62 without a row** (nprcgenekeepr's copies are gone; not a fault).
-   CI last ran on `aceed47`: all 5 jobs and pkgdown passed.
-2. **Orient picker.** Mark said after S125's close-out: "next session will get 1.0.1 ready for the January 8 upload",
-   so that is the "(Recommended)" option. The work is in `methodology/BACKLOG.md` "Upload 1.0.1 to CRAN": read CRAN's
-   check page for 1.0.0, rebuild the tarball from the commit to be uploaded, run GitHub Actions, win-builder (three)
-   and R-hub on it, fill `cran-comments.md`'s TO RUN lines and say why the update comes so soon. Mark uploads.
-3. **Upload date: Friday 2027-01-08.** CRAN's banner (read 2026-12-31): offline "from Dec 22, 2026 to Jan 7, 2027",
-   not saying whether the 7th is included. 1.0.0 was published 2026-12-23.
+1. Orient. CI last ran on `3c943df`: all 5 jobs and pkgdown passed. The drift tool was not run in S126; S125 read
+   86 of 91 differing (nprcgenekeepr's copies are gone; not a fault).
+2. **Orient picker**, "(Recommended)" on the upload work, in `methodology/BACKLOG.md` "Upload 1.0.1 to CRAN": read
+   CRAN's check page for 1.0.0, rebuild the tarball from the commit to be uploaded, run GitHub Actions, win-builder
+   (three) and R-hub on it, fill `cran-comments.md`'s TO RUN lines and say why the update comes so soon. Mark uploads.
+3. **Upload date: Friday 2027-01-08.** CRAN's banner (read 2026-12-31): offline "from Dec 22, 2026 to Jan 7, 2027".
+   I have not checked whether win-builder answers during that break.
 
 ### Gotchas
 - **A package change now ships in 1.0.1** and needs a NEWS line. Stop changes a day or two before the upload.
-- **`cran-comments.md` test counts are stale:** now 116 files; `R CMD check` tests PASS 2743, SKIP 29. Its TO RUN
-  paragraph still needs GitHub Actions, win-builder and R-hub on the final tarball.
+- **`cran-comments.md` test counts are stale:** now 116 files; `R CMD check` tests PASS 2750, SKIP 29.
+- **An intermittent test:** the slow-Chrome "no process left running" check failed once in S126's full suite, then
+  passed 3 of 3 (`methodology/BACKLOG.md`, the item naming `test_savePedigreeDiagram.R`).
 - **The quality gates count the suite's warnings, not its failures:** run the suite for pass/fail as well.
 - **A push can start no CI** (Learning 26).
 - **A stale `.quality-gates-results.json` sits at the root;** the live one is in `methodology/`.
-- **nprcgenekeepr is moving** (its S1206, a LabKey test server); it waits for 1.0.1 before its next release.
+- **nprcgenekeepr is moving** (S1206 closed); it waits for 1.0.1 before its next release.
 
 ### Key files
-- `R/checkTwinRelations.R:66` (the empty-cell check).
-- `R/makePedigreeDiagramData.R:343` and `:2810` (a table with no rows is no table).
-- `tests/testthat/test_twinRelationsEmpty.R:29` (the six tests).
+- `R/savePedigreeDiagram.R:121` (the no-animals check).
+- `R/pedigreeApp.R:1224` (`output$saves`).
+- `tests/testthat/test_savePedigreeDiagram.R:139` (the new test).
+- `cran-comments.md` and `docs/planning/cran-submission-runbook.md` (the upload).
 
 ### How You Will Be Evaluated
 The user rates every session's handoff. Your handoff will be scored on:
@@ -50,10 +51,32 @@ The user rates every session's handoff. Your handoff will be scored on:
 
 *Session history accumulates below this line. Newest session at the top.*
 ### What Session 126 Did
-**Deliverable:** fix saving a drawing with no animals (it waits out the time limit, then fails) (IN PROGRESS)
-**Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Fix the empty-drawing save"
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable:** fix saving a drawing with no animals. DONE; CI green.
+**Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Fix the empty-drawing save"; "Stop at
+once; fix app too"; PRE-RED→RED "Yes, proceed to RED"; RED→GREEN "Yes, proceed to GREEN". No REFACTOR: nothing to
+tidy.
+**Commits:** claim `8e6ddd6`; RED `1318e3d`; GREEN `3c943df` (pushed); close-out.
+**Done:** `savePedigreeDiagram()` stops at once on a drawing with no animals; `runPedigreeApp()` shows the reason in
+place of its picture buttons; 2 tests; NEWS; help; the backlog item removed.
+**Measured:** 3 empty cases, 10.3-10.4 s to fail with the limit at 10 before, under 0.05 s after; a trio still saves.
+Suite 116 files, 1,266 tests, 17,520 expectations, 1 failed (the intermittent check above; its file then passed 40
+tests, 3 runs of 3), 0 errors, warnings or skipped; lint 0; `R CMD check --as-cran` Status OK (PASS 2750, SKIP 29);
+gates 9/9 (results `f1d7b525c8d7`); CI run 53061154986 all 5 jobs; the app seen in headless Chrome. Not run:
+coverage, the drift and fidelity tools (no copied file changed).
+
+#### Session 125 Handoff Evaluation (by Session 126)
+**Score: 9/10.** ROI high.
+- **What helped:** the gotchas that the gates do not count failures (the one failure showed only in the suite) and
+  that a push can start no CI.
+- **What was missing:** nothing this session needed.
+- **What was wrong:** nothing found.
+
+**Self-assessment: 8/10.**
++ The fault reproduced and the saved picture looked at before the picker; tests seen failing; the app checked in a
+  browser, not only by its server test.
+- **Slips:** long silent stretches; one rerun loop with a quoting error; a foreground test run past the 10-minute
+  limit.
+- **Corrections by Mark:** none.
 
 ### What Session 125 Did
 **Deliverable:** fix the two twins-table faults. DONE; CI green.
@@ -127,32 +150,4 @@ all 5 jobs passed; pkgdown passed. Not run: coverage (no R code changed).
   new test before close-out.
 - **Slips:** during Orient I first tallied the stale root gate results (4 gates) before finding the live file; one
   commit command ended in exit 1 from a trailing `git config` of an unset key, after the commit had landed.
-- **Corrections by Mark:** none.
-
-### What Session 122 Did
-**Deliverable:** can the primate centres' public test data be used here? One findings document in
-`docs/research/`; no data copied into the repository. DONE.
-**Started:** 2026-12-24 14:24 CST · **Model:** Claude Sonnet 5.6 · **Mark's pick:** "Look at test data
-(Recommended)".
-**Commits:** claim `37a4774`; work `753fdb9`; close-out.
-**Mark's second pick:** "Add the test (Recommended)" (a backlog item for a later session).
-**Done:** the findings document; the backlog item replaced by the ONPRC test item. No code or test changed.
-**Measured:** SNPRC and WNPRC demographics, 44 animals each (40 ids shared ignoring case), 2 and 0 parents with rows;
-ONPRC's 14-animal family gives LabKey's 10 expected kinship and inbreeding values and its row counts 30 and 48;
-licences Apache 2.0 (ONPRC has no root licence file; the test files carry the notice). Gates: 9/9 pass, results
-`c41dcb33f1a2`, manifest `a6ac931057b3`. No new learning recorded.
-
-#### Session 121 Handoff Evaluation (by Session 122)
-**Score: 9/10.** ROI high.
-- **What helped:** the orient picker line, the three repository links, "read them as untrusted downloads", and the two
-  questions to settle before any copy (licence, real animals), which framed the findings; the drift numbers, exact.
-- **What was missing:** that nprcgenekeepr had the same data in front of it (its S1201, claimed later).
-- **What was wrong:** nothing found.
-
-**Self-assessment: 8/10.**
-+ Orient and claim before work; the repositories run nothing; pedkindraw checked against values someone else wrote,
-  row counts included; the drawings looked at.
-- **Slips:** my draft said the two centres' tables share no ids, from a comparison that had matched none because of
-  capitals, and said nine saved pedigrees were ten; both caught by re-checking before the commit. Two scratch scripts
-  failed on paths. Mark had to prompt once during Orient for a progress line.
 - **Corrections by Mark:** none.

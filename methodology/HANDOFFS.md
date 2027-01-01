@@ -208,9 +208,21 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S126
 date: 2026-12-31
-status: pending
-active_task: fix saving a drawing with no animals
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: saving a drawing with no animals now stops at once, CI green; 1.0.1 on master, not uploaded
+what_was_done: savePedigreeDiagram() stops at once and the app shows the reason (GREEN 3c943df); 2 tests, NEWS, help
+next_steps: get 1.0.1 ready for the 2027-01-08 upload (Mark, 2026-12-31): the steps in BACKLOG.md "Upload 1.0.1 to CRAN"
+key_files: R/savePedigreeDiagram.R:121; R/pedigreeApp.R:1224; tests/testthat/test_savePedigreeDiagram.R:139
+gotchas: cran-comments.md test counts are stale (116 files, PASS 2750, SKIP 29); the slow-Chrome process check is intermittent; the gates do not count test failures
+runtime_smoke: app seen in headless Chrome; CI run 53061154986 all 5 jobs passed; quality_ratchet: 9/9 pass · 0 fail · 0 unmeasured · results f1d7b525c8d7 · manifest a6ac931057b3
+changelog_ref: CHANGELOG.md "S126 close-out and push"
+commit: 3c943df
 ```
+
+Self 8/10: fault reproduced before the picker and the app checked in a browser; long silent stretches. Suite: 1
+intermittent failure, its file then 3 of 3. No new learning recorded.
 
 ```handoff
 session: S125

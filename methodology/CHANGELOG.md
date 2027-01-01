@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-31 · [ad hoc] S126 close-out and push
+- CI run 53061154986 on `3c943df`: all 5 jobs passed; pkgdown passed. Handoff written; S122's notes cut;
+  `master` pushed.
+
 ### 2026-12-31 · [ad hoc] S126 GREEN -- a drawing with no animals is not saved; pushed for CI
 - `savePedigreeDiagram()` stops at once; `pedigreeApp` shows the reason instead of picture buttons; NEWS, help;
   the backlog item removed. Suite 116 files, 1,266 tests, 1 failure (the recorded intermittent Chrome-process
