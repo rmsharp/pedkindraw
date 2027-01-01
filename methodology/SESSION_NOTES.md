@@ -56,6 +56,12 @@ The user rates every session's handoff. Your handoff will be scored on:
 ## Session History
 
 *Session history accumulates below this line. Newest session at the top.*
+### What Session 128 Did
+**Deliverable:** tidy the BACKLOG items about problems to report to nprcgenekeepr (IN PROGRESS)
+**Started:** 2027-01-01 · **Mark's pick:** "Tidy old to-do items"
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 127 Did
 **Deliverable:** retire the nprcgenekeepr drift and fidelity tools (BACKLOG Phase P1). DONE; CI green.
 **Started:** 2026-12-31 · **Model:** Claude Sonnet 5.6 · **Mark's picks:** "Retire the comparison tools"; "Retire
