@@ -30,6 +30,10 @@ Run everything from the repository root.
 
 ---
 
+**Every release after 1.0.0 (R187):** before the upload, if CRAN's page for pedkindraw lists nprcgenekeepr as a
+reverse dependency, check it against the new tarball, and give its maintainer CRAN's two weeks' notice of a change
+that breaks it.
+
 ## 1. Confirm that the package files are the checked ones
 
 ```sh

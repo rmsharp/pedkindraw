@@ -409,6 +409,9 @@ nprcgenekeepr's corrected dataset (a backlog item; the fixture's provenance is R
 
 ### 5.3 pedkindraw after the switch: P1
 
+**Done 2026-12-31 (pedkindraw S127, R187),** before N3 reached CRAN, by Mark's pick. Still standing: every release
+checks nprcgenekeepr as a reverse dependency.
+
 - **Work:** retire `tools/compareWithNprcgenekeepr.R` and `tools/compareResultsWithNprcgenekeepr.R` (nprcgenekeepr
   then has no copies to compare); empty `DIVERGENCE.md` of the rows marked "at the switch", keeping its history; close
   the BLOCKED backlog items; README and NEWS say nprcgenekeepr uses pedkindraw; every later pedkindraw release checks
@@ -419,6 +422,8 @@ nprcgenekeepr's corrected dataset (a backlog item; the fixture's provenance is R
 ---
 
 ## 6. How the two repositories keep in step (R101)
+
+**Rules 1-4 ended 2026-12-31 (R187):** there is one copy of the shared code. Rule 5's release check stands.
 
 1. **The shared code is the 91 copied functions.** Until the switch a change to one starts in pedkindraw: a G phase,
    or a fix found in either repository.

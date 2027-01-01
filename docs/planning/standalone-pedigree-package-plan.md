@@ -369,6 +369,7 @@ Since then:
 | R184 | The NOTE that `R CMD check --as-cran` may give now that pedkindraw is on CRAN (backlog "The check's NOTE exception has lapsed"), S117, Mark's picks, each the recommended option: "Update the note rule (Recommended)"; "Allow it for a while (Recommended)". **Ruled:** R16 lapsed with CRAN's acceptance (2026-12-23) and is replaced. One NOTE is allowed, from "checking CRAN incoming feasibility", holding nothing beyond the Maintainer line, "Version contains large components", "Days since last update" and, until that link first resolves, the 404 for `https://doi.org/10.32614/CRAN.package.pedkindraw`; any other line or NOTE fails. The session that reads CRAN's check page tries the link and, once it resolves, takes the DOI allowance out. Not chosen: counting the check as failed until the link works. Measured at the claim `9988a33`: `Status: 1 NOTE`, those four items and no other. | `CLAUDE.md` ("Full package check"), this plan (R184), `methodology/BACKLOG.md`; no package file; pedkindraw S117 | Mark |
 | R185 | Release 1.0.1 (backlog "Release 1.0.1 with the blank-PDF fix"), S121, Mark's picks: "Prepare 1.0.1 (Recommended)"; then each TDD gate's recommended option. **Ruled:** 1.0.1 is prepared as a fix-only release (version, NEWS, `cran-comments.md` as an update), nothing sent to CRAN; the upload stays Mark's decision, not before CRAN reopens on 2027-01-07. |
 | R186 | pedkindraw no longer imports Matrix's two classes (nprcgenekeepr's backlog "Stop pedkindraw loading Matrix"), S124, Mark's picks: "Stop loading Matrix"; then each TDD gate's recommended option. **Ruled, replacing R27:** `@importClassesFrom Matrix ddiMatrix dgCMatrix` goes; `Imports: Matrix` stays (`findUnrelated()` calls `Matrix::`), and Matrix loads when a function first needs it. It ships in 1.0.1. Measured S124 (this Mac, 5 fresh R starts each): loading pedkindraw took 0.42-0.44 s before and 0.035-0.037 s after; `R CMD check --as-cran` on the change read `Status: OK`, without the unused-import NOTE R27 guarded against; on the committed change (`4a3e29e`) its tests read `FAIL 0 | WARN 0 | SKIP 29 | PASS 2727` | pedkindraw S124 | Mark |
+| R187 | Retire the drift and fidelity tools (backlog Phase P1), S127, Mark's picks: "Retire the comparison tools"; "Retire now, shorten list (Recommended)". **Ruled:** the two tools are deleted and `DIVERGENCE.md` becomes a closing note pointing to its table in git, now, although nprcgenekeepr's switched release is not yet on CRAN (P1 had "N3 on CRAN" first; CRAN has 3.0.0). This ends section 5's drift rule and R101's Orient check. Every later release checks nprcgenekeepr as a reverse dependency | pedkindraw S127 | Mark |
 
 The license, open under R11 until the rewrite existed, is ruled: R14 (S1149); `docs/planning/pedkindraw-api-contract.md`
 section 10 item 1 records it.
@@ -1439,6 +1440,10 @@ accepts it (N3); its plan is `docs/planning/gaps-and-shared-code-plan.md` sectio
 ---
 
 ## 5. Drift rule while two copies exist (R8)
+
+**Ended 2026-12-31 (R187, pedkindraw S127):** nprcgenekeepr's development version imports pedkindraw and has removed
+its copies. The tools named below are deleted and `DIVERGENCE.md` holds no rows. The rest of this section is the
+record of the rule.
 
 From Phase 6 on, a change to a copied function in either repository is either made in the other repository
 too (in a session of its own there) or recorded as a row in the new repository's `DIVERGENCE.md` (function,

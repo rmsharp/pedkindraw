@@ -37,6 +37,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 - The table is replaced by a closing note (the old one: `git show 53dec66:DIVERGENCE.md`). README and NEWS say
   nprcgenekeepr's development version uses pedkindraw; CRAN's nprcgenekeepr 3.0.0 does not.
 
+### 2026-12-31 · [ad hoc] S127 -- ruling R187 and the plans brought up to date
+- R187 recorded; the drift rule marked ended; P1 marked done; the release runbook and `CLAUDE.md` name the
+  reverse-dependency check.
+
 ### 2026-12-31 · [ad hoc] S127 claim: retire the drift and fidelity tools (in progress)
 - Mark's orient pick (Phase P1), over the 1.0.1 upload work. Session notes and receipt stubs written.
 
