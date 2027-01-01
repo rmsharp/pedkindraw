@@ -29,6 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-31 · [ad hoc] S127 -- the drift and fidelity tools deleted
+- `tools/compareWithNprcgenekeepr.R` and `tools/compareResultsWithNprcgenekeepr.R` removed (R187); two comments
+  that named them changed. `tools/renvFreeEnv.R` stays: `tools/makeComputedTestFixtures.R` uses it.
+
 ### 2026-12-31 · [ad hoc] S127 claim: retire the drift and fidelity tools (in progress)
 - Mark's orient pick (Phase P1), over the 1.0.1 upload work. Session notes and receipt stubs written.
 

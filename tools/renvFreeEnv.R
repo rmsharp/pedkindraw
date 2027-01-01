@@ -1,6 +1,6 @@
-## renvFreeEnv(), for the tools that start R in nprcgenekeepr's folder
-## (tools/compareResultsWithNprcgenekeepr.R, tools/makeComputedTestFixtures.R),
-## which source this file from the pedkindraw root.
+## renvFreeEnv(), for a tool that starts R in nprcgenekeepr's folder
+## (tools/makeComputedTestFixtures.R), which sources this file from the
+## pedkindraw root.
 ##
 ## This process's renv sets RENV_PROJECT and the library variables, and a
 ## child would inherit them and load this project's library. Undo them: put

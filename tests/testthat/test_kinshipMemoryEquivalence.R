@@ -14,8 +14,8 @@
 ## inputs give the saved message or matrix", "kinship(sparse = TRUE) gives
 ## the saved sparse matrix"); and eight tests of nprcgenekeepr's
 ## kinMatrix2LongForm(), highKinshipPairs() and getAnimalsWithHighKinship().
-## pedkindraw's tools/compareResultsWithNprcgenekeepr.R compares kinship()
-## with nprcgenekeepr's instead. Ruling R87 (pedkindraw S35): the three length
+## pedkindraw compared kinship() with nprcgenekeepr's by a tool instead,
+## retired in S127 (R187). Ruling R87 (pedkindraw S35): the three length
 ## messages say sire and dam, not fatherId and motherId (the source's lines
 ## 188-190).
 
