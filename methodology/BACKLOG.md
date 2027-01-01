@@ -8,25 +8,6 @@ issues).*
 
 ## Up Next
 
-- [ ] **Reword `DIVERGENCE.md`'s older rows to R98's "at the switch"** (READY, Effort S, documentation only; R98)
-      -- measured S42: of its 16 rows, only G1's say "At the switch (R98)" (`makePedigreeDiagramData()`,
-      `.checkShrinkInput()`, and the G1 sentence of `makePedigreeMatingLayout()`'s row; S43 added three G2 rows and
-      G2 sentences in three more, all "at the switch", 19 rows now); the 14 written before R98
-      each say "Port later", "Not yet made in nprcgenekeepr: a session there makes the same change" or "Not
-      mirrored", which R98 and R101 replaced (nprcgenekeepr keeps its copies unported and takes pedkindraw's at
-      N3). The P1 item below already describes every row as so marked. One commit; the drift tool reads only the
-      function names.
-
-- [ ] **After nprcgenekeepr's switch to pedkindraw: retire the drift and fidelity tools (Phase P1)** (READY:
-      nprcgenekeepr switched, its S1203-S1204, seen S124; the drift tool now reads 86 of 91 differing, 63 without a
-      row, because the copies are gone there; Effort S; R98, R101) -- the ports R81 (legend section
-      pictures), R94 (`__jog_` prefix) and R95 (legend lines) are no longer made in nprcgenekeepr: R98 keeps its copies
-      unchanged until it imports pedkindraw, so every `DIVERGENCE.md` row is marked "at the switch". Then: retire
-      `tools/compareWithNprcgenekeepr.R` and `tools/compareResultsWithNprcgenekeepr.R` (with their set-asides
-      `withoutConditionSymbols()`, `withoutJogSelections()`, `withoutLegendLineStyle()` and `eachDrawing()`), empty
-      `DIVERGENCE.md`'s open rows, say in README and NEWS that nprcgenekeepr uses pedkindraw, and put nprcgenekeepr's
-      reverse-dependency check into every later release plan (plan section 5.3).
-
 - [ ] **The legend's labels in a narrow drawing** (READY, Effort S-M, a guess; found S53) -- `drawPedigreeDiagram()`'s
       legend is 0.28 of the drawing's width, 140 px in a 500 px drawing (an RStudio viewer pane is about that),
       and there G2's row "Affected status unknown" runs 9 px past its canvas (measured in headless Chrome, the
@@ -85,8 +66,7 @@ issues).*
 - [ ] **`makePedigreeDiagramData()` returns two nodes with one id for a repeated id** (DECISION NEEDED, Effort S;
       found S89) -- `makePedigreeDiagramData(data.frame(id = c("A", "A"), sire = NA, dam = NA, sex = "M", gen =
       0L))` returns 2 nodes, both `A`; what visNetwork then draws was not measured. R163 made
-      `makePedigreeMatingLayout()` stop on a repeated id, naming it; the same stop here would change copied code (a
-      `DIVERGENCE.md` row). It draws a parent with no row: S89's three typed cases each drew every animal.
+      makes `makePedigreeMatingLayout()` stop on a repeated id, naming it. It draws a parent with no row: S89's three typed cases each drew every animal.
 
 ## nprcgenekeepr sessions (Mark starts them there; R8, R98-R101)
 
@@ -137,13 +117,14 @@ issues).*
       the second time as a repeat node with a dashed arc (`[A B A' G]`, measured S65, both matings with
       offspring), where kinship2 draws him once, `B A G`; the anchor rule (D2, the partner with fewer matings
       anchors) of the copied `.buildMatingUnitForest()` (`R/makePedigreeDiagramData.R:655`). Mark's G15a pick
-      kept that rule for matings with no offspring and sent this here. Changing it changes today's drawings, so
-      the fidelity results with nprcgenekeepr (600 of 600) and the `DIVERGENCE.md` rows; it needs a ruling and
-      a plan with pictures first.
+      kept that rule for matings with no offspring and sent this here. Changing it changes today's drawings; it
+      needs a ruling and a plan with pictures first.
 
 - [ ] **Upload 1.0.1 to CRAN** (READY: get it ready, Mark 2026-12-31; upload 2027-01-08; prepared S121, R185) -- 1.0.0 on CRAN can write
       a blank or partly drawn `.pdf` or `.png` with no error. `master` is at 1.0.1 with NEWS and `cran-comments.md`;
       the local check read 1 NOTE (days since last update). **Left:** read CRAN's check page for 1.0.0 (item below);
+      look for reverse dependencies on that page (nprcgenekeepr 3.0.0 on CRAN does not import pedkindraw; once its
+      switched release is there, run its check on every upload: R187, gaps plan section 5.3);
       rebuild the tarball from the commit to be uploaded; GitHub Actions, win-builder (three) and R-hub on it
       (`docs/planning/cran-submission-runbook.md` names the 1.0.0 file: change the name); fill `cran-comments.md`'s
       TO RUN lines; Mark uploads; after acceptance tag `v1.0.1`, the GitHub release, `1.0.1.9000` and NEWS's
@@ -153,15 +134,6 @@ issues).*
       under that heading. The website says 1.0.1 while CRAN gives 1.0.0.
 
 ## Ready, small
-
-- [ ] **The drift tool does not watch copied constants** (READY, Effort S) -- `tools/compareWithNprcgenekeepr.R`
-      compares only functions assigned at the top level, so `R/sexCodes.R` (a named character vector, R25) is
-      copied but unwatched: it reports "21 copied functions in 21 files" with 22 copied files (S7). The results
-      tool still refuses a clone whose `R/sexCodes.R` changed, and its `sexCodes` case compares the value, but only
-      at the copy's commit. S8: Phase 7 added a second, `mzTwinIdsAbsentMessage` (in `R/mzTwinGroups.R`, beside a
-      function), and the drift tool now reports "24 copied functions in 24 files" with 25 copied files; the results
-      tool's `mzTwinIdsAbsentMessage` case compares its value. Fix: compare every top-level assignment, not only
-      functions, or list the constants by name.
 
 - [ ] **Point the context-budget tool at `methodology/`** (READY, Effort S) -- R18: a session of its own.
       `methodology/.context-budget.json` names `SESSION_NOTES.md` at the root, but this repository keeps it in
@@ -307,8 +279,8 @@ issues).*
 - [ ] **Report a vacuous test to nprcgenekeepr** (READY, Effort S) -- the first expectation of
       `test_findPedigreeNumber.R` checks the ids containing "1", and the Lacy pedigree's ids are letters, so it
       checks nothing (0 ids match; found S3, rechecked S6). pedkindraw copied the file unchanged
-      (`tests/testthat/test_findPedigreeNumber.R:26`). For an nprcgenekeepr session: a fix there is then mirrored
-      here or recorded in `DIVERGENCE.md` (plan section 5).
+      (`tests/testthat/test_findPedigreeNumber.R:26`). Since the switch (R187), check first whether nprcgenekeepr still
+      has the file; if not, fix pedkindraw's.
 
 - [ ] **Tell nprcgenekeepr's edition-3 conversion about the copies' changes** (READY, Effort S) -- plan R29:
       nprcgenekeepr will move its tests to testthat edition 3 (its `DESCRIPTION` names none today). Its
@@ -365,8 +337,7 @@ issues).*
       (`.Rbuildignore`), then add the badge to `README.Rmd` and its test (`tests/testthat/test_releaseTextDocs.R`).
 
 - [ ] **`findPedigreeNumber()`'s speed** (READY, Effort M) -- 12.9 s for 100,000 animals, close to the square of the
-      size (contract section 7); new work after the copy (contract section 10 item 5). A faster version here is a
-      divergence from nprcgenekeepr: a `DIVERGENCE.md` row marked "at the switch" (R98, R101). S82's record
+      size (contract section 7); new work after the copy (contract section 10 item 5). S82's record
       (`tools/timing/results/timing.csv`, case `pkd_fam`): 12.4 s at 100,000 and 1.26 s at 30,000, where kinship2's
       `makefamid()` takes 0.609 s and 0.150 s and Pedixplorer's `make_famid()` 0.644 s and 0.139 s. S114's pedtools
       study: 15.2 s at 100,000 against pedtools' `connectedComponents()` 3.66 s

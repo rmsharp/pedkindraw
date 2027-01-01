@@ -41,6 +41,11 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 - R187 recorded; the drift rule marked ended; P1 marked done; the release runbook and `CLAUDE.md` name the
   reverse-dependency check.
 
+### 2026-12-31 · [ad hoc] S127 -- backlog and roadmap; verified locally, pushed for CI
+- Removed: the P1 item, "Reword DIVERGENCE.md's older rows" and "The drift tool does not watch copied constants"
+  (both moot without the tools). Suite 116 files, 1,266 tests, 0 failed; lint 0; gates 9/9; documentation
+  unchanged; `R CMD check --as-cran` Status OK on the second run (the first stopped on a CRAN download timeout).
+
 ### 2026-12-31 · [ad hoc] S127 claim: retire the drift and fidelity tools (in progress)
 - Mark's orient pick (Phase P1), over the 1.0.1 upload work. Session notes and receipt stubs written.
 

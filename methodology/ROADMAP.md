@@ -284,11 +284,8 @@ session each unless marked. They follow the copy slices.
 - **Package skeleton (Phase 5):** `DESCRIPTION` 0.0.1, MIT `LICENSE` (R14, R17), roxygen2, testthat 3rd edition,
   `.lintr` with nprcgenekeepr's linters, renv on a dated Posit snapshot, GitHub Actions R-CMD-check on Linux (devel,
   release, oldrel-1), macOS and Windows.
-- **Checks against nprcgenekeepr** (read from its local clone): `tools/compareWithNprcgenekeepr.R`, the drift check
-  (plan section 5; `DIVERGENCE.md` records allowed differences: none since S12), and
-  `tools/compareResultsWithNprcgenekeepr.R`, which compares every copied function's results, warnings and messages
-  on the Phase 1 pedigrees (the layout and shrink on at most 400 animals of each, S10, S13), against the clone's working tree or, with
-  a commit, its package at that commit read with `git archive` (S11, R37).
+- **Checks against nprcgenekeepr** (retired in S127, R187): a drift check of the copied code and a comparison of
+  its results, used until nprcgenekeepr's development version switched to importing pedkindraw.
 - **Test fixtures:** `tools/makeTestFixtures.R` saves nprcgenekeepr's sample pedigrees into
   `tests/testthat/fixtures/` (`lacy1989Ped`, `smallPed`; `pedSix`, `qcPed` from Phase 6b; `pedOne` from Phase 7;
   `examplePedigree`, `pedWithGenotype`, `rhesusPedigree` and three rhesus `.csv` files from Phase 8) instead of
