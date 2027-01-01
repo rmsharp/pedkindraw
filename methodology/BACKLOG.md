@@ -68,22 +68,6 @@ issues).*
       0L))` returns 2 nodes, both `A`; what visNetwork then draws was not measured. R163 made
       makes `makePedigreeMatingLayout()` stop on a repeated id, naming it. It draws a parent with no row: S89's three typed cases each drew every animal.
 
-## nprcgenekeepr sessions (Mark starts them there; R8, R98-R101)
-
-*Not pedkindraw sessions: listed so they are not lost. Each runs under nprcgenekeepr's own protocol and checks;
-`docs/planning/gaps-and-shared-code-plan.md` section 5.2 gives the work, DONE and order.*
-
-- [ ] **Tell nprcgenekeepr: its layout stops on a parent id with no row, and on a repeated id** (READY, Effort
-      S-M, a guess; R163; found S88, repaired here S89) -- nprcgenekeepr's `makePedigreeMatingLayout()` (at
-      `3e06730c5`) stops with R's or an internal check's message when an animal's only recorded parent has no row:
-      `data.frame(id = "A", sire = "X", dam = NA, sex = "F", gen = 1L)` alone (`.orderRootSubtrees()`'s check);
-      such an animal mated to a drawn one (`.penaltyMatrix()`, "NAs are not allowed in subscripted assignments");
-      or beside others (`.addRectilinearWaypoints()`, "subscript out of bounds"): 676 of 1,181 random pedigrees
-      with a parent that has no row. A repeated id gives "node stack overflow". pedkindraw's repair, `22fa0a4` and
-      REFACTOR `89f39e7` (the `DIVERGENCE.md` rows of `makePedigreeMatingLayout()`, `.buildMatingUnitForest()` and
-      `.positionMatingUnitForest()`): no line from a parent with no row, every animal with no line in a root, a
-      repeated id stopped. A session there ports it (Learning 16's patch) or leaves it to the switch (R98).
-
 ## Waiting on Mark
 
 - [ ] **The dashboard does not see `methodology/BACKLOG.md`** (DECISION NEEDED, Effort S) -- the synced
@@ -250,51 +234,11 @@ issues).*
       `.closeChrome()` that sends "Browser.close" and waits for the answer (a short `timeout_`) before
       `chrome$close()`, counting the line, the time and the processes left, then a picker.
 
-- [ ] **Tell nprcgenekeepr: its help says a re-routed marked mate line falls back** (READY, Effort S; found S96,
-      checked S97) -- nprcgenekeepr's `?makePedigreeMatingLayout` (`R/makePedigreeDiagramData.R:1622` at
-      `3e06730c5`) says a marked mate edge replaced by a right-angle projection "currently falls back to the generic
-      routing color and width", and its comment at `:2339` says the same; its own code keeps them (its S563 fix),
-      and its issues #143 and #144 left no drawing that re-routes one (R162). pedkindraw corrected its copy's help
-      and comments in S97 (R169; the copy's header lists it; help text is not drift). For an nprcgenekeepr session.
-
-- [ ] **Tell nprcgenekeepr: its layout breaks a founder couples' tie by id** (READY, Effort S; found S103, fixed
-      here S104, R176) -- nprcgenekeepr's `.positionMatingUnitForest()` at `3e06730c5`
-      (`R/makePedigreeDiagramData.R:1031`, `sweepMinSepBackstop()`'s `order(tier1X[rowIds], rowIds, method =
-      "radix")`) puts two animals the S666 centring step leaves at one x in id order, which can draw a founder couple
-      on the far side of another from its offspring, the lines crossing, and override an order hint (pedkindraw's
-      hand test, ED5PDV's drawing). pedkindraw's copy keeps the order the row had before the step (`DIVERGENCE.md`,
-      the `.positionMatingUnitForest()` row; `tests/testthat/test_layoutTieOrder.R`), and its fidelity tool compares
-      a run with nprcgenekeepr's rule put back. For an nprcgenekeepr session (R98: at the switch it takes the copy's).
-
-- [ ] **Tell nprcgenekeepr: its tests' close of the shared browser can print an unhandled promise error** (READY,
-      Effort S; found S103, fixed here S105, R177) -- nprcgenekeepr's `tests/testthat/helper-live-render-positions.R:126`
-      at `3e06730c5`, `withr::defer(chromeParent$close(), envir = testthat::teardown_env())`: chromote 0.5.1's close
-      leaves a timer when Chrome's answer is lost, and once R's event loop runs (RStudio's console after Test
-      Package) it prints "Unhandled promise error: Chromote: timed out waiting for response to command
-      Browser.close". pedkindraw's copy closes through `.closeChrome()`, which sets `default_timeout` to `Inf` first
-      (its header's Changes line). nprcgenekeepr has no `.closeChrome()`, and its
-      `test_helper_live_render_positions_teardown.R` reads the helper's teardown, so its fix is its own. For an
-      nprcgenekeepr session.
-
-- [ ] **Report a vacuous test to nprcgenekeepr** (READY, Effort S) -- the first expectation of
-      `test_findPedigreeNumber.R` checks the ids containing "1", and the Lacy pedigree's ids are letters, so it
-      checks nothing (0 ids match; found S3, rechecked S6). pedkindraw copied the file unchanged
-      (`tests/testthat/test_findPedigreeNumber.R:26`). Since the switch (R187), check first whether nprcgenekeepr still
-      has the file; if not, fix pedkindraw's.
-
-- [ ] **Tell nprcgenekeepr's edition-3 conversion about the copies' changes** (READY, Effort S) -- plan R29:
-      nprcgenekeepr will move its tests to testthat edition 3 (its `DESCRIPTION` names none today). Its
-      `tests/testthat/test_kinshipHasBothParentsHelp.R:159-162` will then leak a warning, as pedkindraw's copy did:
-      `hasBothParents()` warns twice for 3 IDs and one `expect_warning()` catches one. pedkindraw's copy expects both
-      with two `expect_warning()` calls (`tests/testthat/test_kinshipHasBothParentsHelp.R`, the last test); the
-      conversion can use the same lines so the copies match again. S9: five more, the only lines in nprcgenekeepr's
-      tests that save `expect_message()`'s value (`tests/testthat/test_makePedigreeMatingLayout.R:1622`, `:1644`,
-      `:1662`, `:1678`, `:1950` at `baef1e12c`; edition 3 returns the message); pedkindraw's copy assigns inside
-      (gate `tests-no-saved-expect-condition`). And R33: that file's tests at `:2074` and `:2365` let a collision
-      warning through, which pedkindraw's copy handles. S95: `tests/testthat/test_isAddedRecord.R`'s three tests that
-      use mockery have no `skip_if_not_installed("mockery")`, so off CRAN without mockery they error (testthat skips
-      a missing package only on CRAN); pedkindraw's copy guards them (S95, R167). For an nprcgenekeepr session, like
-      the item above.
+- [ ] **A test of `findPedigreeNumber()` has an expectation that checks nothing** (READY, Effort S; found S3,
+      remeasured S128) -- `tests/testthat/test_findPedigreeNumber.R`, "identifies separate pedigrees correctly": the
+      first expectation picks the ids containing "1", and 0 of the 21 ids do (the first family's ids are Lacy's
+      letters; the copies get "2" and "3", 7 each). Pick the first family's rows another way. The file was copied
+      from nprcgenekeepr, which removed its own at the switch (`2f7c036cc`), so the fix is pedkindraw's alone.
 
 - [ ] **Trace kinship2's and Pedixplorer's label counts in `tools/gapCases.R`'s `largeIds`** (READY, Effort S; found S72)
       -- the picture plan's G16c line and section 2 quote kinship2's 517 and Pedixplorer's 472 labels at `cex` 0.5; the
@@ -378,14 +322,6 @@ issues).*
       distinct but reads whole-number boxes, so it cannot check overlap and does not replace `pdftotext`; the colony's
       SVG test (ids and overlap read in Chrome) runs on every job, and the colony's PDF test, the third that reads a PDF's
       words, again runs only where `pdftotext` reads a PDF.
-
-- [ ] **Tell nprcgenekeepr its timing rows' `started` is each run's end** (READY, Effort S; found S80, fixed here
-      S81, R156) -- its `tools/pedigreeComparison/runTiming.R`'s `runOnce()` makes each run's row after
-      `runLimited()` returns, so `timingRuns.csv`'s `started` is the run's end (at `3e06730c5`); pedkindraw's copy now
-      writes the time `runLimited()` launched the child (`tools/timing/timingHarness.R`, `launched`; timing plan dragon
-      24). For an nprcgenekeepr session (R8), like `:270` and `:276`. S112: nprcgenekeepr's S1195 (`a0b240a2a`,
-      `2c957ebb7`, 2026-12-04) fixed its version script from its own backlog item and left `runTiming.R` and
-      `runDrawingTiming.R` frozen ("pedkindraw's copies carry the fix"), so this item may close (Mark's call).
 
 - [ ] **`tests/testthat/test_isAddedRecord.R:12` says nprcgenekeepr's copy has no mockery guard** (READY after
       CRAN answers, a shipped file, R172; Effort S; found S112) -- nprcgenekeepr's S1194 (`b32b5c44f`, 2026-12-03) added

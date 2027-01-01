@@ -29,8 +29,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
-### 2027-01-01 · [ad hoc] S128 claim (in progress)
-- Tidying the BACKLOG items about problems to report to nprcgenekeepr.
+### 2027-01-01 · [ad hoc] S128 -- the backlog's items for nprcgenekeepr tidied
+- Five removed as no longer applying: nprcgenekeepr (HEAD `437beddc1`) now takes these functions from pedkindraw
+  (>= 1.0.0) or has removed the files. The timing-label item dropped (Mark's pick). The vacuous-test item rewritten
+  as pedkindraw's own fix. The emptied "nprcgenekeepr sessions" section removed.
 
 ### 2026-12-31 · [ad hoc] S127 -- the drift and fidelity tools deleted
 - `tools/compareWithNprcgenekeepr.R` and `tools/compareResultsWithNprcgenekeepr.R` removed (R187); two comments
